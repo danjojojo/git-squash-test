@@ -72,6 +72,15 @@
   letter-spacing: -1.2px;
 }
 
+@utility desktop-label-s {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -5%;
+}
+
+
 /* ─────────────────────────────────────────
    Mobile — Headings  (Aptos Light 300)
 ───────────────────────────────────────── */
@@ -136,6 +145,14 @@
   letter-spacing: -1px;
 }
 
+@utility mobile-label-s {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 18;
+  line-height: 1.2;
+  letter-spacing: -5%;
+}
+
 /* ─────────────────────────────────────────
    Universal — Body  (Aptos Regular 400)
 ───────────────────────────────────────── */
@@ -182,6 +199,14 @@
   font-family: var(--font-aptos-semibold);
   font-weight: 600;
   font-size: 18px;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
+
+@utility universal-button-s {
+  font-family: var(--font-aptos-semibold);
+  font-weight: 600;
+  font-size: 16px;
   line-height: 1.5;
   text-transform: capitalize;
 }

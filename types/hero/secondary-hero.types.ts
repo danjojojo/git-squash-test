@@ -1,5 +1,5 @@
 import { CtaFragmentFragment } from "@/lib/graphql/generated/graphql";
-import { BreadcrumbItem } from "./global.types";
+import { BreadcrumbItem } from "../shared/breadcrumbs.types";
 
 export type SecondaryHeroProps = {
   overline?: string;

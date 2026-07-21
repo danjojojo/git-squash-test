@@ -5,11 +5,11 @@ import * as Q from "@/lib/graphql/queries/layoutQuery";
 
 export const getHeader = cache(async () => {
   const [headerData, servicesData, industriesData] = await Promise.all([
-    await graphql.fetch<T.HeaderQuery>({ query: Q.HEADER_QUERY }),
-    await graphql.fetch<T.ServicesTabsQuery>({
+    graphql.fetch<T.HeaderQuery>({ query: Q.HEADER_QUERY }),
+    graphql.fetch<T.ServicesTabsQuery>({
       query: Q.SERVICES_TABS_QUERY,
     }),
-    await graphql.fetch<T.IndustriesTabsQuery>({
+    graphql.fetch<T.IndustriesTabsQuery>({
       query: Q.INDUSTRIES_TABS_QUERY,
     }),
   ]);

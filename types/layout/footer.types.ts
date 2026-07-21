@@ -1,13 +1,9 @@
-import type {
-  FooterQuery,
-  SocialsQuery,
-} from "@/lib/graphql/generated/graphql";
+import type { FooterQuery } from "@/lib/graphql/generated/graphql";
+import { SocialsData } from "../shared/social-links.types";
 
 export type FooterData = NonNullable<FooterQuery["footer"]>;
 export type FooterPageItem = NonNullable<FooterData["pages"][number]>;
 export type FooterServiceItem = NonNullable<FooterData["services"][number]>;
-
-export type SocialsData = NonNullable<SocialsQuery["social"]>;
 
 export type FooterClientProps = {
   footer: FooterData;

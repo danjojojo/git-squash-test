@@ -15,3 +15,8 @@ export type QuickLinksProps = {
   backgroundImageUrl: string;
   backgroundImageAlt?: string;
 };
+
+export type QuickLinkRow = {
+  item: QuickLinksItem;
+  className?: string;
+};

@@ -1,4 +1,4 @@
-import { SocialLinksProps } from "@/types/shared/social-links.types";
+import type { SocialLinksProps } from "@/types/shared/social-links.types";
 
 export const SOCIAL_PLATFORMS: {
   key: keyof SocialLinksProps["socials"];

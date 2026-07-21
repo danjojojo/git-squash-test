@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import { SiteSettingsProviderProps } from "../types/provider.types";
+import type { SiteSettingsProviderProps } from "../types/provider.types";
 
 const SiteSettingsContext =
   createContext<SiteSettingsProviderProps["value"]>(null);

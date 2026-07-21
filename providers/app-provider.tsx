@@ -6,7 +6,7 @@ import { ThemeProvider } from "next-themes";
 import { useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteSettingsProvider } from "@/contexts/site-settings.context";
-import { AppProviderProps } from "@/types/provider.types";
+import type { AppProviderProps } from "@/types/provider.types";
 
 if (typeof window !== "undefined" && process.env.NODE_ENV !== "production") {
   const originalError = console.error;

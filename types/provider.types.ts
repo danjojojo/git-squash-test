@@ -1,4 +1,4 @@
-import { SiteSettings } from "./global.types";
+import type { SiteSettings } from "./global.types";
 
 export interface SiteSettingsProviderProps {
   children: React.ReactNode;

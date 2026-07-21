@@ -1,4 +1,4 @@
-import { CtaRouteProps } from "@/types/shared/cta.types";
+import type { CtaRouteProps } from "@/types/shared/cta.types";
 
 export function handleCTARoute(props: CtaRouteProps) {
   const { settings, type, href } = props;

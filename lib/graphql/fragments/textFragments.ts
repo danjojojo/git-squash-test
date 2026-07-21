@@ -1,0 +1,40 @@
+import { gql } from "graphql-tag";
+
+export const OPTIONAL_OVERLINE_TITLE_SUBTITLE_FRAGMENT = gql`
+  fragment OptionalOverlineTitleSubtitleFragment on ComponentTextOptionalOverlineTitleSubtitle {
+    addOverline
+    overline
+    title
+    subtitle
+  }
+`;
+
+export const OVERLINE_TITLE_FRAGMENT = gql`
+  fragment OverlineTitleFragment on ComponentTextOverlineTitle {
+    overline
+    title
+  }
+`;
+
+export const OVERLINE_TITLE_SUBTITLE_FRAGMENT = gql`
+  fragment OverlineTitleSubtitleFragment on ComponentTextOverlineTitleSubtitle {
+    overline
+    title
+    subtitle
+  }
+`;
+
+export const TITLE_SUBTITLE_FRAGMENT = gql`
+  fragment TitleSubtitleFragment on ComponentTextTitleSubtitle {
+    title
+    subtitle
+  }
+`;
+
+export const TITLE_SUBTITLE_TAGLINE_FRAGMENT = gql`
+  fragment TitleSubtitleTaglineFragment on ComponentTextTitleSubtitleTagline {
+    title
+    subtitle
+    tagline
+  }
+`;

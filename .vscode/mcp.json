@@ -1,8 +1,9 @@
 {
-  "servers": {
-    "Figma": {
-      "type": "http",
-      "url": "https://mcp.figma.com/mcp"
-    }
-  }
+	"servers": {
+		"Figma": {
+			"url": "https://mcp.figma.com/mcp",
+			"type": "http"
+		}
+	},
+	"inputs": []
 }

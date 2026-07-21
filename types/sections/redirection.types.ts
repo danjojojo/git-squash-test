@@ -1,4 +1,4 @@
-import { RedirectionFragmentFragment } from "@/lib/graphql/generated/graphql";
+import type { RedirectionFragmentFragment } from "@/lib/graphql/generated/graphql";
 
 export interface RedirectionSectionProps {
   data: RedirectionFragmentFragment;

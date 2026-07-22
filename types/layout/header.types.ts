@@ -15,7 +15,7 @@ export type NavIndustryItem = NonNullable<
 >;
 export type MegaMenuType = "Services" | "Industries";
 
-export type NavHeaderClientProps = {
+export type HeaderClientProps = {
   header: NavHeaderData;
   services: ServicesTabsQuery["services"];
   industries: IndustriesTabsQuery["industries"];

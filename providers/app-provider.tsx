@@ -6,18 +6,17 @@ import { ThemeProvider } from "next-themes";
 import { useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteSettingsProvider } from "@/contexts/site-settings.context";
-import type { SiteSettingsQuery } from "@/lib/graphql/generated/graphql";
+import type { AppProviderProps } from "@/types/provider.types";
 
-type SiteSettings = SiteSettingsQuery["siteSetting"];
-
-if (typeof window !== "undefined") {
+if (typeof window !== "undefined" && process.env.NODE_ENV !== "production") {
   const originalError = console.error;
   console.error = (...args: unknown[]) => {
     if (
       typeof args[0] === "string" &&
       args[0].includes("Encountered a script tag")
-    )
+    ) {
       return;
+    }
     originalError(...args);
   };
 }
@@ -25,10 +24,7 @@ if (typeof window !== "undefined") {
 export default function AppProvider({
   children,
   siteSettings,
-}: {
-  children: React.ReactNode;
-  siteSettings: SiteSettings;
-}) {
+}: AppProviderProps) {
   const [queryClient] = useState(
     () =>
       new QueryClient({

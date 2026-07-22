@@ -1,13 +1,9 @@
-import { PageQuery } from "@/lib/graphql/generated/graphql";
+import type {
+  PageQuery,
+  SiteSettingsQuery,
+} from "@/lib/graphql/generated/graphql";
 
-export type BreadcrumbItem = {
-  label?: string;
-  href?: string;
-};
-
-export interface BreadcrumbsProps {
-  breadcrumbs: BreadcrumbItem[];
-}
+export type SiteSettings = SiteSettingsQuery["siteSetting"];
 
 export interface LandingPageProps {
   params: Promise<{

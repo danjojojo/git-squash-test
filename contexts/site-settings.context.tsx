@@ -1,19 +1,15 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { SiteSettingsQuery } from "@/lib/graphql/generated/graphql";
+import type { SiteSettingsProviderProps } from "../types/provider.types";
 
-type SiteSettings = SiteSettingsQuery["siteSetting"];
-
-const SiteSettingsContext = createContext<SiteSettings>(null);
+const SiteSettingsContext =
+  createContext<SiteSettingsProviderProps["value"]>(null);
 
 export function SiteSettingsProvider({
   value,
   children,
-}: {
-  value: SiteSettings;
-  children: React.ReactNode;
-}) {
+}: SiteSettingsProviderProps) {
   return (
     <SiteSettingsContext.Provider value={value}>
       {children}

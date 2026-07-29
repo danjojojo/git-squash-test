@@ -28,12 +28,16 @@ RUN npm run build
 FROM node:20-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
+RUN apk add --no-cache nginx nginx-mod-http-headers-more supervisor curl
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/public ./public
-USER nextjs
-EXPOSE 3000
-CMD ["npm", "run", "start"]
+COPY nginx.conf /etc/nginx/http.d/default.conf
+COPY supervisord.conf /etc/supervisord.conf
+RUN mkdir -p /var/log/nginx /var/lib/nginx/tmp /run/nginx && \
+    chown -R nginx:nginx /var/log/nginx /var/lib/nginx /run/nginx
+EXPOSE 80
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]

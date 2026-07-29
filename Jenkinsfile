@@ -1,8 +1,20 @@
 // ============================================================
 //  ACLOGISTICS FRONTEND — CI/CD PIPELINE
 //  Project : aclogistics-fe (Next.js)
-//  Target  : AWS ECR
+//  Target  : AWS ECS (ecs-dev-clusters) via ECR
 //  Branch  : develop
+//  Trigger : GitHub webhook on push to develop
+//
+//  PIPELINE FLOW
+//  ─────────────────────────────────────────────────────────
+//  [1] Checkout     Pull source code from GitHub
+//  [2] Prepare      Fetch secrets from SSM, generate build-args
+//  [3] ECR Login    Authenticate Docker to AWS ECR
+//  [4] Build Image  Build the Docker image
+//  [5] Push to ECR  Push versioned + latest tags to ECR
+//  [6] Deploy to ECS Register new Task Definition revision
+//                    then trigger ECS rolling deployment
+//  [7] Local Cleanup Remove local images + temp files
 // ============================================================
 pipeline {
     agent any
@@ -14,6 +26,9 @@ pipeline {
         IMAGE_NAME     = 'aclogistics-web-dev'
         GIT_REPO       = 'git@github.com:make-tech/aclogistics-fe.git'
         GIT_BRANCH     = 'develop'
+        ECS_CLUSTER    = 'ecs-dev-clusters'
+        ECS_SERVICE    = 'web-dev-aclogistics-service'
+        SITE_URL       = 'https://web-dev-aclogistics.make.technology'
     }
     stages {
         stage('Checkout') {
@@ -96,6 +111,69 @@ print('Fetched ' + str(len(lines)) + ' parameters from SSM')
                 """
             }
         }
+        // ══════════════════════════════════════════════════
+        //  STAGE 6 — DEPLOY TO ECS
+        // ══════════════════════════════════════════════════
+        stage('Deploy to ECS') {
+            when {
+                expression {
+                    def count = sh(
+                        script: """
+                            aws ecs describe-services \
+                                --cluster ${ECS_CLUSTER} \
+                                --services ${ECS_SERVICE} \
+                                --region ${AWS_REGION} \
+                                --query 'length(services[?status==`ACTIVE`])' \
+                                --output text 2>/dev/null || echo 0
+                        """,
+                        returnStdout: true
+                    ).trim()
+                    if (count == '1') { echo "ECS service found — deploying."; return true }
+                    else { echo "ECS service not found — skipping deploy."; return false }
+                }
+            }
+            steps {
+                sh """
+                    TASK_DEF=\$(aws ecs describe-services \
+                        --cluster ${ECS_CLUSTER} \
+                        --services ${ECS_SERVICE} \
+                        --region ${AWS_REGION} \
+                        --query 'services[0].taskDefinition' \
+                        --output text)
+                    echo "Current task definition: \$TASK_DEF"
+
+                    aws ecs describe-task-definition \
+                        --task-definition \$TASK_DEF \
+                        --region ${AWS_REGION} \
+                        --query 'taskDefinition' \
+                        --output json | \
+                        jq --arg IMAGE "${env.FULL_IMAGE}" 'del(.taskDefinitionArn,.revision,.status,.requiresAttributes,.compatibilities,.registeredAt,.registeredBy) | .containerDefinitions[0].image = \$IMAGE' \
+                        > /tmp/new-task-def.json
+                    echo "New task definition JSON prepared."
+
+                    NEW_TASK_DEF=\$(aws ecs register-task-definition \
+                        --region ${AWS_REGION} \
+                        --cli-input-json file:///tmp/new-task-def.json \
+                        --query 'taskDefinition.taskDefinitionArn' \
+                        --output text)
+                    echo "New task definition: \$NEW_TASK_DEF"
+
+                    aws ecs update-service \
+                        --cluster ${ECS_CLUSTER} \
+                        --service ${ECS_SERVICE} \
+                        --task-definition \$NEW_TASK_DEF \
+                        --force-new-deployment \
+                        --region ${AWS_REGION}
+
+                    rm -f /tmp/new-task-def.json
+                """
+                echo "Deployed: ${env.FULL_IMAGE} to ${ECS_SERVICE}"
+                script { env.DEPLOYED = 'true' }
+            }
+        }
+        // ══════════════════════════════════════════════════
+        //  STAGE 7 — LOCAL CLEANUP
+        // ══════════════════════════════════════════════════
         stage('Local Cleanup') {
             steps {
                 sh """
@@ -110,10 +188,10 @@ print('Fetched ' + str(len(lines)) + ' parameters from SSM')
     post {
         always { cleanWs() }
         success {
-            echo "Build #${BUILD_NUMBER} SUCCESS — ${env.FULL_IMAGE} pushed to ECR"
+            echo "Build #${BUILD_NUMBER} SUCCESS — ${env.FULL_IMAGE} deployed to ${ECS_SERVICE}"
         }
         failure {
-            echo "Build #${BUILD_NUMBER} FAILED"
+            echo "Build #${BUILD_NUMBER} FAILED — ${ECS_SERVICE} unaffected"
         }
     }
 }

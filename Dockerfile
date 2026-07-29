@@ -2,12 +2,14 @@
 # ── Stage 1: Install dependencies ─────────────────────────────────────────────
 FROM node:20-alpine AS deps
 WORKDIR /app
-COPY package.json package-lock.json* ./
-RUN npm ci
+RUN npm install -g pnpm
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
 # ── Stage 2: Build Next.js app ─────────────────────────────────────────────────
 FROM node:20-alpine AS builder
 WORKDIR /app
+RUN npm install -g pnpm
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ARG STRAPI_API_URL
@@ -22,12 +24,13 @@ ENV STRAPI_MUTATION_TOKEN=$STRAPI_MUTATION_TOKEN
 ENV STRAPI_WEBHOOK_SECRET=$STRAPI_WEBHOOK_SECRET
 ENV NEXT_PUBLIC_STRAPI_API_URL=$NEXT_PUBLIC_STRAPI_API_URL
 ENV NEXT_PUBLIC_APP_ENV=$NEXT_PUBLIC_APP_ENV
-RUN npm run build
+RUN pnpm run build
 
 # ── Stage 3: Runtime ──────────────────────────────────────────────────────────
 FROM node:20-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
+RUN npm install -g pnpm
 RUN apk add --no-cache nginx nginx-mod-http-headers-more supervisor curl
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs

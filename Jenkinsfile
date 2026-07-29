@@ -186,7 +186,10 @@ print('Fetched ' + str(len(lines)) + ' parameters from SSM')
         }
     }
     post {
-        always { cleanWs() }
+        always {
+            sh 'docker system prune -f || true'
+            cleanWs()
+        }
         success {
             echo "Build #${BUILD_NUMBER} SUCCESS — ${env.FULL_IMAGE} deployed to ${ECS_SERVICE}"
         }

@@ -5,20 +5,28 @@
 //  Branch  : develop
 //  Trigger : GitHub webhook on push to develop
 //
-//  PIPELINE FLOW
+//  PIPELINE FLOW                                   SLACK
 //  ─────────────────────────────────────────────────────────
-//  [1] Checkout     Pull source code from GitHub
-//  [2] Prepare      Fetch secrets from SSM, generate build-args
-//  [3] ECR Login    Authenticate Docker to AWS ECR
-//  [4] Build Image  Build the Docker image
-//  [5] Push to ECR  Push versioned + latest tags to ECR
-//  [6] Deploy to ECS Register new Task Definition revision
-//                    then trigger ECS rolling deployment
-//  [7] Local Cleanup Remove local images + temp files
+//  [1] Checkout      Pull source from GitHub        1. Build Started
+//  [2] Prepare       Fetch secrets from SSM
+//  [3] ECR Login     Authenticate Docker to ECR
+//  [4] Build Image   Build the Docker image            (silent)
+//  [5] Trivy Scan    CVE scan + Jira ticket sync    2. Scan Result
+//  [5b] Security Gate  CRITICAL only — ask a human   Approval / Stopped
+//  [6] Image Report  Announce build metrics         3. Image Built
+//  [7] Push to ECR   Push versioned + latest tags   4. Pushed to ECR
+//  [8] Deploy to ECS Register new TD + rollout      5. Deploy Result
+//  [9] Local Cleanup Remove local images + temp
+//
+//  NOTE: `trivy image` requires the image to exist, so Build must
+//  physically precede Scan. Stage 4 therefore captures its metrics
+//  silently and Stage 6 announces them — putting the scan result
+//  ahead of the build card in the Slack feed.
 // ============================================================
 pipeline {
     agent any
     environment {
+        // ─── AWS ───────────────────────────────────────
         AWS_REGION     = 'ap-southeast-1'
         AWS_ACCOUNT_ID = '406821447154'
         ECR_REGISTRY   = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
@@ -29,22 +37,68 @@ pipeline {
         ECS_CLUSTER    = 'ecs-dev-clusters'
         ECS_SERVICE    = 'web-dev-aclogistics-service'
         SITE_URL       = 'https://web-dev-aclogistics.make.technology'
+        // ─── Slack ─────────────────────────────────────
+        SLACK_CHANNEL  = 'C0BL226P65V'
+        // Shared across all projects using the "Jenkins CI" Slack app.
+        // Only the channel above is project-specific.
+        SLACK_CRED     = 'slack-jenkins-ci-token'
+        // ─── Jira ──────────────────────────────────────
+        JIRA_BASE_URL  = 'https://make-tech.atlassian.net'
+        JIRA_EMAIL     = 'dexter.chavez@make.technology'
+        JIRA_PROJECT   = 'DEVOPS'
+        JIRA_LABEL     = 'trivy-aclogistics-web'
+        // ─── Security gate ─────────────────────────────
+        // 'off' → Trivy is advisory only. CRITICAL findings are
+        //         reported to Slack + Jira but never pause the build.
+        //         Agreed with the dev team for the develop branch.
+        // 'on'  → CRITICAL pauses the build for manual approval.
+        //         Flip this for staging/prod pipelines.
+        SECURITY_GATE = 'off'
+        // How long the approval prompt waits before aborting.
+        // Only used when SECURITY_GATE = 'on'.
+        TRIVY_GATE_TIMEOUT_MIN = '30'
     }
     stages {
+        // ══════════════════════════════════════════════════
+        //  STAGE 1 — CHECKOUT                    [SLACK 1/5]
+        // ══════════════════════════════════════════════════
         stage('Checkout') {
             steps {
+                script { env.CURRENT_STAGE = env.STAGE_NAME }
+                slackSend(
+                    channel: "${SLACK_CHANNEL}",
+                    tokenCredentialId: "${SLACK_CRED}",
+                    attachments: """[{
+                        "color": "#439FE0",
+                        "title": ":building_construction: Build Started",
+                        "fields": [
+                            {"title": "Environment", "value": "Development", "short": true},
+                            {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
+                            {"title": "Site", "value": "${SITE_URL}", "short": false},
+                            {"title": "Triggered by", "value": "${currentBuild.getBuildCauses()[0]?.shortDescription ?: 'Unknown'}", "short": false}
+                        ],
+                        "footer": "Jenkins CI | aclogistics-web",
+                        "ts": ${System.currentTimeMillis() / 1000L}
+                    }]"""
+                )
                 git branch: "${GIT_BRANCH}",
                     credentialsId: 'aclogistics-fe-github-deploy-key',
                     url: "${GIT_REPO}"
             }
         }
+        // ══════════════════════════════════════════════════
+        //  STAGE 2 — PREPARE
+        // ══════════════════════════════════════════════════
         stage('Prepare') {
             steps {
                 script {
+                    env.CURRENT_STAGE = env.STAGE_NAME
                     env.SHORT_SHA  = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
                     env.IMAGE_TAG  = "${env.BUILD_NUMBER}-${env.SHORT_SHA}"
                     env.FULL_IMAGE = "${ECR_REGISTRY}/${ECR_REPO}:${IMAGE_NAME}-${env.IMAGE_TAG}"
                     env.LATEST_TAG = "${ECR_REGISTRY}/${ECR_REPO}:${IMAGE_NAME}-latest"
+                    env.GIT_AUTHOR = sh(script: 'git log -1 --pretty=format:%an', returnStdout: true).trim()
+                    env.COMMIT_MSG = sh(script: 'git log -1 --pretty=format:%s', returnStdout: true).trim()
                     echo "Building: ${env.FULL_IMAGE}"
                 }
                 writeFile file: 'fetch-ssm.py', text: """
@@ -81,38 +135,518 @@ print('Fetched ' + str(len(lines)) + ' parameters from SSM')
                 sh 'python3 fetch-ssm.py'
             }
         }
+        // ══════════════════════════════════════════════════
+        //  STAGE 3 — ECR LOGIN
+        // ══════════════════════════════════════════════════
         stage('ECR Login') {
             steps {
+                script { env.CURRENT_STAGE = env.STAGE_NAME }
                 sh """
                     aws ecr get-login-password --region ${AWS_REGION} | \
                     docker login --username AWS --password-stdin ${ECR_REGISTRY}
                 """
             }
         }
+        // ══════════════════════════════════════════════════
+        //  STAGE 4 — BUILD IMAGE                    [no slack]
+        //  Metrics are captured here but announced later, so
+        //  the scan result lands in Slack first.
+        // ══════════════════════════════════════════════════
         stage('Build Image') {
             steps {
-                sh """
-                    docker build \
-                        --pull \
-                        --provenance=false \
-                        \$(awk -F= '{printf "--build-arg %s=%s ", \$1, substr(\$0, index(\$0,"=")+1)}' .build-args.env) \
-                        --tag ${IMAGE_NAME}:${env.IMAGE_TAG} \
-                        .
-                """
-            }
-        }
-        stage('Push to ECR') {
-            steps {
-                sh """
-                    docker tag  ${IMAGE_NAME}:${env.IMAGE_TAG} ${env.FULL_IMAGE}
-                    docker push ${env.FULL_IMAGE}
-                    docker tag  ${IMAGE_NAME}:${env.IMAGE_TAG} ${env.LATEST_TAG}
-                    docker push ${env.LATEST_TAG}
-                """
+                script {
+                    env.CURRENT_STAGE = env.STAGE_NAME
+                    def buildStart = System.currentTimeMillis()
+                    sh """
+                        docker build \
+                            --pull \
+                            --provenance=false \
+                            \$(awk -F= '{printf "--build-arg %s=%s ", \$1, substr(\$0, index(\$0,"=")+1)}' .build-args.env) \
+                            --tag ${IMAGE_NAME}:${env.IMAGE_TAG} \
+                            .
+                    """
+                    // Groovy's '/' returns BigDecimal even for integers, and BigDecimal
+                    // has no mod() — use intdiv() for integer division.
+                    long elapsed = (System.currentTimeMillis() - buildStart).intdiv(1000)
+                    env.BUILD_DURATION = "${elapsed.intdiv(60)}m ${elapsed % 60}s"
+                    env.IMAGE_SIZE = sh(
+                        script: "docker images --format '{{.Size}}' ${IMAGE_NAME}:${env.IMAGE_TAG} | head -1",
+                        returnStdout: true
+                    ).trim()
+                    echo "Image built in ${env.BUILD_DURATION} — size ${env.IMAGE_SIZE}"
+                }
             }
         }
         // ══════════════════════════════════════════════════
-        //  STAGE 6 — DEPLOY TO ECS
+        //  STAGE 5 — TRIVY SCAN                  [SLACK 2/5]
+        // ══════════════════════════════════════════════════
+        stage('Trivy Scan') {
+            steps {
+                script {
+                    env.CURRENT_STAGE = env.STAGE_NAME
+                    withCredentials([string(credentialsId: 'jira-api-token', variable: 'JIRA_TOKEN')]) {
+                        sh """
+                            trivy image \
+                                --exit-code 0 \
+                                --severity HIGH,CRITICAL \
+                                --format json \
+                                --output trivy-report.json \
+                                --no-progress \
+                                ${IMAGE_NAME}:${env.IMAGE_TAG}
+                            trivy image \
+                                --exit-code 0 \
+                                --severity HIGH,CRITICAL \
+                                --format table \
+                                --output trivy-report.txt \
+                                --no-progress \
+                                ${IMAGE_NAME}:${env.IMAGE_TAG}
+                        """
+                        echo "=== TRIVY SCAN REPORT ==="
+                        sh "cat trivy-report.txt"
+                        writeFile file: 'trivy-jira.py', text: """
+import json, sys, os, base64, hashlib, urllib.request, urllib.error, urllib.parse
+from datetime import datetime, timezone
+SCAN_TIMESTAMP = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+JIRA_BASE_URL  = '${JIRA_BASE_URL}'
+JIRA_EMAIL     = '${JIRA_EMAIL}'
+JIRA_TOKEN     = os.environ['JIRA_TOKEN']
+JIRA_PROJECT   = '${JIRA_PROJECT}'
+JIRA_LABEL     = '${JIRA_LABEL}'
+BUILD_NUMBER   = '${BUILD_NUMBER}'
+SHORT_SHA      = '${env.SHORT_SHA}'
+BUILD_URL      = '${BUILD_URL}'
+IMAGE_NAME     = '${IMAGE_NAME}:${env.IMAGE_TAG}'
+CVE_IDS_MARKER = 'CVE_IDS_MARKER: '
+auth    = base64.b64encode(f'{JIRA_EMAIL}:{JIRA_TOKEN}'.encode()).decode()
+headers = {'Authorization': f'Basic {auth}', 'Content-Type': 'application/json', 'Accept': 'application/json'}
+def jira_req(method, path, data=None):
+    if path.startswith('agile/'):
+        url = f'{JIRA_BASE_URL}/rest/{path}'
+    else:
+        url = f'{JIRA_BASE_URL}/rest/api/3/{path}'
+    body = json.dumps(data).encode() if data else None
+    req  = urllib.request.Request(url, data=body, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req) as resp:
+            body = resp.read()
+            return json.loads(body) if body else None
+    except urllib.error.HTTPError as e:
+        print(f'[Jira] HTTP {e.code}: {e.read().decode()}')
+        return None
+with open('trivy-report.json') as f:
+    trivy_data = json.load(f)
+cves = []
+for result in trivy_data.get('Results', []):
+    for vuln in result.get('Vulnerabilities', []) or []:
+        if vuln.get('Severity') in ('HIGH', 'CRITICAL'):
+            cves.append({'id': vuln.get('VulnerabilityID','N/A'), 'severity': vuln.get('Severity','N/A'), 'pkg': vuln.get('PkgName','N/A'), 'installed': vuln.get('InstalledVersion','N/A'), 'fixed': vuln.get('FixedVersion','N/A'), 'title': (vuln.get('Title','') or '')[:120]})
+cve_ids = set(c['id'] for c in cves)
+critical_count = sum(1 for c in cves if c['severity'] == 'CRITICAL')
+high_count     = sum(1 for c in cves if c['severity'] == 'HIGH')
+print(f'[Trivy] Found {len(cves)} CVEs — CRITICAL: {critical_count}, HIGH: {high_count}')
+cve_fingerprint = hashlib.md5(','.join(sorted(cve_ids)).encode()).hexdigest()[:8] if cve_ids else 'clean'
+cve_fp_label    = f'cve-fp-{cve_fingerprint}'
+jql    = f'project = {JIRA_PROJECT} AND labels = "{JIRA_LABEL}" AND statusCategory != Done ORDER BY created DESC'
+search = jira_req('POST', 'search/jql', {'jql': jql, 'maxResults': 10, 'fields': ['summary','status','description','labels']})
+existing_ticket = None; existing_fp_label = None
+def add_comment(key, text):
+    jira_req('POST', f'issue/{key}/comment', {'body':{'type':'doc','version':1,'content':[{'type':'paragraph','content':[{'type':'text','text':text}]}]}})
+    print(f'[Jira] Comment added to {key}.')
+def close_ticket(key):
+    trans = jira_req('GET', f'issue/{key}/transitions')
+    done_id = next((t['id'] for t in (trans or {}).get('transitions',[]) if t['name'].lower() in ('done','close','closed','resolved','complete')), None)
+    if not done_id: return
+    add_comment(key, f'All vulnerabilities resolved. Build #{BUILD_NUMBER} (commit {SHORT_SHA}) clean. Auto-closing.')
+    jira_req('POST', f'issue/{key}/transitions', {'transition':{'id':done_id}}); print(f'[Jira] Closed {key}.')
+def add_bypass_comment(key):
+    add_comment(key, f'Build #{BUILD_NUMBER} (commit {SHORT_SHA}) — same CVEs still present. Bypassing ticket creation.')
+def migrate_and_close_duplicate(dup_key, active_key):
+    dup_issue = jira_req('GET', f'issue/{dup_key}?fields=subtasks,description')
+    if not dup_issue: return
+    subtasks = dup_issue.get('fields', {}).get('subtasks', [])
+    migrated = []; failed = []
+    for st in subtasks:
+        sk = st['key']
+        summary = st.get('fields', {}).get('summary', '')
+        result = jira_req('PUT', f'issue/{sk}', {'fields': {'parent': {'key': active_key}}})
+        if result is not None:
+            migrated.append(sk)
+            print(f'[Jira] Migrated sub-task {sk} ("{summary[:50]}") → {active_key}')
+        else:
+            failed.append(sk)
+            print(f'[Jira] WARNING: Failed to migrate sub-task {sk} — will link instead')
+            jira_req('POST', f'issue/{sk}/comment', {'body': {'type': 'doc', 'version': 1, 'content': [{'type': 'paragraph', 'content': [{'type': 'text', 'text': f'Parent ticket {dup_key} was superseded by {active_key}. This sub-task could not be migrated automatically — please re-link manually.'}]}]}})
+    migrated_summary = ', '.join(migrated) if migrated else 'None'
+    failed_summary   = ', '.join(failed)   if failed   else 'None'
+    add_comment(dup_key,
+        f'Superseded by {active_key}. This ticket was created by a prior pipeline run that incorrectly '
+        f'opened new tickets instead of updating the existing one. '
+        f'Sub-tasks migrated to {active_key}: {migrated_summary}. '
+        f'Sub-tasks that could not be migrated: {failed_summary}. Auto-closing.'
+    )
+    close_ticket(dup_key)
+    return migrated, failed
+if search and search.get('issues'):
+    all_open = search['issues']
+    existing_ticket   = all_open[0]
+    existing_fp_label = next((l for l in existing_ticket['fields'].get('labels',[]) if l.startswith('cve-fp-')), None)
+    print(f'[Jira] Active ticket: {existing_ticket["key"]} fp={existing_fp_label} | Open duplicates: {len(all_open)-1}')
+    for dup in all_open[1:]:
+        print(f'[Jira] Migrating sub-tasks and closing duplicate: {dup["key"]} → {existing_ticket["key"]}')
+        migrate_and_close_duplicate(dup['key'], existing_ticket['key'])
+def get_old_cve_ids_from_ticket(key):
+    issue = jira_req('GET', f'issue/{key}?fields=description')
+    if not issue: return set()
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get('type') == 'text' and CVE_IDS_MARKER in node.get('text',''):
+                return set(i.strip() for i in node['text'].split(CVE_IDS_MARKER,1)[1].strip().split(',') if i.strip())
+            for child in node.get('content', []):
+                r = walk(child)
+                if r is not None: return r
+        elif isinstance(node, list):
+            for item in node:
+                r = walk(item)
+                if r is not None: return r
+        return None
+    return walk(issue.get('fields',{}).get('description') or {}) or set()
+def get_resolved_cve_subtask_keys(key):
+    issue = jira_req('GET', f'issue/{key}?fields=subtasks')
+    if not issue: return {}
+    resolved = {}
+    for st in issue.get('fields',{}).get('subtasks',[]):
+        s = st.get('fields',{}).get('summary','')
+        if '[Resolved]' in s:
+            try: resolved[s.split('[Resolved]')[1].strip().split('—')[0].strip()] = st['key']
+            except: pass
+    return resolved
+def build_description(cves, cve_ids, resolved_subtasks=None, new_cve_ids=None):
+    resolved_subtasks = resolved_subtasks or {}
+    new_cve_ids = new_cve_ids or set()
+    has_remarks = bool(resolved_subtasks) or bool(new_cve_ids)
+    def th(t): return {'type':'tableHeader','content':[{'type':'paragraph','content':[{'type':'text','text':t,'marks':[{'type':'strong'}]}]}]}
+    def td(t,marks=None): return {'type':'tableCell','content':[{'type':'paragraph','content':[{'type':'text','text':t,'marks':marks or []}]}]}
+    headers = [th('CVE ID'),th('Severity'),th('Package'),th('Installed'),th('Fixed In'),th('Description')]
+    if has_remarks: headers.append(th('Remarks'))
+    rows = []
+    for c in sorted(cves, key=lambda x:(x['severity'],x['id'])):
+        cells = [td(c['id'],[{'type':'strong'}]),td(c['severity']),td(c['pkg']),td(c['installed']),td(c['fixed']),td(c['title'])]
+        if has_remarks:
+            if c['id'] in new_cve_ids:
+                cells.append(td(f'Newly detected — {SCAN_TIMESTAMP}', [{'type':'strong'}]))
+            else:
+                cells.append(td('—'))
+        rows.append({'type':'tableRow','content':cells})
+    for cve_id in sorted(resolved_subtasks):
+        sk = resolved_subtasks[cve_id]; url = f'{JIRA_BASE_URL}/browse/{sk}'
+        rm = [{'type':'text','text':sk,'marks':[{'type':'link','attrs':{'href':url}}]}] if sk else [{'type':'text','text':'—'}]
+        cells = [td(cve_id,[{'type':'strong'},{'type':'strike'}]),td('RESOLVED',[{'type':'strike'}]),td('—'),td('—'),td('—'),td('—'),{'type':'tableCell','content':[{'type':'paragraph','content':rm}]}]
+        rows.append({'type':'tableRow','content':cells})
+    return {'type':'doc','version':1,'content':[
+        {'type':'paragraph','content':[{'type':'text','text':'Trivy scan detected HIGH/CRITICAL vulnerabilities in image '},{'type':'text','text':IMAGE_NAME,'marks':[{'type':'code'}]}]},
+        {'type':'paragraph','content':[{'type':'text','text':f'Build: #{BUILD_NUMBER} | Commit: {SHORT_SHA}'}]},
+        {'type':'paragraph','content':[{'type':'text','text':'Jenkins Build: '},{'type':'text','text':BUILD_URL,'marks':[{'type':'link','attrs':{'href':BUILD_URL}}]}]},
+        {'type':'table','attrs':{'isNumberColumnEnabled':False,'layout':'default'},'content':[{'type':'tableRow','content':headers},*rows]},
+        {'type':'paragraph','content':[{'type':'text','text':f'CVE_IDS_MARKER: {",".join(sorted(cve_ids))}','marks':[{'type':'em'}]}]},
+    ]}
+def add_to_active_sprint(issue_key):
+    boards = jira_req('GET', f'agile/1.0/board?projectKeyOrId={JIRA_PROJECT}&type=scrum') or {}
+    board_list = boards.get('values', [])
+    if not board_list: print(f'[Jira] No scrum board found — skipping sprint.'); return
+    board_id = board_list[0]['id']
+    sprints  = jira_req('GET', f'agile/1.0/board/{board_id}/sprint?state=active') or {}
+    sprint_list = sprints.get('values', [])
+    if not sprint_list: print(f'[Jira] No active sprint — skipping.'); return
+    sprint_id = sprint_list[0]['id']
+    jira_req('POST', f'agile/1.0/sprint/{sprint_id}/issue', {'issues': [issue_key]})
+    print(f'[Jira] {issue_key} added to sprint {sprint_list[0].get("name",sprint_id)}.')
+def create_ticket(cves, cve_ids):
+    severity_tag = 'CRITICAL' if any(c['severity']=='CRITICAL' for c in cves) else 'HIGH'
+    result = jira_req('POST', 'issue', {'fields': {'project':{'key':JIRA_PROJECT},'summary':f'[Trivy] {severity_tag} vulnerabilities in {IMAGE_NAME} — Build #{BUILD_NUMBER}','description':build_description(cves,cve_ids),'issuetype':{'name':'Task'},'labels':[JIRA_LABEL,'security','trivy',cve_fp_label]}})
+    if result: add_to_active_sprint(result['key']); print(f'[Jira] Created: {result["key"]}'); return result['key']
+    return None
+def create_subtask(parent_key, cve_id):
+    result = jira_req('POST', 'issue', {'fields': {'project':{'key':JIRA_PROJECT},'summary':f'[Resolved] {cve_id} — Build #{BUILD_NUMBER}','issuetype':{'name':'Subtask'},'parent':{'key':parent_key},'description':{'type':'doc','version':1,'content':[{'type':'paragraph','content':[{'type':'text','text':f'CVE {cve_id} resolved in build #{BUILD_NUMBER} (commit {SHORT_SHA}). Auto-closed.'}]}]}}})
+    if not result: return None
+    sk = result['key']
+    trans = jira_req('GET', f'issue/{sk}/transitions')
+    done_id = next((t['id'] for t in (trans or {}).get('transitions',[]) if t['name'].lower() in ('done','close','closed','resolved','complete')), None)
+    if done_id: jira_req('POST', f'issue/{sk}/transitions', {'transition':{'id':done_id}}); print(f'[Jira] Sub-task {sk} closed.')
+    return sk
+jira_ticket_key = None
+resolved_subtasks = {}
+old_cve_ids = set()
+new_cve_ids_detected = set()
+resolved_cve_ids_detected = set()
+remaining_old_cves = set()
+if not cve_ids:
+    if existing_ticket: close_ticket(existing_ticket['key']); jira_ticket_key = existing_ticket['key']
+else:
+    if not existing_ticket:
+        jira_ticket_key = create_ticket(cves, cve_ids)
+    else:
+        ticket_key = existing_ticket['key']
+        if existing_fp_label == cve_fp_label:
+            add_bypass_comment(ticket_key); resolved_subtasks = get_resolved_cve_subtask_keys(ticket_key); jira_ticket_key = ticket_key
+        elif existing_fp_label is None:
+            existing_labels = existing_ticket['fields'].get('labels',[])
+            jira_req('PUT', f'issue/{ticket_key}', {'fields':{'labels':existing_labels+[cve_fp_label]}})
+            add_bypass_comment(ticket_key); resolved_subtasks = get_resolved_cve_subtask_keys(ticket_key); jira_ticket_key = ticket_key
+        else:
+            old_cve_ids = get_old_cve_ids_from_ticket(ticket_key)
+            resolved_cve_ids_detected = old_cve_ids - cve_ids
+            remaining_old_cves = old_cve_ids & cve_ids
+            new_cve_ids_detected = cve_ids - old_cve_ids
+            already_resolved_map = get_resolved_cve_subtask_keys(ticket_key)
+            already_resolved_cves = set(already_resolved_map.keys())
+            new_to_resolve = resolved_cve_ids_detected - already_resolved_cves
+            resolved_subtasks = dict(already_resolved_map)
+            for cve_id in sorted(new_to_resolve):
+                sk = create_subtask(ticket_key, cve_id)
+                if sk: resolved_subtasks[cve_id] = sk
+            existing_labels = existing_ticket['fields'].get('labels',[])
+            updated_labels = [l for l in existing_labels if not l.startswith('cve-fp-')] + [cve_fp_label]
+            jira_req('PUT', f'issue/{ticket_key}', {'fields': {'description': build_description(cves, cve_ids, resolved_subtasks, new_cve_ids_detected), 'labels': updated_labels}})
+            new_list = ', '.join(sorted(new_cve_ids_detected)) if new_cve_ids_detected else 'None'
+            res_list = ', '.join(sorted(resolved_cve_ids_detected)) if resolved_cve_ids_detected else 'None'
+            pen_list = ', '.join(sorted(remaining_old_cves)) if remaining_old_cves else 'None'
+            delta_msg = (
+                f'Build #{BUILD_NUMBER} (commit {SHORT_SHA}) — CVE Update | '
+                f'NEW: {len(new_cve_ids_detected)} ({new_list}) | '
+                f'RESOLVED: {len(resolved_cve_ids_detected)} ({res_list}) | '
+                f'PENDING: {len(remaining_old_cves)} ({pen_list}) | '
+                f'Sub-tasks created: {len(new_to_resolve)}'
+            )
+            add_comment(ticket_key, delta_msg)
+            jira_ticket_key = ticket_key
+scan_color = 'danger' if critical_count > 0 else ('warning' if high_count > 0 else 'good')
+scan_title = ':shield: Trivy Scan — Vulnerabilities Found' if cve_ids else ':white_check_mark: Trivy Scan — All Clear'
+jira_link  = f'<{JIRA_BASE_URL}/browse/{jira_ticket_key}|{jira_ticket_key}>' if jira_ticket_key else 'None'
+SECURITY_GATE = '${SECURITY_GATE}'
+if critical_count > 0 and SECURITY_GATE == 'on':
+    gate_status = ':no_entry: CRITICAL found — build PAUSED awaiting approval'
+elif critical_count > 0:
+    gate_status = ':warning: CRITICAL found — gate is OFF on develop, build continuing'
+else:
+    gate_status = ':white_check_mark: No CRITICAL — continuing automatically'
+slack_fields = [{'title':'Image','value':IMAGE_NAME,'short':False},{'title':'CRITICAL','value':str(critical_count),'short':True},{'title':'HIGH','value':str(high_count),'short':True},{'title':'Security Gate','value':gate_status,'short':False},{'title':'Jira Ticket','value':jira_link,'short':False}]
+if existing_ticket and (new_cve_ids_detected or resolved_cve_ids_detected or remaining_old_cves):
+    slack_fields.append({'title':'CVE Delta','value':f'NEW: {len(new_cve_ids_detected)} | RESOLVED: {len(resolved_cve_ids_detected)} | PENDING: {len(remaining_old_cves)}','short':False})
+    if new_cve_ids_detected: slack_fields.append({'title':'NEW CVEs','value':', '.join(sorted(new_cve_ids_detected)),'short':False})
+    if resolved_cve_ids_detected: slack_fields.append({'title':'Resolved CVEs','value':', '.join(sorted(resolved_cve_ids_detected)),'short':False})
+if resolved_subtasks:
+    slack_fields.append({'title':'Resolved Sub-tasks','value':chr(10).join(f':white_check_mark: <{JIRA_BASE_URL}/browse/{sk}|{sk}> — {cve_id}' for cve_id,sk in sorted(resolved_subtasks.items())),'short':False})
+with open('trivy-slack.txt','w') as f:
+    f.write(json.dumps([{'color':scan_color,'title':scan_title,'fields':slack_fields,'footer':f'Jenkins CI | aclogistics-web | <{BUILD_URL}artifact/trivy-report.txt|Download Report>'}]))
+# Hand the counts back to Groovy so the Security Gate stage knows whether to fire.
+with open('trivy-counts.txt','w') as f:
+    f.write(f'{critical_count} {high_count}')
+print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}, Jira: {jira_ticket_key or "N/A"}, NEW: {len(new_cve_ids_detected)}, RESOLVED: {len(resolved_cve_ids_detected)}, PENDING: {len(remaining_old_cves)}')
+"""
+                        sh 'JIRA_TOKEN=$JIRA_TOKEN python3 trivy-jira.py'
+                        script {
+                            // Lift the counts into env BEFORE post{always} deletes the file,
+                            // so the Security Gate stage can read them.
+                            def parts = readFile('trivy-counts.txt').trim().split(/\s+/)
+                            env.TRIVY_CRITICAL = parts[0]
+                            env.TRIVY_HIGH     = parts[1]
+                            echo "Trivy: ${env.TRIVY_CRITICAL} CRITICAL, ${env.TRIVY_HIGH} HIGH"
+
+                            def attachment = readFile('trivy-slack.txt').trim()
+                            slackSend(
+                                channel: "${SLACK_CHANNEL}",
+                                tokenCredentialId: "${SLACK_CRED}",
+                                attachments: attachment
+                            )
+                        }
+                    }
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'trivy-report.txt', allowEmptyArchive: true
+                    sh 'rm -f trivy-jira.py trivy-report.json trivy-slack.txt trivy-counts.txt || true'
+                }
+            }
+        }
+        // ══════════════════════════════════════════════════
+        //  STAGE 5b — SECURITY GATE            [conditional]
+        //
+        //  Fires ONLY when the scan found CRITICAL CVEs.
+        //  HIGH-only findings skip this stage entirely and the
+        //  build continues automatically.
+        //
+        //  Placed before Push to ECR, so aborting here means
+        //  nothing ever reaches the registry or ECS.
+        // ══════════════════════════════════════════════════
+        stage('Security Gate') {
+            when {
+                allOf {
+                    expression { return env.SECURITY_GATE == 'on' }
+                    expression { return (env.TRIVY_CRITICAL ?: '0').toInteger() > 0 }
+                }
+            }
+            steps {
+                script {
+                    env.CURRENT_STAGE = env.STAGE_NAME
+                    slackSend(
+                        channel: "${SLACK_CHANNEL}",
+                        tokenCredentialId: "${SLACK_CRED}",
+                        attachments: """[{
+                            "color": "danger",
+                            "title": ":no_entry: Security Gate — Approval Required",
+                            "fields": [
+                                {"title": "CRITICAL", "value": "${env.TRIVY_CRITICAL}", "short": true},
+                                {"title": "HIGH", "value": "${env.TRIVY_HIGH}", "short": true},
+                                {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
+                                {"title": "Auto-abort in", "value": "${TRIVY_GATE_TIMEOUT_MIN} min", "short": true},
+                                {"title": "Action Required", "value": "<${BUILD_URL}input|Approve or abort this build in Jenkins>", "short": false}
+                            ],
+                            "footer": "Jenkins CI | aclogistics-web | Nothing pushed to ECR yet",
+                            "ts": ${System.currentTimeMillis() / 1000L}
+                        }]"""
+                    )
+
+                    // Default is 'Abort build' — a careless Submit is fail-safe.
+                    def decision = 'Abort build'
+                    def timedOut = false
+                    try {
+                        timeout(time: "${TRIVY_GATE_TIMEOUT_MIN}".toInteger(), unit: 'MINUTES') {
+                            decision = input(
+                                message: "Trivy found ${env.TRIVY_CRITICAL} CRITICAL CVE(s) in ${IMAGE_NAME}:${env.IMAGE_TAG}. Continue?",
+                                ok: 'Submit',
+                                parameters: [
+                                    choice(
+                                        name: 'ACTION',
+                                        choices: ['Abort build', 'Continue and deploy'],
+                                        description: 'Review the archived Trivy report and the Jira ticket before continuing.'
+                                    )
+                                ]
+                            )
+                        }
+                    } catch (err) {
+                        // Thrown both by the timeout expiring and by clicking Abort.
+                        timedOut = true
+                        decision = 'Abort build'
+                    }
+
+                    if (decision != 'Continue and deploy') {
+                        env.GATE_ABORTED = 'true'
+                        def why = timedOut
+                            ? "No response within ${TRIVY_GATE_TIMEOUT_MIN} minutes — auto-aborted."
+                            : "Aborted at the security gate by the reviewer."
+                        slackSend(
+                            channel: "${SLACK_CHANNEL}",
+                            tokenCredentialId: "${SLACK_CRED}",
+                            attachments: """[{
+                                "color": "danger",
+                                "title": ":octagonal_sign: Security Gate — Build Stopped",
+                                "fields": [
+                                    {"title": "CRITICAL", "value": "${env.TRIVY_CRITICAL}", "short": true},
+                                    {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
+                                    {"title": "Reason", "value": "${why}", "short": false},
+                                    {"title": "Commit", "value": "`${env.SHORT_SHA}` ${env.COMMIT_MSG}", "short": false}
+                                ],
+                                "footer": "Not pushed to ECR. ${ECS_SERVICE} unchanged. | <${BUILD_URL}|View Build>",
+                                "ts": ${System.currentTimeMillis() / 1000L}
+                            }]"""
+                        )
+                        error("Security gate: ${why} (${env.TRIVY_CRITICAL} CRITICAL CVEs)")
+                    }
+
+                    slackSend(
+                        channel: "${SLACK_CHANNEL}",
+                        tokenCredentialId: "${SLACK_CRED}",
+                        attachments: """[{
+                            "color": "warning",
+                            "title": ":unlock: Security Gate — Override Approved",
+                            "fields": [
+                                {"title": "CRITICAL", "value": "${env.TRIVY_CRITICAL}", "short": true},
+                                {"title": "HIGH", "value": "${env.TRIVY_HIGH}", "short": true},
+                                {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
+                                {"title": "Decision", "value": "Proceeding to ECR and ECS despite CRITICAL findings.", "short": false}
+                            ],
+                            "footer": "Jenkins CI | aclogistics-web | <${BUILD_URL}|View Build>",
+                            "ts": ${System.currentTimeMillis() / 1000L}
+                        }]"""
+                    )
+                }
+            }
+        }
+        // ══════════════════════════════════════════════════
+        //  STAGE 6 — IMAGE REPORT                [SLACK 3/5]
+        //  Announces the build metrics captured in Stage 4.
+        // ══════════════════════════════════════════════════
+        stage('Image Report') {
+            steps {
+                script { env.CURRENT_STAGE = env.STAGE_NAME }
+                slackSend(
+                    channel: "${SLACK_CHANNEL}",
+                    tokenCredentialId: "${SLACK_CRED}",
+                    attachments: """[{
+                        "color": "#439FE0",
+                        "title": ":hammer_and_wrench: Image Built",
+                        "fields": [
+                            {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
+                            {"title": "Duration", "value": "${env.BUILD_DURATION}", "short": true},
+                            {"title": "Image Size", "value": "${env.IMAGE_SIZE}", "short": true},
+                            {"title": "Author", "value": "${env.GIT_AUTHOR}", "short": true},
+                            {"title": "Commit", "value": "`${env.SHORT_SHA}` ${env.COMMIT_MSG}", "short": false}
+                        ],
+                        "footer": "Jenkins CI | aclogistics-web",
+                        "ts": ${System.currentTimeMillis() / 1000L}
+                    }]"""
+                )
+            }
+        }
+        // ══════════════════════════════════════════════════
+        //  STAGE 7 — PUSH TO ECR                 [SLACK 4/5]
+        // ══════════════════════════════════════════════════
+        stage('Push to ECR') {
+            steps {
+                script {
+                    env.CURRENT_STAGE = env.STAGE_NAME
+                    sh """
+                        docker tag  ${IMAGE_NAME}:${env.IMAGE_TAG} ${env.FULL_IMAGE}
+                        docker push ${env.FULL_IMAGE}
+                        docker tag  ${IMAGE_NAME}:${env.IMAGE_TAG} ${env.LATEST_TAG}
+                        docker push ${env.LATEST_TAG}
+                    """
+                    // Compressed size as stored in ECR (differs from local uncompressed size)
+                    env.ECR_SIZE = sh(
+                        script: """
+                            BYTES=\$(aws ecr describe-images \
+                                --repository-name ${ECR_REPO} \
+                                --image-ids imageTag=${IMAGE_NAME}-${env.IMAGE_TAG} \
+                                --region ${AWS_REGION} \
+                                --query 'imageDetails[0].imageSizeInBytes' \
+                                --output text 2>/dev/null || echo 0)
+                            awk -v b="\$BYTES" 'BEGIN { printf "%.1f MB", b/1024/1024 }'
+                        """,
+                        returnStdout: true
+                    ).trim()
+                    slackSend(
+                        channel: "${SLACK_CHANNEL}",
+                        tokenCredentialId: "${SLACK_CRED}",
+                        attachments: """[{
+                            "color": "#439FE0",
+                            "title": ":package: Pushed to ECR",
+                            "fields": [
+                                {"title": "Repository", "value": "${ECR_REPO}", "short": true},
+                                {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
+                                {"title": "Tag", "value": "`${IMAGE_NAME}-${env.IMAGE_TAG}`", "short": false},
+                                {"title": "Size (compressed in ECR)", "value": "${env.ECR_SIZE}", "short": true},
+                                {"title": "Size (local uncompressed)", "value": "${env.IMAGE_SIZE}", "short": true}
+                            ],
+                            "footer": "Jenkins CI | aclogistics-web",
+                            "ts": ${System.currentTimeMillis() / 1000L}
+                        }]"""
+                    )
+                }
+            }
+        }
+        // ══════════════════════════════════════════════════
+        //  STAGE 8 — DEPLOY TO ECS               [SLACK 5/5]
         // ══════════════════════════════════════════════════
         stage('Deploy to ECS') {
             when {
@@ -133,54 +667,159 @@ print('Fetched ' + str(len(lines)) + ' parameters from SSM')
                 }
             }
             steps {
-                sh """
-                    TASK_DEF=\$(aws ecs describe-services \
-                        --cluster ${ECS_CLUSTER} \
-                        --services ${ECS_SERVICE} \
-                        --region ${AWS_REGION} \
-                        --query 'services[0].taskDefinition' \
-                        --output text)
-                    echo "Current task definition: \$TASK_DEF"
+                script {
+                    env.CURRENT_STAGE = env.STAGE_NAME
+                    // ── Capture the task definition running BEFORE we touch anything
+                    env.OLD_TASK_DEF = sh(
+                        script: """
+                            aws ecs describe-services \
+                                --cluster ${ECS_CLUSTER} \
+                                --services ${ECS_SERVICE} \
+                                --region ${AWS_REGION} \
+                                --query 'services[0].taskDefinition' \
+                                --output text
+                        """,
+                        returnStdout: true
+                    ).trim()
+                    echo "Current task definition: ${env.OLD_TASK_DEF}"
 
-                    aws ecs describe-task-definition \
-                        --task-definition \$TASK_DEF \
-                        --region ${AWS_REGION} \
-                        --query 'taskDefinition' \
-                        --output json | \
-                        jq --arg IMAGE "${env.FULL_IMAGE}" 'del(.taskDefinitionArn,.revision,.status,.requiresAttributes,.compatibilities,.registeredAt,.registeredBy) | .containerDefinitions[0].image = \$IMAGE' \
-                        > /tmp/new-task-def.json
-                    echo "New task definition JSON prepared."
+                    // ── Register a new revision with the freshly pushed image
+                    env.NEW_TASK_DEF = sh(
+                        script: """
+                            aws ecs describe-task-definition \
+                                --task-definition ${env.OLD_TASK_DEF} \
+                                --region ${AWS_REGION} \
+                                --query 'taskDefinition' \
+                                --output json | \
+                                jq --arg IMAGE "${env.FULL_IMAGE}" 'del(.taskDefinitionArn,.revision,.status,.requiresAttributes,.compatibilities,.registeredAt,.registeredBy) | .containerDefinitions[0].image = \$IMAGE' \
+                                > /tmp/new-task-def-web.json
+                            aws ecs register-task-definition \
+                                --region ${AWS_REGION} \
+                                --cli-input-json file:///tmp/new-task-def-web.json \
+                                --query 'taskDefinition.taskDefinitionArn' \
+                                --output text
+                        """,
+                        returnStdout: true
+                    ).trim()
+                    echo "New task definition: ${env.NEW_TASK_DEF}"
 
-                    NEW_TASK_DEF=\$(aws ecs register-task-definition \
-                        --region ${AWS_REGION} \
-                        --cli-input-json file:///tmp/new-task-def.json \
-                        --query 'taskDefinition.taskDefinitionArn' \
-                        --output text)
-                    echo "New task definition: \$NEW_TASK_DEF"
+                    // ── Trigger the rolling deployment
+                    sh """
+                        aws ecs update-service \
+                            --cluster ${ECS_CLUSTER} \
+                            --service ${ECS_SERVICE} \
+                            --task-definition ${env.NEW_TASK_DEF} \
+                            --force-new-deployment \
+                            --region ${AWS_REGION} > /dev/null
+                        rm -f /tmp/new-task-def-web.json
+                    """
 
-                    aws ecs update-service \
-                        --cluster ${ECS_CLUSTER} \
-                        --service ${ECS_SERVICE} \
-                        --task-definition \$NEW_TASK_DEF \
-                        --force-new-deployment \
-                        --region ${AWS_REGION}
+                    // ── VERIFY the service actually rolled over.
+                    //    Warn-only: a timeout must never fail the build, so we
+                    //    swallow the exit code and read back the live state instead.
+                    echo "Waiting for ECS service to stabilize (up to ~10 min)..."
+                    def waitResult = sh(
+                        script: """
+                            aws ecs wait services-stable \
+                                --cluster ${ECS_CLUSTER} \
+                                --services ${ECS_SERVICE} \
+                                --region ${AWS_REGION} > /dev/null 2>&1 && echo STABLE || echo TIMEOUT
+                        """,
+                        returnStdout: true
+                    ).trim()
 
-                    rm -f /tmp/new-task-def.json
-                """
-                echo "Deployed: ${env.FULL_IMAGE} to ${ECS_SERVICE}"
-                script { env.DEPLOYED = 'true' }
+                    // ── Read back what the service is ACTUALLY running now
+                    def liveTaskDef = sh(
+                        script: """
+                            aws ecs describe-services \
+                                --cluster ${ECS_CLUSTER} \
+                                --services ${ECS_SERVICE} \
+                                --region ${AWS_REGION} \
+                                --query 'services[0].taskDefinition' \
+                                --output text
+                        """,
+                        returnStdout: true
+                    ).trim()
+                    def runningCount = sh(
+                        script: """
+                            aws ecs describe-services \
+                                --cluster ${ECS_CLUSTER} \
+                                --services ${ECS_SERVICE} \
+                                --region ${AWS_REGION} \
+                                --query 'services[0].runningCount' \
+                                --output text
+                        """,
+                        returnStdout: true
+                    ).trim()
+                    def desiredCount = sh(
+                        script: """
+                            aws ecs describe-services \
+                                --cluster ${ECS_CLUSTER} \
+                                --services ${ECS_SERVICE} \
+                                --region ${AWS_REGION} \
+                                --query 'services[0].desiredCount' \
+                                --output text
+                        """,
+                        returnStdout: true
+                    ).trim()
+
+                    def replaced = (liveTaskDef == env.NEW_TASK_DEF)
+                    def stable   = (waitResult == 'STABLE')
+                    env.DEPLOYED = 'true'
+
+                    def oldRev  = env.OLD_TASK_DEF.tokenize('/').last()
+                    def newRev  = env.NEW_TASK_DEF.tokenize('/').last()
+                    def liveRev = liveTaskDef.tokenize('/').last()
+
+                    def title, color, verdict
+                    if (replaced && stable) {
+                        title   = ':white_check_mark: Deploy to ECS — Service Replaced'
+                        color   = 'good'
+                        verdict = "Service is running the new revision and reached a stable state."
+                    } else if (replaced && !stable) {
+                        title   = ':warning: Deploy to ECS — Replaced, Not Yet Stable'
+                        color   = 'warning'
+                        verdict = "New revision is attached but the service did not stabilize within the wait window. Tasks may still be starting — check ECS."
+                    } else {
+                        title   = ':warning: Deploy to ECS — Rollover NOT Confirmed'
+                        color   = 'warning'
+                        verdict = "Service is still on `${liveRev}`. The new revision did not take effect. Check ECS events and task stopped reasons."
+                    }
+                    echo "ECS verify — wait=${waitResult} replaced=${replaced} live=${liveRev} running=${runningCount}/${desiredCount}"
+
+                    slackSend(
+                        channel: "${SLACK_CHANNEL}",
+                        tokenCredentialId: "${SLACK_CRED}",
+                        attachments: """[{
+                            "color": "${color}",
+                            "title": "${title}",
+                            "fields": [
+                                {"title": "Service", "value": "${ECS_SERVICE}", "short": false},
+                                {"title": "Previous Revision", "value": "`${oldRev}`", "short": true},
+                                {"title": "New Revision", "value": "`${newRev}`", "short": true},
+                                {"title": "Now Running", "value": "`${liveRev}`", "short": true},
+                                {"title": "Tasks", "value": "${runningCount}/${desiredCount} running", "short": true},
+                                {"title": "Site", "value": "${SITE_URL}", "short": false},
+                                {"title": "Status", "value": "${verdict}", "short": false}
+                            ],
+                            "footer": "Jenkins CI | aclogistics-web | <${BUILD_URL}|View Build>",
+                            "ts": ${System.currentTimeMillis() / 1000L}
+                        }]"""
+                    )
+                }
             }
         }
         // ══════════════════════════════════════════════════
-        //  STAGE 7 — LOCAL CLEANUP
+        //  STAGE 9 — LOCAL CLEANUP
         // ══════════════════════════════════════════════════
         stage('Local Cleanup') {
             steps {
+                script { env.CURRENT_STAGE = env.STAGE_NAME }
                 sh """
                     docker rmi ${IMAGE_NAME}:${env.IMAGE_TAG} || true
                     docker rmi ${env.FULL_IMAGE}               || true
                     docker rmi ${env.LATEST_TAG}               || true
-                    rm -f .build-args.env fetch-ssm.py
+                    rm -f .build-args.env fetch-ssm.py trivy-report.txt
                 """
             }
         }
@@ -194,7 +833,35 @@ print('Fetched ' + str(len(lines)) + ' parameters from SSM')
             echo "Build #${BUILD_NUMBER} SUCCESS — ${env.FULL_IMAGE} deployed to ${ECS_SERVICE}"
         }
         failure {
-            echo "Build #${BUILD_NUMBER} FAILED — ${ECS_SERVICE} unaffected"
+            script {
+                // The Security Gate already posted its own explanatory card —
+                // don't double-notify for the same stop.
+                if (env.GATE_ABORTED == 'true') {
+                    echo "Build stopped at the security gate; failure card suppressed."
+                } else {
+                    slackSend(
+                        channel: "${SLACK_CHANNEL}",
+                        tokenCredentialId: "${SLACK_CRED}",
+                        attachments: """[{
+                            "color": "danger",
+                            "title": ":x: Build Failed",
+                            "fields": [
+                                {"title": "Environment", "value": "Development", "short": true},
+                                {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
+                                {"title": "Site", "value": "${SITE_URL}", "short": false},
+                                {"title": "Author", "value": "${env.GIT_AUTHOR ?: 'N/A'}", "short": true},
+                                {"title": "Failed Stage", "value": "${env.CURRENT_STAGE ?: 'Unknown'}", "short": true},
+                                {"title": "Commit", "value": "`${env.SHORT_SHA ?: 'N/A'}` ${env.COMMIT_MSG ?: ''}", "short": false}
+                            ],
+                            "footer": "ECS unaffected. | <${BUILD_URL}console|View Console Log>",
+                            "ts": ${System.currentTimeMillis() / 1000L}
+                        }]"""
+                    )
+                }
+            }
+        }
+        aborted {
+            echo "Build #${BUILD_NUMBER} ABORTED — ${ECS_SERVICE} unaffected"
         }
     }
 }

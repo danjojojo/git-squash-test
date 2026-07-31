@@ -48,14 +48,23 @@ pipeline {
         JIRA_PROJECT   = 'DEVOPS'
         JIRA_LABEL     = 'trivy-aclogistics-web'
         // ─── Security gate ─────────────────────────────
-        // 'off' → Trivy is advisory only. CRITICAL findings are
-        //         reported to Slack + Jira but never pause the build.
-        //         Agreed with the dev team for the develop branch.
-        // 'on'  → CRITICAL pauses the build for manual approval.
-        //         Flip this for staging/prod pipelines.
-        SECURITY_GATE = 'off'
-        // How long the approval prompt waits before aborting.
-        // Only used when SECURITY_GATE = 'on'.
+        //  ⬇ EDIT THESE TWO ⬇
+        //  Controls whether a Trivy finding of that severity
+        //  PAUSES the build for manual approval.
+        //
+        //    'on'  → that severity pauses the build
+        //    'off' → that severity is reported only (Slack + Jira)
+        //
+        //  Both 'off' = Trivy is purely advisory. This is the
+        //  current agreement with the dev team for develop.
+        //  Turn 'on' for staging/prod pipelines.
+        //
+        //  They are independent — e.g. CRITICAL 'on' + HIGH 'off'
+        //  pauses only on CRITICAL findings.
+        GATE_ON_CRITICAL = 'off'
+        GATE_ON_HIGH     = 'off'
+        // How long the approval prompt waits before auto-aborting.
+        // Only used when at least one gate above is 'on'.
         TRIVY_GATE_TIMEOUT_MIN = '30'
     }
     stages {
@@ -422,13 +431,19 @@ else:
 scan_color = 'danger' if critical_count > 0 else ('warning' if high_count > 0 else 'good')
 scan_title = ':shield: Trivy Scan — Vulnerabilities Found' if cve_ids else ':white_check_mark: Trivy Scan — All Clear'
 jira_link  = f'<{JIRA_BASE_URL}/browse/{jira_ticket_key}|{jira_ticket_key}>' if jira_ticket_key else 'None'
-SECURITY_GATE = '${SECURITY_GATE}'
-if critical_count > 0 and SECURITY_GATE == 'on':
-    gate_status = ':no_entry: CRITICAL found — build PAUSED awaiting approval'
-elif critical_count > 0:
-    gate_status = ':warning: CRITICAL found — gate is OFF on develop, build continuing'
+GATE_ON_CRITICAL = '${GATE_ON_CRITICAL}'
+GATE_ON_HIGH     = '${GATE_ON_HIGH}'
+gate_triggers = []
+if critical_count > 0 and GATE_ON_CRITICAL == 'on':
+    gate_triggers.append(f'{critical_count} CRITICAL')
+if high_count > 0 and GATE_ON_HIGH == 'on':
+    gate_triggers.append(f'{high_count} HIGH')
+if gate_triggers:
+    gate_status = ':no_entry: ' + ' + '.join(gate_triggers) + ' — build PAUSED awaiting approval'
+elif critical_count > 0 or high_count > 0:
+    gate_status = f':warning: Findings present but gate is OFF (CRITICAL={GATE_ON_CRITICAL}, HIGH={GATE_ON_HIGH}) — build continuing'
 else:
-    gate_status = ':white_check_mark: No CRITICAL — continuing automatically'
+    gate_status = ':white_check_mark: No HIGH or CRITICAL findings'
 slack_fields = [{'title':'Image','value':IMAGE_NAME,'short':False},{'title':'CRITICAL','value':str(critical_count),'short':True},{'title':'HIGH','value':str(high_count),'short':True},{'title':'Security Gate','value':gate_status,'short':False},{'title':'Jira Ticket','value':jira_link,'short':False}]
 if existing_ticket and (new_cve_ids_detected or resolved_cve_ids_detected or remaining_old_cves):
     slack_fields.append({'title':'CVE Delta','value':f'NEW: {len(new_cve_ids_detected)} | RESOLVED: {len(resolved_cve_ids_detected)} | PENDING: {len(remaining_old_cves)}','short':False})
@@ -481,14 +496,31 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
         // ══════════════════════════════════════════════════
         stage('Security Gate') {
             when {
-                allOf {
-                    expression { return env.SECURITY_GATE == 'on' }
-                    expression { return (env.TRIVY_CRITICAL ?: '0').toInteger() > 0 }
+                anyOf {
+                    allOf {
+                        expression { return env.GATE_ON_CRITICAL == 'on' }
+                        expression { return (env.TRIVY_CRITICAL ?: '0').toInteger() > 0 }
+                    }
+                    allOf {
+                        expression { return env.GATE_ON_HIGH == 'on' }
+                        expression { return (env.TRIVY_HIGH ?: '0').toInteger() > 0 }
+                    }
                 }
             }
             steps {
                 script {
                     env.CURRENT_STAGE = env.STAGE_NAME
+
+                    // Which severity actually tripped the gate? Either or both.
+                    def reasons = []
+                    if (env.GATE_ON_CRITICAL == 'on' && (env.TRIVY_CRITICAL ?: '0').toInteger() > 0) {
+                        reasons.add("${env.TRIVY_CRITICAL} CRITICAL")
+                    }
+                    if (env.GATE_ON_HIGH == 'on' && (env.TRIVY_HIGH ?: '0').toInteger() > 0) {
+                        reasons.add("${env.TRIVY_HIGH} HIGH")
+                    }
+                    env.GATE_REASON = reasons.join(' + ')
+
                     slackSend(
                         channel: "${SLACK_CHANNEL}",
                         tokenCredentialId: "${SLACK_CRED}",
@@ -498,6 +530,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                             "fields": [
                                 {"title": "CRITICAL", "value": "${env.TRIVY_CRITICAL}", "short": true},
                                 {"title": "HIGH", "value": "${env.TRIVY_HIGH}", "short": true},
+                                {"title": "Triggered by", "value": "${env.GATE_REASON}", "short": false},
                                 {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
                                 {"title": "Auto-abort in", "value": "${TRIVY_GATE_TIMEOUT_MIN} min", "short": true},
                                 {"title": "Action Required", "value": "<${BUILD_URL}input|Approve or abort this build in Jenkins>", "short": false}
@@ -513,7 +546,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                     try {
                         timeout(time: "${TRIVY_GATE_TIMEOUT_MIN}".toInteger(), unit: 'MINUTES') {
                             decision = input(
-                                message: "Trivy found ${env.TRIVY_CRITICAL} CRITICAL CVE(s) in ${IMAGE_NAME}:${env.IMAGE_TAG}. Continue?",
+                                message: "Trivy found ${env.GATE_REASON} in ${IMAGE_NAME}:${env.IMAGE_TAG}. Continue?",
                                 ok: 'Submit',
                                 parameters: [
                                     choice(
@@ -542,7 +575,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                 "color": "danger",
                                 "title": ":octagonal_sign: Security Gate — Build Stopped",
                                 "fields": [
-                                    {"title": "CRITICAL", "value": "${env.TRIVY_CRITICAL}", "short": true},
+                                    {"title": "Triggered by", "value": "${env.GATE_REASON}", "short": true},
                                     {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
                                     {"title": "Reason", "value": "${why}", "short": false},
                                     {"title": "Commit", "value": "`${env.SHORT_SHA}` ${env.COMMIT_MSG}", "short": false}
@@ -551,7 +584,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                 "ts": ${System.currentTimeMillis() / 1000L}
                             }]"""
                         )
-                        error("Security gate: ${why} (${env.TRIVY_CRITICAL} CRITICAL CVEs)")
+                        error("Security gate: ${why} (${env.GATE_REASON})")
                     }
 
                     slackSend(

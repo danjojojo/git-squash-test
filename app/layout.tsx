@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { aptosLight, aptos, aptosSemiBold, aptosMono } from "@/lib/fonts";
+import { aptosLight, aptos, aptosSemiBold, aptosMono } from "@/lib/fonts.util";
 import AppProvider from "@/providers/app-provider";
-// import { Header } from "@/components/server/layout/Header";
-// import { Footer } from "@/components/server/layout/Footer";
+import { Header } from "@/components/server/layout/Header";
+import { Footer } from "@/components/server/layout/Footer";
 import { getSiteSettings } from "@/services/layout.service";
 import { resolveMediaUrl } from "@/lib/url.util";
 import "@/styles/globals.css";
@@ -33,13 +33,13 @@ export default async function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${aptosLight.variable} ${aptos.variable} ${aptosSemiBold.variable} ${aptosMono.variable} h-full antialiased`}
+      className={`${aptosLight.variable} ${aptos.variable} ${aptosSemiBold.variable} ${aptosMono.variable} custom-scrollbar h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <AppProvider siteSettings={siteSettings}>
-          {/* <Header /> */}
+          <Header />
           <main>{children}</main>
-          {/* <Footer /> */}
+          <Footer />
         </AppProvider>
       </body>
     </html>

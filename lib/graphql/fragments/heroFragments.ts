@@ -34,7 +34,6 @@ export const SECONDARY_HERO_FRAGMENT = gql`
     text {
       ...OverlineTitleSubtitleFragment
     }
-    backgroundColor
   }
   ${TEXT.OVERLINE_TITLE_SUBTITLE_FRAGMENT}
 `;

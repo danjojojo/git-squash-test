@@ -1,0 +1,76 @@
+"use client";
+
+import { CTA } from "@/components/shared/CTA";
+import { resolveMediaUrl } from "@/lib/url.util";
+import type { PrimaryHeroProps } from "@/types/hero/primary-hero.types";
+import Image from "next/image";
+import { PrimaryHeroLine } from "@/lib/lines/primary-hero-line.util";
+
+export function PrimaryHero({ data }: PrimaryHeroProps) {
+  if (!data) return null;
+
+  const { text, cta, certifications, backgroundImage } = data;
+
+  const ctaHref =
+    cta?.link?.redirectionType === "Page"
+      ? `/${cta.link.page?.slug ?? ""}`
+      : (cta?.link?.url ?? "#");
+
+  return (
+    <section className="relative flex min-h-screen w-full flex-col overflow-hidden">
+      {backgroundImage?.url && (
+        <Image
+          src={resolveMediaUrl(backgroundImage.url)}
+          alt="Hero banner"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+      )}
+      <div className="relative flex flex-1 flex-col gap-10 pt-[80px] lg:gap-[45px] lg:pt-[140px]">
+        <div className="flex flex-col gap-10 px-4 lg:px-10">
+          <h1 className="text-ac-white lg:desktop-heading-l mobile-heading-l">
+            {text?.title}
+          </h1>
+          <div className="flex flex-col items-center gap-[54px] lg:flex-row lg:justify-between">
+            <div className="flex flex-row gap-6 lg:gap-[70px]">
+              {certifications &&
+                certifications.length > 0 &&
+                certifications.map((certification, index) => {
+                  if (!certification?.logo?.url) return null;
+                  return (
+                    <Image
+                      src={resolveMediaUrl(certification?.logo?.url)}
+                      alt={certification?.title}
+                      width={100}
+                      height={100}
+                      className="h-[80px] w-[80px] lg:h-[100px] lg:w-[100px]"
+                      key={index}
+                    />
+                  );
+                })}
+            </div>
+            <div className="flex flex-col gap-6 lg:max-w-[440px]">
+              <p className="text-ac-white universal-body-l">{text?.subtitle}</p>
+              <CTA
+                as="link"
+                variant="primary"
+                label={cta?.label || "Get in Touch"}
+                newTab={cta?.link?.newTab}
+                href={ctaHref}
+                className="w-fit"
+              />
+            </div>
+          </div>
+        </div>
+        <div className="relative flex flex-1 flex-row gap-y-[35px] px-4 lg:pb-0 pb-[35px] lg:flex-col lg:px-10">
+          <p className="text-ac-white universal-body-l text-left lg:mx-auto lg:max-w-[209px] lg:text-center">
+            {text?.tagline}
+          </p>
+          <PrimaryHeroLine className="flex-1" />
+        </div>
+      </div>
+    </section>
+  );
+}

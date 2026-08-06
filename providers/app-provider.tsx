@@ -5,10 +5,14 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { ThemeProvider } from "next-themes";
 import { useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
+import { Scroller } from "@/components/ui/scroller";
 import { SiteSettingsProvider } from "@/contexts/site-settings.context";
 import type { AppProviderProps } from "@/types/provider.types";
 
-if (typeof window !== "undefined" && process.env.NODE_ENV !== "production") {
+if (
+  typeof window !== "undefined" &&
+  process.env.NEXT_PUBLIC_APP_ENV !== "production"
+) {
   const originalError = console.error;
   console.error = (...args: unknown[]) => {
     if (
@@ -40,7 +44,9 @@ export default function AppProvider({
     <QueryClientProvider client={queryClient}>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
         <SiteSettingsProvider value={siteSettings}>
-          {children}
+          <Scroller>
+            {children}
+          </Scroller>
         </SiteSettingsProvider>
         <Toaster richColors closeButton />
       </ThemeProvider>

@@ -36,9 +36,6 @@ export const CARD_IMAGE_FRAGMENT = gql`
     text {
       ...OverlineTitleSubtitleFragment
     }
-    cta {
-      ...CTAFragment
-    }
     image {
       ...MediaFragment
     }
@@ -65,6 +62,9 @@ export const FEATURED_REDIRECTION_FRAGMENT = gql`
       excerpt
     }
     ctaLabel
+    card {
+      ...CardFragment
+    }
   }
-  ${GLOBAL.MEDIA_FRAGMENT}
+  ${CARD_FRAGMENT}
 `;

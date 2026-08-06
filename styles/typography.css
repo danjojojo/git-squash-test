@@ -80,6 +80,13 @@
   letter-spacing: -0.05em;
 }
 
+@utility desktop-label-xs {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
 
 /* ─────────────────────────────────────────
    Mobile — Headings  (Aptos Light 300)
@@ -88,7 +95,7 @@
 @utility mobile-heading-l {
   font-family: var(--font-aptos-light);
   font-weight: 300;
-  font-size: 28px;
+  font-size: 54px;
   line-height: 1;
   letter-spacing: -1.4px;
 }
@@ -149,6 +156,14 @@
   font-family: var(--font-aptos);
   font-weight: 400;
   font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+@utility mobile-label-xs {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 16px;
   line-height: 1.2;
   letter-spacing: -0.05em;
 }

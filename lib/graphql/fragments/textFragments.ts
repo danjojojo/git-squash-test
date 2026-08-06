@@ -38,3 +38,21 @@ export const TITLE_SUBTITLE_TAGLINE_FRAGMENT = gql`
     tagline
   }
 `;
+
+export const NUMBER_FRAGMENT = gql`
+  fragment NumberFragment on ComponentTextNumber {
+    prefix
+    number
+    suffix
+  }
+`;
+
+export const NUMBER_CAPTION_FRAGMENT = gql`
+  fragment NumberCaptionFragment on ComponentTextNumberCaption {
+    value {
+      ...NumberFragment
+    }
+    caption
+  }
+  ${NUMBER_FRAGMENT}
+`;

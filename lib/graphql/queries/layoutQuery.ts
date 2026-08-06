@@ -4,8 +4,8 @@ import * as GLOBAL from "@/lib/graphql/fragments/globalFragments";
 import * as TEXT from "@/lib/graphql/fragments/textFragments";
 
 export const HEADER_QUERY = gql`
-  query Header {
-    header {
+  query Header($status: PublicationStatus) {
+    header(status: $status) {
       logoColored {
         ...MediaFragment
       }
@@ -26,8 +26,8 @@ export const HEADER_QUERY = gql`
 `;
 
 export const FOOTER_QUERY = gql`
-  query Footer {
-    footer {
+  query Footer($status: PublicationStatus) {
+    footer(status: $status) {
       text {
         ...OverlineTitleFragment
       }
@@ -65,8 +65,8 @@ export const FOOTER_QUERY = gql`
 `;
 
 export const NOT_FOUND_PAGE_QUERY = gql`
-  query NotFoundPage {
-    notFoundPage {
+  query NotFoundPage($status: PublicationStatus) {
+    notFoundPage(status: $status) {
       header {
         ...OverlineTitleSubtitleFragment
       }
@@ -97,8 +97,8 @@ export const NOT_FOUND_PAGE_QUERY = gql`
 `;
 
 export const SERVICES_TABS_QUERY = gql`
-  query ServicesTabs {
-    services {
+  query ServicesTabs($status: PublicationStatus) {
+    services(status: $status, sort: ["title:ASC"]) {
       title
       slug
     }
@@ -106,8 +106,8 @@ export const SERVICES_TABS_QUERY = gql`
 `;
 
 export const INDUSTRIES_TABS_QUERY = gql`
-  query IndustriesTabs {
-    industries {
+  query IndustriesTabs($status: PublicationStatus) {
+    industries(status: $status, sort: ["title:ASC"]) {
       title
       slug
     }
@@ -115,8 +115,8 @@ export const INDUSTRIES_TABS_QUERY = gql`
 `;
 
 export const SOCIALS_QUERY = gql`
-  query Socials {
-    social {
+  query Socials($status: PublicationStatus) {
+    social(status: $status) {
       facebook
       instagram
       tiktok
@@ -126,8 +126,8 @@ export const SOCIALS_QUERY = gql`
 `;
 
 export const CONTACT_INFO_QUERY = gql`
-  query ContactInfo {
-    contactInfo {
+  query ContactInfo($status: PublicationStatus) {
+    contactInfo(status: $status) {
       info {
         ...TitleSubtitleFragment
       }
@@ -137,8 +137,8 @@ export const CONTACT_INFO_QUERY = gql`
 `;
 
 export const SITE_SETTINGS_QUERY = gql`
-  query SiteSettings {
-    siteSetting {
+  query SiteSettings($status: PublicationStatus) {
+    siteSetting(status: $status) {
       homepage {
         ...PageFragment
       }

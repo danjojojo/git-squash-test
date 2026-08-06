@@ -1,0 +1,162 @@
+"use client";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { A11y } from "swiper/modules";
+import "swiper/css";
+
+import { useResourcesCarousel } from "@/hooks/useResourcesCarousel";
+import { useSiteSettings } from "@/contexts/site-settings.context";
+import { cn } from "@/lib/utils";
+import Image from "next/image";
+import { RecirculationProps } from "@/types/sections/recirculation.types";
+import Link from "next/link";
+import { resolveMediaUrl } from "@/lib/url.util";
+
+export function Recirculation({ type, data }: RecirculationProps) {
+  const { handleSwiper, handlePrev, handleNext, canGoPrev, canGoNext } =
+    useResourcesCarousel();
+  const siteSettings = useSiteSettings();
+
+  if (!data?.length) return null;
+
+  const baseUrl = () => {
+    switch (type) {
+      case "Industries":
+        return siteSettings?.industriesRoute?.slug;
+      case "Services":
+        return siteSettings?.servicesRoute?.slug;
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <section className="w-full">
+      <div className="mx-auto flex w-full flex-col items-center gap-5 pt-16 pb-10 pl-4 lg:max-w-[1440px] lg:gap-20 lg:px-10 lg:pt-0 lg:pb-20">
+        <Swiper
+          modules={[A11y]}
+          slidesPerView="auto"
+          onSwiper={handleSwiper}
+          className={cn(
+            type === "Industries" ? "lg:!max-w-[1359px]" : "lg:!max-w-[1440px]",
+            "w-full"
+          )}
+          spaceBetween="20px"
+        >
+          {data.map((content, index) => {
+            if (!content) return null;
+            if (type === "Industries") {
+              const { title, slug, excerpt, featuredImage } = content;
+              return (
+                <SwiperSlide
+                  key={index}
+                  className="!w-auto last:!pr-4 lg:last:!pr-0"
+                >
+                  <Link
+                    href={`/${baseUrl()}/${slug}`}
+                    className="group bg-ac-white flex h-[368px] w-[269px] flex-col gap-2 border p-6 lg:h-[254px] lg:w-[324.75px]"
+                  >
+                    <div className="bg-light-blue text-ayala-blue relative flex size-[88px] min-h-[88px] items-center justify-center rounded-full">
+                      {featuredImage?.url && (
+                        <Image
+                          src={resolveMediaUrl(featuredImage.url)}
+                          alt={title}
+                          fill
+                          className="overflow-hidden rounded-full object-cover"
+                        />
+                      )}
+                    </div>
+                    <div className="flex h-full flex-col justify-between lg:flex-row">
+                      <div className="flex max-w-[328px] flex-col gap-6">
+                        <p className="lg:heading-xxs mobile-heading-xxs text-deep-blue line-clamp-2">
+                          {title}
+                        </p>
+                        <p className="universal-body-m text-charcoal-gray line-clamp-4 lg:hidden">
+                          {excerpt}
+                        </p>
+                      </div>
+                      <button className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white mt-auto ml-auto flex h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-full border">
+                        <ArrowRight className="size-8" strokeWidth={1} />
+                      </button>
+                    </div>
+                  </Link>
+                </SwiperSlide>
+              );
+            } else {
+              const { title, slug, questionOverline, featuredImage } = content;
+              return (
+                <SwiperSlide
+                  key={index}
+                  className="!w-auto last:!pr-4 lg:last:!pr-0"
+                >
+                  <Link
+                    href={`/${baseUrl()}/${slug}`}
+                    className="bg-ac-white group relative flex h-[212px] w-[269px] flex-col lg:h-[438px] lg:w-[325px]"
+                  >
+                    <Image
+                      src={resolveMediaUrl(featuredImage?.url)}
+                      alt={title}
+                      height={183}
+                      width={325}
+                      className="h-[120px] w-full object-cover lg:h-[183px] lg:w-[325px]"
+                    />
+                    <div className="flex h-full flex-row justify-between px-4 py-4 lg:flex-col lg:pt-6">
+                      <div className="flex max-w-[248px] flex-col lg:max-w-full lg:gap-4">
+                        <p className="universal-overline text-light-gray line-clamp-3 hidden text-[14px] lg:block lg:text-[16px]">
+                          {questionOverline}
+                        </p>
+                        <p className="lg:desktop-label-l mobile-label-l text-deep-blue">
+                          {title}
+                        </p>
+                      </div>
+                      <button className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white ml-auto flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors">
+                        <ArrowRight
+                          className="size-8 transition-colors"
+                          strokeWidth={1}
+                        />
+                      </button>
+                    </div>
+                  </Link>
+                </SwiperSlide>
+              );
+            }
+          })}
+        </Swiper>
+
+        {/* Navigation */}
+        {data.length > 1 && (
+          <div className="flex items-center gap-6">
+            <button
+              type="button"
+              onClick={handlePrev}
+              disabled={!canGoPrev}
+              aria-label="Previous"
+              className={cn(
+                "flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10",
+                !canGoPrev
+                  ? "border-ac-white/50 text-ac-white/50"
+                  : "text-ac-white border-ac-white"
+              )}
+            >
+              <ArrowLeft size={32} strokeWidth={1} aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              disabled={!canGoNext}
+              aria-label="Next"
+              className={cn(
+                "flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10",
+                !canGoNext
+                  ? "border-ac-white/50 text-ac-white/50"
+                  : "text-ac-white border-ac-white"
+              )}
+            >
+              <ArrowRight size={32} strokeWidth={1} aria-hidden />
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

@@ -1,7 +1,6 @@
 import { gql } from "graphql-tag";
-import * as GLOBAL from "../fragments/globalFragments";
-import * as HERO from "../fragments/heroFragments";
-import * as SECTION from "../fragments/sectionFragments";
+import { SEO_FRAGMENT } from "@/lib/graphql/fragments/globalFragments";
+import * as CONTENT from "@/lib/graphql/fragments/pageContentFragments";
 
 export const PAGE_QUERY = gql`
   query Page($status: PublicationStatus, $slug: String) {
@@ -10,36 +9,38 @@ export const PAGE_QUERY = gql`
       title
       slug
       template
-      contactUsContent {
-        __typename
-        ... on ComponentHeroSecondaryHero {
-          ...SecondaryHeroFragment
-        }
-        ... on ComponentSectionContactUs {
-          ...ContactUsFragment
-        }
-        ... on ComponentSectionOffices {
-          ...OfficesFragment
-        }
-        ... on ComponentSectionRedirection {
-          ...RedirectionFragment
-        }
+      homeContent {
+        ...HomePageContentFragment
       }
-    }
-  }
-  ${HERO.SECONDARY_HERO_FRAGMENT}
-  ${SECTION.CONTACT_US_FRAGMENT}
-  ${SECTION.OFFICES_FRAGMENT}
-  ${SECTION.REDIRECTION_FRAGMENT}
-`;
-
-export const PAGE_SEO_QUERY = gql`
-  query PageSEO($status: PublicationStatus, $slug: String) {
-    pages(status: $status, filters: { slug: { eqi: $slug } }) {
+      servicesContent {
+        ...ServicesPageContentFragment
+      }
+      industriesContent {
+        ...IndustriesPageContentFragment
+      }
+      storiesContent {
+        ...StoriesPageContentFragment
+      }
+      aboutUsContent {
+        ...AboutUsPageContentFragment
+      }
+      careersContent {
+        ...CareersPageContentFragment
+      }
+      contactUsContent {
+        ...ContactUsPageContentFragment
+      }
       seoFields {
         ...SEOFragment
       }
     }
   }
-  ${GLOBAL.SEO_FRAGMENT}
+  ${CONTENT.HOME_PAGE_CONTENT}
+  ${CONTENT.SERVICES_PAGE_CONTENT}
+  ${CONTENT.INDUSTRIES_PAGE_CONTENT}
+  ${CONTENT.STORIES_PAGE_CONTENT}
+  ${CONTENT.ABOUT_US_PAGE_CONTENT}
+  ${CONTENT.CAREERS_PAGE_CONTENT}
+  ${CONTENT.CONTACT_US_PAGE_CONTENT}
+  ${SEO_FRAGMENT}
 `;

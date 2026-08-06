@@ -9,10 +9,13 @@ export type GraphqlDocument<TResult = unknown, TVariables = Variables> =
 export interface GraphqlParams<TResult = unknown, TVariables = Variables> {
   query: GraphqlDocument<TResult, TVariables>;
   variables?: TVariables;
+  next?: RequestInit["next"];
 }
 
-export interface GraphqlOptions<TResult = unknown, TVariables = Variables>
-  extends GraphqlParams<TResult, TVariables> {
+export interface GraphqlOptions<
+  TResult = unknown,
+  TVariables = Variables,
+> extends GraphqlParams<TResult, TVariables> {
   isMutation?: boolean;
 }
 
@@ -20,6 +23,7 @@ export type GraphqlRequest = <TResult = unknown, TVariables = Variables>({
   query,
   variables,
   isMutation,
+  next,
 }: GraphqlOptions<TResult, TVariables>) => Promise<TResult>;
 
 export type HeadersInit = {

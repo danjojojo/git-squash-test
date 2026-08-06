@@ -26,7 +26,6 @@ export const CTA_FRAGMENT = gql`
     link {
       ...LinkFragment
     }
-    variant
   }
 
   ${LINK_FRAGMENT}

@@ -1,4 +1,4 @@
-import { getRequiredEnv } from "../env";
+import { getRequiredEnv } from "../env.util";
 import { print } from "graphql";
 import type {
   GraphqlParams,
@@ -56,16 +56,17 @@ function createGraphqlClient() {
     query,
     variables,
     isMutation = false,
+    next,
   }: GraphqlOptions<TResult, TVariables>) => {
     try {
       const body = buildBody({ query, variables });
       const options = buildOptions({ query, variables, isMutation });
-      const res = await fetch(graphqlUrl, { body, ...options });
+      const res = await fetch(graphqlUrl, { body, ...options, next });
 
       if (!res.ok) {
         throw new Error(await res.text());
       }
-
+      
       const data = (await res.json()) as {
         data?: TResult;
         errors?: Array<{ message: string }>;
@@ -97,5 +98,5 @@ function createGraphqlClient() {
     ) => request<TResult, TVariables>({ ...params, isMutation: true }),
   };
 }
-    
+
 export const graphql = createGraphqlClient();

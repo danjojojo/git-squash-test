@@ -1,7 +1,6 @@
-import { Enum_Componentglobalcta_Variant } from "@/lib/graphql/generated/graphql";
 import { SiteSettings } from "../global.types";
 
-export type CtaVariant = Enum_Componentglobalcta_Variant;
+export type CtaVariant = "primary" | "secondary" | "tertiary";
 export type CtaSize = "large" | "small";
 
 type CtaBase = {

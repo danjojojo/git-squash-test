@@ -13,7 +13,6 @@ export const CUTOUT_TEXT_LIGHT_TRAIL_FRAGMENT = gql`
     cutoutImage {
       ...MediaFragment
     }
-    alignment
   }
   ${TEXT.TITLE_SUBTITLE_FRAGMENT}
   ${GLOBAL.MEDIA_FRAGMENT}
@@ -23,6 +22,9 @@ export const GALLERY_MARQUEE_FRAGMENT = gql`
   fragment GalleryMarqueeFragment on ComponentBlockGalleryMarquee {
     __typename
     id
+    text {
+      ...OverlineTitleFragment
+    }
     gallery {
       id
       image {
@@ -32,6 +34,7 @@ export const GALLERY_MARQUEE_FRAGMENT = gql`
       caption
     }
   }
+  ${TEXT.OVERLINE_TITLE_FRAGMENT}
   ${GLOBAL.MEDIA_FRAGMENT}
 `;
 
@@ -50,6 +53,8 @@ export const IMAGE_TEXT_FRAGMENT = gql`
     featuredImage {
       ...MediaFragment
     }
+    backgroundVariant
+    imageTextAlignment: alignment
   }
   ${TEXT.OPTIONAL_OVERLINE_TITLE_SUBTITLE_FRAGMENT}
   ${GLOBAL.CTA_FRAGMENT}
@@ -79,12 +84,11 @@ export const STATISTICS_FRAGMENT = gql`
   fragment StatisticsFragment on ComponentBlockStatistics {
     __typename
     id
-    stat {
-      ...TitleSubtitleFragment
+    statistics {
+      ...NumberCaptionFragment
     }
-    backgroundColor
   }
-  ${TEXT.TITLE_SUBTITLE_FRAGMENT}
+  ${TEXT.NUMBER_CAPTION_FRAGMENT}
 `;
 
 export const VIDEO_TEXT_FRAGMENT = gql`
@@ -100,4 +104,21 @@ export const VIDEO_TEXT_FRAGMENT = gql`
   }
   ${GLOBAL.MEDIA_FRAGMENT}
   ${TEXT.TITLE_SUBTITLE_FRAGMENT}
+`;
+
+export const FIXED_IMAGE_TEXT_FRAGMENT = gql`
+  fragment FixedImageTextFragment on ComponentBlockFixedImageText {
+    text {
+      ...OverlineTitleSubtitleFragment
+    }
+    cta {
+      ...CTAFragment
+    }
+    featuredImage {
+      ...MediaFragment
+    }
+  }
+  ${TEXT.OVERLINE_TITLE_SUBTITLE_FRAGMENT}
+  ${GLOBAL.CTA_FRAGMENT}
+  ${GLOBAL.MEDIA_FRAGMENT}
 `;

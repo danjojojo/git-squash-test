@@ -1,0 +1,51 @@
+"use client";
+import { ServiceCardProps } from "@/types/sections/services.types";
+import { useSiteSettings } from "@/contexts/site-settings.context";
+import Image from "next/image";
+import Link from "next/link";
+import { resolveMediaUrl } from "@/lib/url.util";
+import { ArrowRight } from "lucide-react";
+
+export function ServiceCard({
+  data,
+  showOverline,
+  openLinkInNewTab,
+}: ServiceCardProps) {
+  if (!data) return null;
+  const { featuredImage, featureOverline, questionOverline, title, slug } =
+    data;
+  const siteSettings = useSiteSettings();
+  const baseUrl = siteSettings?.servicesRoute?.slug;
+  const href = `/${baseUrl}/${slug}`;
+
+  return (
+    <Link
+      href={href}
+      target={openLinkInNewTab ? "_blank" : undefined}
+      className="bg-ac-white group relative flex h-auto w-full flex-col lg:h-[438px] lg:w-[325px]"
+    >
+      <Image
+        src={resolveMediaUrl(featuredImage?.url)}
+        alt={title}
+        height={183}
+        width={325}
+        className="h-[120px] w-full object-cover lg:h-[183px] lg:w-[325px]"
+      />
+      <div className="flex h-full flex-row justify-between px-4 py-4 lg:flex-col lg:pt-6">
+        <div className="flex max-w-[248px] flex-col lg:max-w-full lg:gap-4">
+          <p className="universal-overline text-dark-gray line-clamp-3 text-[14px] lg:text-[16px]">
+            {showOverline === "featureOverline"
+              ? featureOverline
+              : questionOverline}
+          </p>
+          <p className="lg:desktop-label-l mobile-label-l text-deep-blue">
+            {title}
+          </p>
+        </div>
+        <button className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white ml-auto flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors">
+          <ArrowRight className="size-8 transition-colors" strokeWidth={1} />
+        </button>
+      </div>
+    </Link>
+  );
+}

@@ -19,8 +19,6 @@ export type HeaderClientProps = {
   header: NavHeaderData;
   services: ServicesTabsQuery["services"];
   industries: IndustriesTabsQuery["industries"];
-  /** When true, starts transparent and fills on scroll (e.g. Home page hero). */
-  transparent?: boolean;
 };
 
 export type MegaMenuProps = {

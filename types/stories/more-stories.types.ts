@@ -1,0 +1,11 @@
+import { MoreStoriesFragmentFragment } from "@/lib/graphql/generated/graphql";
+
+export interface MoreStoriesProps {
+  data: MoreStoriesFragmentFragment;
+  slug?: string;
+}
+
+export type Stories = Exclude<
+  MoreStoriesFragmentFragment["stories"],
+  "excerpt"
+>;

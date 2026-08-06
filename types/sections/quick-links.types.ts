@@ -18,5 +18,7 @@ export type QuickLinksProps = {
 
 export type QuickLinkRow = {
   item: QuickLinksItem;
+  title?: string;
+  url?: string;
   className?: string;
 };

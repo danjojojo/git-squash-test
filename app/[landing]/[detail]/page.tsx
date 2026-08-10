@@ -4,7 +4,7 @@ import {
   DetailPageTypeNames,
 } from "@/types/pages/detail.types";
 import { DetailPageTemplates } from "./templates";
-import { getSiteSettings } from "@/services/layout.service";
+import { getSiteSettings } from "@/services/global.service";
 import { getJobPostingBySlug } from "@/services/careers.service";
 import { getStoryBySlug } from "@/services/stories.service";
 import { getIndustryBySlug } from "@/services/industries.service";

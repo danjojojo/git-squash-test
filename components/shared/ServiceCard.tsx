@@ -1,6 +1,6 @@
 "use client";
 import { ServiceCardProps } from "@/types/sections/services.types";
-import { useSiteSettings } from "@/contexts/site-settings.context";
+import { useGlobal } from "@/contexts/global.context";
 import Image from "next/image";
 import Link from "next/link";
 import { resolveMediaUrl } from "@/lib/url.util";
@@ -14,7 +14,7 @@ export function ServiceCard({
   if (!data) return null;
   const { featuredImage, featureOverline, questionOverline, title, slug } =
     data;
-  const siteSettings = useSiteSettings();
+  const { siteSettings } = useGlobal();
   const baseUrl = siteSettings?.servicesRoute?.slug;
   const href = `/${baseUrl}/${slug}`;
 
@@ -22,7 +22,7 @@ export function ServiceCard({
     <Link
       href={href}
       target={openLinkInNewTab ? "_blank" : undefined}
-      className="bg-ac-white group relative flex h-auto w-full flex-col lg:h-[438px] lg:w-[325px]"
+      className="bg-ac-white group relative flex h-auto w-full flex-col lg:h-[438px] lg:w-[325px] max-w-[325px]"
     >
       <Image
         src={resolveMediaUrl(featuredImage?.url)}

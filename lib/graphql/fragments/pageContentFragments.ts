@@ -209,6 +209,9 @@ export const HOME_PAGE_CONTENT = gql`
     ... on ComponentSectionReels {
       ...ReelsFragment
     }
+    ... on ComponentSectionMap {
+      ...MapFragment
+    }
   }
   ${HERO.PRIMARY_HERO_FRAGMENT}
   ${SECTION.FEATURED_STORIES_FRAGMENT}
@@ -220,4 +223,5 @@ export const HOME_PAGE_CONTENT = gql`
   ${SECTION.LOGOS_FRAGMENT}
   ${STORIES.MORE_STORIES_FRAGMENT}
   ${SECTION.REELS_FRAGMENT}
+  ${SECTION.MAP_FRAGMENT}
 `;

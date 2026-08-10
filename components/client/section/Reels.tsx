@@ -14,15 +14,8 @@ import { cn } from "@/lib/utils";
 
 import "swiper/css";
 
-export function Reels({
-  text,
-  facebookReels,
-  instagramReels,
-  tiktokReels,
-}: ReelsClientProps) {
+export function Reels({ text, reels }: ReelsClientProps) {
   const {
-    activePlatform,
-    setActivePlatform,
     modalReel,
     isModalLoading,
     setIsModalLoading,
@@ -36,9 +29,7 @@ export function Reels({
     canGoNext,
     handleCloseModal,
   } = useReels({
-    facebookReels,
-    instagramReels,
-    tiktokReels,
+    reels,
   });
 
   return (
@@ -55,14 +46,8 @@ export function Reels({
             </div>
           )}
 
-          {/* Platform tabs */}
-          <PlatformTabs
-            activePlatform={activePlatform}
-            onPlatformChange={setActivePlatform}
-            facebookReels={facebookReels}
-            instagramReels={instagramReels}
-            tiktokReels={tiktokReels}
-          />
+          {/* Platform social buttons */}
+          <PlatformTabs />
 
           {/* Swiper carousel */}
           {activeReels.length > 0 ? (
@@ -78,12 +63,11 @@ export function Reels({
                 if (!reel) return null;
                 return (
                   <SwiperSlide
-                    key={`${activePlatform}-${index}`}
+                    key={`${reel.platform}-${index}`}
                     style={{ width: 325 }}
                   >
                     <ReelSlide
                       reel={reel}
-                      platform={activePlatform}
                       onPlayClick={handlePlayClick}
                       toEmbedUrl={toEmbedUrl}
                     />

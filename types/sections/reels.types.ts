@@ -11,16 +11,15 @@ export interface ReelItem {
   html?: string;
   author?: string;
   canonicalUrl?: string;
+  platform: ReelPlatform;
 }
 
 export interface ReelsClientProps {
   text: ReelsFragmentFragment["text"];
-  facebookReels: ReelItem[];
-  instagramReels: ReelItem[];
-  tiktokReels: ReelItem[];
+  reels: ReelItem[];
 }
 
-export type ReelPlatform = "facebook" | "instagram" | "tiktok";
+export type ReelPlatform = "facebook" | "instagram" | "tiktok" | "youtube";
 
 export interface RawReel {
   url: string;
@@ -61,7 +60,7 @@ export type InstagramMethods = ReelMethods;
 export type FacebookMethods = ReelMethods & {
   resolveUrl: ResolveUrl;
 };
-  
+
 export type TiktokMethods = {
   getOembed(url: string): Promise<TikTokReelMetadata | undefined>;
 } & {

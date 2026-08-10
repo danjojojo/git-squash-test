@@ -4,7 +4,7 @@ import type { IndustriesProps } from "@/types/sections/industries.types";
 import Image from "next/image";
 import Link from "next/link";
 import { resolveMediaUrl } from "@/lib/url.util";
-import { getSiteSettings } from "@/services/layout.service";
+import { getSiteSettings } from "@/services/global.service";
 import { ArrowRight } from "lucide-react";
 
 export async function IndustriesSection({ data }: IndustriesProps) {

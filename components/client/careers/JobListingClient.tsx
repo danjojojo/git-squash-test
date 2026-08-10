@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { fetchJobPostings } from "@/app/actions/careers.action";
-import { useSiteSettings } from "@/contexts/site-settings.context";
+import { useGlobal } from "@/contexts/global.context";
 import { JobListingCategories } from "./JobListingCategories";
 import { CTA } from "@/components/shared/CTA";
 import { Overline } from "@/components/shared/Overline";
@@ -100,8 +100,8 @@ export function JobListingClient({
   title,
   variant,
 }: Props) {
-  const settings = useSiteSettings();
-  const jobPostingsRoute = settings?.jobPostingsRoute?.slug ?? "careers";
+  const { siteSettings } = useGlobal();
+  const jobPostingsRoute = siteSettings?.jobPostingsRoute?.slug ?? "careers";
 
   const [selectedCategory, setSelectedCategory] = useState(ALL_JOBS);
   const [visibleCount, setVisibleCount] = useState(limit);

@@ -1,8 +1,9 @@
 import { InstagramEmbed } from "@/components/client/embeds/InstagramEmbed";
 import { TikTokEmbed } from "@/components/client/embeds/TikTokEmbed";
 import { FacebookEmbed } from "@/components/client/embeds/FacebookEmbed";
+import { YouTubeEmbed } from "@/components/client/embeds/YouTubeEmbed";
 
-type EmbedPlatform = "instagram" | "tiktok" | "facebook" | "tiktok-fallback";
+type EmbedPlatform = "instagram" | "tiktok" | "facebook" | "youtube" | "tiktok-fallback";
 
 function detectEmbedPlatform(
   url: string,
@@ -23,6 +24,10 @@ function detectEmbedPlatform(
 
     if (host === "facebook.com" || host === "fb.watch") {
       return "facebook";
+    }
+
+    if (host === "youtube.com" || host === "youtu.be") {
+      return "youtube";
     }
 
     if (host === "tiktok.com" || host === "vt.tiktok.com") {
@@ -54,6 +59,9 @@ export function getEmbedContent(
 
     case "facebook":
       return <FacebookEmbed url={url} onLoadEnd={onLoadEnd} />;
+
+    case "youtube":
+      return <YouTubeEmbed url={url} title={title} onLoadEnd={onLoadEnd} />;
 
     case "tiktok-fallback": {
       const parsed = new URL(url);

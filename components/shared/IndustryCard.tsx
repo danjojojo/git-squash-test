@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { ArrowRight } from "lucide-react";
-import { useSiteSettings } from "@/contexts/site-settings.context";
+import { useGlobal } from "@/contexts/global.context";
 import type { Industry } from "@/types/shared/industry-card.types";
 
 export function IndustryCard({ data }: Industry) {
-  const siteSettings = useSiteSettings();
+  const { siteSettings } = useGlobal();
 
   return (
     <Link
@@ -29,12 +29,12 @@ export function IndustryCard({ data }: Industry) {
           <h2 className="lg:desktop-heading-xxs mobile-heading-xxs text-deep-blue line-clamp-2">
             {data?.title}
           </h2>
-          <p className="universal-body-m text-charcoal-gray hidden lg:block line-clamp-2">
+          <p className="universal-body-m text-charcoal-gray line-clamp-2 hidden lg:block">
             {data?.excerpt}
           </p>
         </div>
       </div>
-      <div className="ml-auto lg:absolute bottom-6 right-6">
+      <div className="right-6 bottom-6 ml-auto lg:absolute">
         <div className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white flex size-12 items-center justify-center rounded-full border p-2">
           <ArrowRight className="size-8" strokeWidth={1} />
         </div>

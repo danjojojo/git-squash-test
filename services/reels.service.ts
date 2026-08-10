@@ -1,6 +1,7 @@
 import { instagram } from "@/lib/reels/instagram.util";
 import { facebook } from "@/lib/reels/facebook.util";
 import { tiktok } from "@/lib/reels/tiktok.util";
+import { youtube } from "@/lib/reels/youtube.util";
 import type {
   ReelItem,
   ReelPlatform,
@@ -55,6 +56,26 @@ async function fetchFacebookMetadata(
   }
 }
 
+async function fetchYouTubeMetadata(
+  url: string
+): Promise<ReelMetadata | undefined> {
+  try {
+    const videoId = youtube.extractVideoId(url);
+    const data = await youtube.getOEmbed(url);
+    const thumbnail = youtube.getThumbnail(videoId);
+    if (!data) return undefined;
+
+    return {
+      thumbnail,
+      author: data.author_name,
+      title: data.title,
+      canonicalUrl: data.author_url,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 async function fetchTiktokOEmbed(
   url: string
 ): Promise<TikTokReelMetadata | undefined> {
@@ -85,6 +106,8 @@ async function fetchMetadata(
       return fetchInstagramMetadata(url);
     case "tiktok":
       return fetchTiktokOEmbed(url);
+    case "youtube":
+      return fetchYouTubeMetadata(url);
   }
 }
 
@@ -97,19 +120,46 @@ async function resolveUrl(
       return await tiktok.resolveUrl(url);
     case "facebook":
       return await facebook.resolveUrl(url);
+    case "youtube":
+      return await youtube.resolveUrl(url);
     default:
       return url;
   }
 }
 
+function detectPlatform(url: string): ReelPlatform {
+  if (
+    url.includes("tiktok.com") ||
+    url.includes("vm.tiktok.com") ||
+    url.includes("vt.tiktok.com")
+  ) {
+    return "tiktok";
+  }
+  if (
+    url.includes("facebook.com") ||
+    url.includes("fb.com") ||
+    url.includes("fb.watch")
+  ) {
+    return "facebook";
+  }
+  if (url.includes("youtube.com") || url.includes("youtu.be")) {
+    return "youtube";
+  }
+  if (url.includes("instagram.com")) {
+    return "instagram";
+  }
+  // Default to instagram if platform cannot be detected
+  return "instagram";
+}
+
 export async function enrichReels(
-  reels: Array<{ url: string; title: string } | null> | null | undefined,
-  platform: ReelPlatform
+  reels: Array<{ url: string; title: string | null } | null> | null | undefined
 ): Promise<ReelItem[]> {
   const items = (reels ?? []).filter(Boolean) as RawReel[];
 
   return Promise.all(
     items.map(async (reel) => {
+      const platform = detectPlatform(reel.url);
       const [resolvedUrl, metadata] = await Promise.all([
         resolveUrl(reel.url, platform),
         fetchMetadata(reel.url, platform),
@@ -122,6 +172,7 @@ export async function enrichReels(
         html: metadata?.html,
         author: metadata?.author,
         canonicalUrl: metadata?.canonicalUrl,
+        platform,
       };
     })
   );

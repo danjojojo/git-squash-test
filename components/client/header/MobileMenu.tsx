@@ -71,7 +71,10 @@ export function MobileMenu({
   const ctaHref = header.cta ? resolveCmsLinkHref(header.cta.link) : "#";
 
   return (
-    <div className="bg-ac-white fixed inset-0 z-50 flex flex-col lg:hidden">
+    <div
+      className="bg-ac-white fixed inset-0 z-50 flex flex-col lg:hidden"
+      data-lenis-prevent
+    >
       {/* Header bar */}
       <div className="flex h-16 shrink-0 items-center px-5 shadow-[0px_2px_4px_rgba(0,0,0,0.08)]">
         <Link
@@ -105,7 +108,7 @@ export function MobileMenu({
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto custom-scrollbar min-h-0">
+      <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
         {mobileSub ? (
           /* ── Sub-menu (services / industries items) ── */
           <>

@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CTA } from "@/components/shared/CTA";
 import { resolveMediaUrl } from "@/lib/url.util";
-import { useSiteSettings } from "@/contexts/site-settings.context";
+import { useGlobal } from "@/contexts/global.context";
 import { cn } from "@/lib/utils";
 
 export function CaseStudyFeaturesSection({
@@ -15,7 +15,7 @@ export function CaseStudyFeaturesSection({
 }: CaseStudyProps) {
   if (!data) return null;
   const { text, stories, openLinkInNewTab } = data;
-  const siteSettings = useSiteSettings();
+  const { siteSettings } = useGlobal();
 
   const bigCard = stories[0];
   const smallCards = stories.slice(1);

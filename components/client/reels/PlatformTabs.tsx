@@ -1,32 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import type { ReelPlatform, ReelItem } from "@/types/sections/reels.types";
 import { PLATFORM_TABS } from "@/lib/constants/reels.constants";
+import Link from "next/link";
+import { useGlobal } from "@/contexts/global.context";
 
-interface PlatformTabsProps {
-  activePlatform: ReelPlatform;
-  onPlatformChange: (platform: ReelPlatform) => void;
-  facebookReels: ReelItem[];
-  instagramReels: ReelItem[];
-  tiktokReels: ReelItem[];
-}
-
-export function PlatformTabs({
-  activePlatform,
-  onPlatformChange,
-  facebookReels,
-  instagramReels,
-  tiktokReels,
-}: PlatformTabsProps) {
-  const getReelsCount = (platform: ReelPlatform): number => {
-    const counts = {
-      facebook: facebookReels.length,
-      instagram: instagramReels.length,
-      tiktok: tiktokReels.length,
-    };
-    return counts[platform];
-  };
+export function PlatformTabs() {
+  const { socials } = useGlobal();
 
   return (
     <div
@@ -35,22 +15,16 @@ export function PlatformTabs({
       aria-label="Social media platforms"
     >
       {PLATFORM_TABS.map(({ key, label, iconPath }) => {
-        const isActive = activePlatform === key;
-        const hasReels = getReelsCount(key) > 0;
-
-        if (!hasReels) return null;
-
+        const getSocialUrl = () => {
+          if (!socials) return "#";
+          return socials[key] ?? "#";
+        };
         return (
-          <button
+          <Link
             key={key}
-            type="button"
-            role="tab"
-            aria-selected={isActive}
-            aria-label={label}
-            onClick={() => onPlatformChange(key)}
-            className={`flex cursor-pointer items-center justify-center rounded-full transition-colors ${
-              isActive && "m-0 border-2 border-white bg-white p-0"
-            }`}
+            href={getSocialUrl()}
+            target="_blank"
+            className="flex cursor-pointer items-center justify-center rounded-full transition-colors"
           >
             <Image
               src={iconPath}
@@ -59,7 +33,7 @@ export function PlatformTabs({
               height={48}
               className="size-12"
             />
-          </button>
+          </Link>
         );
       })}
     </div>

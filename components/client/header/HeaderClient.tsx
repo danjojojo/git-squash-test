@@ -16,15 +16,16 @@ import type {
   NavServiceItem,
   NavIndustryItem,
 } from "@/types/layout/header.types";
-import { useSiteSettings } from "@/contexts/site-settings.context";
+import { useGlobal } from "@/contexts/global.context";
 import { usePathname } from "next/navigation";
+import { useLockScroll } from "@/hooks/useLockScroll";
 
 export function HeaderClient({
   header,
   services,
   industries,
 }: HeaderClientProps) {
-  const siteSettings = useSiteSettings();
+  const { siteSettings } = useGlobal();
   const path = usePathname();
   const mustBeTransparent = (path && path.split("/")[1] === "") || false;
 
@@ -39,6 +40,8 @@ export function HeaderClient({
     toggleMenu,
     pathname,
   } = useHeader(mustBeTransparent);
+
+  useLockScroll(openMenu);
 
   const safePages = (header.pages?.filter(Boolean) ?? []) as NavPage[];
   const safeServices = (services?.filter(Boolean) ?? []) as NavServiceItem[];

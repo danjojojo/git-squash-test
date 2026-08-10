@@ -5,7 +5,7 @@ import { A11y } from "swiper/modules";
 import "swiper/css";
 
 import { useResourcesCarousel } from "@/hooks/useResourcesCarousel";
-import { useSiteSettings } from "@/contexts/site-settings.context";
+import { useGlobal } from "@/contexts/global.context";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { RecirculationProps } from "@/types/sections/recirculation.types";
@@ -15,7 +15,7 @@ import { resolveMediaUrl } from "@/lib/url.util";
 export function Recirculation({ type, data }: RecirculationProps) {
   const { handleSwiper, handlePrev, handleNext, canGoPrev, canGoNext } =
     useResourcesCarousel();
-  const siteSettings = useSiteSettings();
+  const { siteSettings } = useGlobal();
 
   if (!data?.length) return null;
 

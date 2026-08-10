@@ -32,7 +32,7 @@ type CtaAsButton = CtaBase & {
 export type CtaProps = CtaAsLink | CtaAsButton;
 
 export interface CtaRouteProps {
-  settings: SiteSettings;
+  settings: SiteSettings | undefined;
   type: CtaProps["type"];
   href: string;
 }

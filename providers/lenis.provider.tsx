@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { LenisContext } from "@/contexts/lenis.context";
+import type { LenisProviderProps } from "@/types/provider.types";
+import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
-export function Scroller({ children }: { children: React.ReactNode }) {
+export function LenisProvider({ children }: LenisProviderProps) {
   const lenisRef = useRef<Lenis | null>(null);
+  const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -14,6 +17,7 @@ export function Scroller({ children }: { children: React.ReactNode }) {
       smoothWheel: true,
     });
     lenisRef.current = lenis;
+    setIsInitialized(true);
 
     function raf(time: number) {
       lenis.raf(time);
@@ -26,6 +30,11 @@ export function Scroller({ children }: { children: React.ReactNode }) {
       lenis.destroy();
     };
   }, []);
-
-  return <>{children}</>;
+  return (
+    <LenisContext.Provider
+      value={{ lenis: isInitialized ? lenisRef.current : null }}
+    >
+      {children}
+    </LenisContext.Provider>
+  );
 }

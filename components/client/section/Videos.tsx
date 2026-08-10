@@ -72,7 +72,10 @@ export function Videos({ data }: VideoCarouselSectionProps) {
                             <div className="bg-deep-blue/20 pointer-events-none absolute inset-0" />
                             <button
                               type="button"
-                              onClick={() => play(index)}
+                              onClick={() => {
+                                pauseAll();
+                                play(index);
+                              }}
                               aria-label={`Play video: ${cardText?.title ?? ""}`}
                               className="bg-ac-white absolute top-1/2 left-1/2 flex size-[70px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-110"
                             >

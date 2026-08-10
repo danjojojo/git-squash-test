@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import DOMPurify from "isomorphic-dompurify";
 import { resolveMediaUrl } from "@/lib/url.util";
 import type { OfficerFragmentFragment } from "@/lib/graphql/generated/graphql";
+import { useModal } from "@/hooks/useModal";
 
 interface OfficerModalProps {
   officer: OfficerFragmentFragment;
@@ -13,12 +14,13 @@ interface OfficerModalProps {
 }
 
 export function OfficerModal({ officer, trigger }: OfficerModalProps) {
+  const { isOpen, setIsOpen } = useModal();
+  if (!officer) return null;
   const { name, position, dateAppointed, content, profilePicture } = officer;
-
   const sanitizedContent = content ? DOMPurify.sanitize(content) : null;
 
   return (
-    <Dialog.Root>
+    <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
       <Dialog.Trigger
         render={<span />}
         className="contents"
@@ -29,7 +31,10 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
 
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/60 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
-        <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-[1130px] -translate-x-1/2 -translate-y-1/2 bg-white shadow-xl transition-all outline-none data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 lg:w-full">
+        <Dialog.Popup
+          className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-[1130px] -translate-x-1/2 -translate-y-1/2 bg-white shadow-xl transition-all outline-none data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 lg:w-full"
+          data-lenis-prevent
+        >
           {/* Close button */}
           <Dialog.Close className="text-deep-blue absolute top-4 right-4 z-10 flex size-8 cursor-pointer items-center justify-center transition-opacity hover:opacity-70">
             <X className="size-5" />

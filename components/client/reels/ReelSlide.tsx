@@ -8,7 +8,6 @@ import type { ReelSlideProps } from "@/types/reels/reel-slide.types";
 
 export function ReelSlide({
   reel,
-  platform,
   onPlayClick,
   toEmbedUrl,
 }: ReelSlideProps) {
@@ -17,6 +16,7 @@ export function ReelSlide({
       facebook: "/icons/facebook_square.webp",
       instagram: "/icons/instagram_square.webp",
       tiktok: "/icons/tiktok_square.webp",
+      youtube: "/icons/youtube_square.webp",
     };
     return iconMap[platform];
   };
@@ -69,8 +69,8 @@ export function ReelSlide({
             className="flex items-center gap-2.5 transition-colors"
           >
             <img
-              src={getPlatformIcon(platform)}
-              alt={`${platform} icon`}
+              src={getPlatformIcon(reel.platform)}
+              alt={`${reel.platform} icon`}
               className="size-[34.4px] flex-shrink-0"
             />
             <span className="universal-overline text-ac-white hover:text-white/80">

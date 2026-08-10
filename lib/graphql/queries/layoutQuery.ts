@@ -98,7 +98,7 @@ export const NOT_FOUND_PAGE_QUERY = gql`
 
 export const SERVICES_TABS_QUERY = gql`
   query ServicesTabs($status: PublicationStatus) {
-    services(status: $status, sort: ["title:ASC"]) {
+    services(status: $status, sort: ["title:ASC"], pagination: { limit: 100 }) {
       title
       slug
     }
@@ -107,58 +107,13 @@ export const SERVICES_TABS_QUERY = gql`
 
 export const INDUSTRIES_TABS_QUERY = gql`
   query IndustriesTabs($status: PublicationStatus) {
-    industries(status: $status, sort: ["title:ASC"]) {
+    industries(
+      status: $status
+      sort: ["title:ASC"]
+      pagination: { limit: 100 }
+    ) {
       title
       slug
     }
   }
-`;
-
-export const SOCIALS_QUERY = gql`
-  query Socials($status: PublicationStatus) {
-    social(status: $status) {
-      facebook
-      instagram
-      tiktok
-      linkedIn
-    }
-  }
-`;
-
-export const CONTACT_INFO_QUERY = gql`
-  query ContactInfo($status: PublicationStatus) {
-    contactInfo(status: $status) {
-      info {
-        ...TitleSubtitleFragment
-      }
-    }
-  }
-  ${TEXT.TITLE_SUBTITLE_FRAGMENT}
-`;
-
-export const SITE_SETTINGS_QUERY = gql`
-  query SiteSettings($status: PublicationStatus) {
-    siteSetting(status: $status) {
-      homepage {
-        ...PageFragment
-      }
-      favicon {
-        ...MediaFragment
-      }
-      servicesRoute {
-        ...PageFragment
-      }
-      industriesRoute {
-        ...PageFragment
-      }
-      storiesRoute {
-        ...PageFragment
-      }
-      jobPostingsRoute {
-        ...PageFragment
-      }
-    }
-  }
-  ${GLOBAL.MEDIA_FRAGMENT}
-  ${COLLECTION.PAGE_FRAGMENT}
 `;

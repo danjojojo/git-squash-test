@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { DropdownFilter } from "@/components/ui/dropdown-filter";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { fetchStoriesListing } from "@/app/actions/stories.action";
-import { useSiteSettings } from "@/contexts/site-settings.context";
+import { useGlobal } from "@/contexts/global.context";
 import type { StoriesListingQuery } from "@/lib/graphql/generated/graphql";
 
 type Story = NonNullable<StoriesListingQuery["stories"][number]>;
@@ -78,8 +78,8 @@ export function StoriesListingClient({
   openLinkInNewTab,
   isMobile,
 }: Props) {
-  const settings = useSiteSettings();
-  const storiesRoute = settings?.storiesRoute?.slug ?? "stories";
+  const { siteSettings } = useGlobal();
+  const storiesRoute = siteSettings?.storiesRoute?.slug ?? "stories";
 
   const limit = isMobile ? MOBILE_LIMIT : DESKTOP_LIMIT;
 

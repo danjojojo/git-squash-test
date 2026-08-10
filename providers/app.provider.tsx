@@ -5,8 +5,9 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { ThemeProvider } from "next-themes";
 import { useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
-import { Scroller } from "@/components/ui/scroller";
-import { SiteSettingsProvider } from "@/contexts/site-settings.context";
+import { GlobalProvider } from "./global.provider";
+import { LenisProvider } from "./lenis.provider";
+import { MapPinProvider } from "./map-pin.provider";
 import type { AppProviderProps } from "@/types/provider.types";
 
 if (
@@ -25,10 +26,7 @@ if (
   };
 }
 
-export default function AppProvider({
-  children,
-  siteSettings,
-}: AppProviderProps) {
+export function AppProvider({ children, global }: AppProviderProps) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -43,11 +41,18 @@ export default function AppProvider({
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-        <SiteSettingsProvider value={siteSettings}>
-          <Scroller>
+        <LenisProvider>
+          <GlobalProvider
+            value={{
+              siteSettings: global.siteSettings,
+              map: global.map,
+              socials: global.socials,
+              contactInfo: global.contactInfo,
+            }}
+          >
             {children}
-          </Scroller>
-        </SiteSettingsProvider>
+          </GlobalProvider>
+        </LenisProvider>
         <Toaster richColors closeButton />
       </ThemeProvider>
       <ReactQueryDevtools initialIsOpen={false} />

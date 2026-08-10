@@ -1,4 +1,4 @@
-import { getSiteSettings } from "@/services/layout.service";
+import { getSiteSettings } from "@/services/global.service";
 import { notFound } from "next/navigation";
 import LandingPage from "./[landing]/page";
 

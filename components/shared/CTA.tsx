@@ -5,8 +5,8 @@ import { ArrowRight } from "lucide-react";
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import type { CtaProps } from "../../types/shared/cta.types";
-import { useSiteSettings } from "@/contexts/site-settings.context";
 import { handleCTARoute } from "@/lib/route.util";
+import { useGlobal } from "@/contexts/global.context";
 
 // ─────────────────────────────────────────────────────────────────────
 // Variants map directly to Enum_Componentglobalcta_Variant from the CMS.
@@ -61,7 +61,7 @@ export function CTA({
     className
   );
   const icon = showIcon ? <ArrowRight className="shrink-0" /> : null;
-  const siteSettings = useSiteSettings();
+  const { siteSettings } = useGlobal();
 
   if ("as" in rest && rest.as === "link") {
     const newHref = handleCTARoute({
@@ -78,7 +78,7 @@ export function CTA({
         onClick={rest.onClick}
         className={classes}
       >
-        <span className=" line-clamp-1">{label}</span>
+        <span className="line-clamp-1">{label}</span>
         {icon}
       </Link>
     );

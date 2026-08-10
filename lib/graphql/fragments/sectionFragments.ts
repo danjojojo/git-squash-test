@@ -437,16 +437,20 @@ export const REELS_FRAGMENT = gql`
     text {
       ...OverlineTitleFragment
     }
-    facebookReels {
-      ...ReelFragment
-    }
-    instagramReels {
-      ...ReelFragment
-    }
-    tiktokReels {
+    reels {
       ...ReelFragment
     }
   }
   ${TEXT.OVERLINE_TITLE_FRAGMENT}
   ${SOCIAL.REEL_FRAGMENT}
+`;
+
+export const MAP_FRAGMENT = gql`
+  fragment MapFragment on ComponentSectionMap {
+    __typename
+    text {
+      ...OverlineTitleSubtitleFragment
+    }
+  }
+  ${TEXT.OVERLINE_TITLE_SUBTITLE_FRAGMENT}
 `;

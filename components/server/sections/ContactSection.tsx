@@ -1,7 +1,7 @@
 import { Overline } from "@/components/shared/Overline";
 import { SocialLinks } from "@/components/shared/SocialLinks";
 import { ContactForm } from "@/components/client/contact-us/ContactForm";
-import { getContactInfo, getSocials } from "@/services/layout.service";
+import { getContactInfo, getSocials } from "@/services/global.service";
 import type { ContactSectionProps } from "@/types/sections/contact.types";
 import { resolveLinkUrl } from "@/lib/url.util";
 

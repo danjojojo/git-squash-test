@@ -16,9 +16,11 @@ export const instagram: ReelMethods = {
 
   getThumbnail: (html: string) => {
     // Extract thumbnail from href attribute
-    const hrefMatch = html.match(
-      /href=["'](https:\/\/instagram\.[^.]+\.fna\.fbcdn\.net\/[^"']+)["']/i
+    const regexPattern = new RegExp(
+      process.env.NEXT_PUBLIC_INSTAGRAM_MATCHER!,
+      "i"
     );
+    const hrefMatch = html.match(regexPattern);
     return hrefMatch?.[1]?.replace(/&amp;/g, "&");
   },
 

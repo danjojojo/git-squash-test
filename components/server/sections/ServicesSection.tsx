@@ -60,7 +60,7 @@ export function ServicesSection({
           />
         </div>
         {services && (
-          <div className="flex w-full flex-col flex-wrap justify-center gap-5 lg:flex-row">
+          <div className="flex w-full flex-wrap justify-center items-center gap-5 lg:flex-row">
             {services?.map((service, index) => (
               <ServiceCard
                 data={service}

@@ -10,6 +10,7 @@ import { IndustriesSection } from "@/components/server/sections/IndustriesSectio
 import { FeaturedStoriesSection } from "@/components/server/sections/FeaturedStoriesSection";
 import { CutoutTextLightTrailBlock } from "@/components/server/blocks/CutoutTextLightTrailBlock";
 import { ReelsSection } from "@/components/server/sections/ReelsSection";
+import { MapSection } from "@/components/server/sections/MapSection";
 
 export function HomeTemplate({ data }: LandingPageDataProps) {
   if (!data || !data.homeContent || data.homeContent?.length === 0)
@@ -49,6 +50,8 @@ export function HomeTemplate({ data }: LandingPageDataProps) {
             return <CareersSection key={index} data={section} />;
           case "ComponentSectionReels":
             return <ReelsSection key={index} data={section} />;
+          case "ComponentSectionMap":
+            return <MapSection key={index} data={section} />;
           default:
             return null;
         }

@@ -1,27 +1,13 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import type { ReelItem, ReelPlatform } from "@/types/sections/reels.types";
+import type { ReelItem } from "@/types/sections/reels.types";
 
 interface UseReelsProps {
-  facebookReels: ReelItem[];
-  instagramReels: ReelItem[];
-  tiktokReels: ReelItem[];
+  reels: ReelItem[];
 }
 
-export function useReels({
-  facebookReels,
-  instagramReels,
-  tiktokReels,
-}: UseReelsProps) {
-  const [activePlatform, setActivePlatform] = useState<ReelPlatform>(
-    facebookReels.length > 0
-      ? "facebook"
-      : instagramReels.length
-        ? "instagram"
-        : "tiktok"
-  );
-
+export function useReels({ reels }: UseReelsProps) {
   const [modalReel, setModalReel] = useState<ReelItem | null>(null);
   const [isModalLoading, setIsModalLoading] = useState(false);
   const lastModalTimeRef = useRef<number>(0);
@@ -61,30 +47,12 @@ export function useReels({
     setModalReel(reel);
   }, []);
 
-  const getReels = useCallback(
-    (platform: ReelPlatform) => {
-      switch (platform) {
-        case "facebook":
-          return facebookReels;
-        case "instagram":
-          return instagramReels;
-        case "tiktok":
-          return tiktokReels;
-      }
-    },
-    [facebookReels, instagramReels, tiktokReels]
-  );
-
-  const activeReels = getReels(activePlatform);
-
   const handleCloseModal = () => {
     setModalReel(null);
     setIsModalLoading(false);
   };
 
   return {
-    activePlatform,
-    setActivePlatform,
     modalReel,
     isModalLoading,
     setIsModalLoading,
@@ -93,7 +61,7 @@ export function useReels({
     handleNext,
     handleSlideChange,
     handlePlayClick,
-    activeReels,
+    activeReels: reels,
     canGoPrev,
     canGoNext,
     handleCloseModal,

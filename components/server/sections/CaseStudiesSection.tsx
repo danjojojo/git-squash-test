@@ -2,7 +2,7 @@ import type { CaseStudiesProps } from "@/types/sections/case-studies.types";
 import { resolveMediaUrl } from "@/lib/url.util";
 import Image from "next/image";
 import { Overline } from "@/components/shared/Overline";
-import { getSiteSettings } from "@/services/layout.service";
+import { getSiteSettings } from "@/services/global.service";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 

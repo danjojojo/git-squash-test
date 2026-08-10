@@ -71,3 +71,24 @@ export const STORY_FRAGMENT = gql`
   }
   ${MEDIA_FRAGMENT}
 `;
+
+export const MAP_DOMESTIC_LOCATION_FRAGMENT = gql`
+  fragment MapDomesticLocationFragment on MapDomesticLocation {
+    location
+    services(pagination: { limit: 100 }) {
+      title
+      slug
+    }
+  }
+`;
+
+export const MAP_INTERNATIONAL_LOCATION_FRAGMENT = gql`
+  fragment MapInternationalLocationFragment on MapInternationalLocation {
+    location
+    services(pagination: { limit: 100 }) {
+      title
+      slug
+    }
+    hasInternationalAgents
+  }
+`;

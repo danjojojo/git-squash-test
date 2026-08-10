@@ -16,7 +16,7 @@ export function RequirementsSection({
   if (!requirements || !requirements.length) return null;
 
   return (
-    <section className="bg-ac-white border-t border-[#e9e9e9] px-4 py-10 lg:px-10 lg:py-20">
+    <section className="bg-ac-white border-extra-light-gray border-t px-4 py-10 lg:px-10 lg:py-20">
       <div className="flex justify-center">
         <div className="flex w-full max-w-[720px] flex-col gap-10">
           {requirements.map((req, index) => (

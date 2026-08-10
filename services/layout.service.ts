@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { graphql } from "@/lib/graphql/client";
+import { getSocials } from "./global.service";
 import * as T from "@/lib/graphql/generated/graphql";
 import * as Q from "@/lib/graphql/queries/layoutQuery";
 
@@ -53,17 +54,6 @@ export const getFooter = cache(async () => {
   };
 });
 
-export const getSocials = cache(async () => {
-  const data = await graphql.fetch<T.SocialsQuery>({
-    query: Q.SOCIALS_QUERY,
-    next: {
-      revalidate: 3600,
-      tags: ["socials"],
-    },
-  });
-  return data.social;
-});
-
 export const getNotFoundPage = cache(async () => {
   const data = await graphql.fetch<T.NotFoundPageQuery>({
     query: Q.NOT_FOUND_PAGE_QUERY,
@@ -73,26 +63,4 @@ export const getNotFoundPage = cache(async () => {
     },
   });
   return data.notFoundPage;
-});
-
-export const getContactInfo = cache(async () => {
-  const data = await graphql.fetch<T.ContactInfoQuery>({
-    query: Q.CONTACT_INFO_QUERY,
-    next: {
-      revalidate: 3600,
-      tags: ["contact-info"],
-    },
-  });
-  return data.contactInfo;
-});
-
-export const getSiteSettings = cache(async () => {
-  const data = await graphql.fetch<T.SiteSettingsQuery>({
-    query: Q.SITE_SETTINGS_QUERY,
-    next: {
-      revalidate: 3600,
-      tags: ["site-settings"],
-    },
-  });
-  return data.siteSetting;
 });

@@ -2,7 +2,7 @@ import { MoreStoriesProps, Stories } from "@/types/stories/more-stories.types";
 import { Overline } from "@/components/shared/Overline";
 import { CTA } from "@/components/shared/CTA";
 import { StoryCard } from "@/components/client/stories/StoriesListingClient";
-import { getSiteSettings } from "@/services/layout.service";
+import { getSiteSettings } from "@/services/global.service";
 import { getStoriesListing } from "@/services/stories.service";
 
 export async function MoreStories({ data, slug }: MoreStoriesProps) {

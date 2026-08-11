@@ -12,7 +12,7 @@ export const PRIMARY_HERO_FRAGMENT = gql`
     cta {
       ...CTAFragment
     }
-    backgroundImage {
+    backgroundMedia {
       ...MediaFragment
     }
     certifications {

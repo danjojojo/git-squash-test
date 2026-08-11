@@ -6,6 +6,7 @@ export const MEDIA_FRAGMENT = gql`
     url
     height
     width
+    mime
   }
 `;
 

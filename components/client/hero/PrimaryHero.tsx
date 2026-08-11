@@ -9,7 +9,7 @@ import { PrimaryHeroLine } from "@/lib/lines/primary-hero-line.util";
 export function PrimaryHero({ data }: PrimaryHeroProps) {
   if (!data) return null;
 
-  const { text, cta, certifications, backgroundImage } = data;
+  const { text, cta, certifications, backgroundMedia } = data;
 
   const ctaHref =
     cta?.link?.redirectionType === "Page"
@@ -18,14 +18,24 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
 
   return (
     <section className="relative flex min-h-screen w-full flex-col overflow-hidden">
-      {backgroundImage?.url && (
+      {backgroundMedia?.mime.startsWith("image") && backgroundMedia?.url && (
         <Image
-          src={resolveMediaUrl(backgroundImage.url)}
+          src={resolveMediaUrl(backgroundMedia.url)}
           alt="Hero banner"
           fill
           priority
           sizes="100vw"
           className="object-cover"
+        />
+      )}
+      {backgroundMedia?.mime.startsWith("video") && backgroundMedia?.url && (
+        <video
+          src={resolveMediaUrl(backgroundMedia.url)}
+          className="absolute inset-0 size-full object-cover"
+          autoPlay
+          muted
+          playsInline
+          loop
         />
       )}
       <div className="relative flex flex-1 flex-col gap-10 pt-[80px] lg:gap-[45px] lg:pt-[140px]">
@@ -64,7 +74,7 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
             </div>
           </div>
         </div>
-        <div className="relative flex flex-1 flex-row gap-y-[35px] px-4 lg:pb-0 pb-[35px] lg:flex-col lg:px-10">
+        <div className="relative flex flex-1 flex-row gap-y-[35px] px-4 pb-[35px] lg:flex-col lg:px-10 lg:pb-0">
           <p className="text-ac-white universal-body-l text-left lg:mx-auto lg:max-w-[209px] lg:text-center">
             {text?.tagline}
           </p>

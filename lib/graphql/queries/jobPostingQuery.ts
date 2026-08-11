@@ -3,12 +3,17 @@ import { LINK_FRAGMENT } from "../fragments/globalFragments";
 import { TITLE_SUBTITLE_FRAGMENT } from "../fragments/textFragments";
 
 export const JOB_POSTING_LISTING_QUERY = gql`
-  query JobPostings($status: PublicationStatus, $categoryName: String) {
+  query JobPostings(
+    $status: PublicationStatus
+    $categoryName: String
+    $exclude: String
+  ) {
     jobPostings(
       status: $status
       filters: {
         category: { name: { eqi: $categoryName } }
         closeApplications: { eq: false }
+        or: { slug: { not: { eqi: $exclude } } }
       }
       sort: ["createdAt:DESC"]
     ) {

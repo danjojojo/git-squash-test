@@ -3,12 +3,14 @@
 import { Overline } from "@/components/shared/Overline";
 import { CTA } from "@/components/shared/CTA";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
-import { SecondaryHeroProps } from "@/types/hero/secondary-hero.types";
+import { JobPostingHeroProps } from "@/types/hero/secondary-hero.types";
 import { MapPin } from "lucide-react";
 import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
+import { useAnchorScroll } from "@/hooks/useAnchorScroll";
 
-export function JobPostingHero(props: SecondaryHeroProps) {
-  const { breadcrumbs, overline, title, cta, subtitle } = props;
+export function JobPostingHero(props: JobPostingHeroProps) {
+  const { breadcrumbs, overline, title, scrollToCta, subtitle } = props;
+  const { scrollToSection } = useAnchorScroll();
 
   return (
     <section className="bg-ayala-blue border-ac-white w-full border-b pt-[64px] lg:pt-[95px]">
@@ -32,15 +34,12 @@ export function JobPostingHero(props: SecondaryHeroProps) {
               </div>
 
               <div className="flex flex-col-reverse gap-5 lg:flex-row lg:items-center">
-                {cta && (
+                {scrollToCta && (
                   <CTA
-                    as="link"
-                    label={cta.label}
+                    label={scrollToCta.label}
                     variant="secondary"
-                    newTab={cta.link.newTab}
-                    type="Page"
-                    href={`/${cta.link.redirectionType === "Page" ? cta.link.page?.slug : cta.link.url || "#"}`}
                     className="w-fit"
+                    onClick={() => scrollToSection(scrollToCta.sectionId)}
                   />
                 )}
                 <p className="flex gap-2">

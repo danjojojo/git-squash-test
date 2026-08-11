@@ -1,0 +1,56 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { fetchJobPostings } from "@/app/actions/careers.action";
+import { ALL_JOBS } from "@/lib/constants/job-listing.constants";
+import type { UseJobListingProps } from "@/types/careers/job-listing.types";
+import type { JobItem } from "@/types/careers/job-card.types";
+
+export function useJobListing({
+  initialJobs,
+  limit,
+  config,
+}: UseJobListingProps) {
+  const [selectedCategory, setSelectedCategory] = useState<string>(ALL_JOBS);
+  const [visibleCount, setVisibleCount] = useState<number>(limit);
+
+  const { data: jobs = initialJobs, isFetching: isFetchingJobs } = useQuery({
+    queryKey: ["jobPostings", selectedCategory],
+    queryFn: () =>
+      fetchJobPostings(
+        selectedCategory === ALL_JOBS ? null : selectedCategory,
+        config?.excludeSlug ?? null
+      ),
+    initialData: selectedCategory === ALL_JOBS ? initialJobs : undefined,
+    // staleTime: 60 * 1000,
+  });
+
+  useEffect(() => {
+    setVisibleCount(limit);
+  }, [selectedCategory, limit]);
+
+  const visibleJobs = jobs.slice(0, visibleCount).filter(Boolean) as JobItem[];
+  const hasMore = visibleCount < jobs.length;
+
+  function handleCategorySelect(category: string) {
+    setSelectedCategory(category);
+  }
+
+  function handleLoadMore() {
+    setVisibleCount((prev) => prev + limit);
+  }
+
+  return {
+    selectedCategory,
+    setSelectedCategory,
+    visibleCount,
+    setVisibleCount,
+    jobs,
+    isFetchingJobs,
+    visibleJobs,
+    hasMore,
+    handleCategorySelect,
+    handleLoadMore,
+  };
+}

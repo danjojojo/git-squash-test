@@ -26,6 +26,7 @@ export function AccordionFilter() {
     toggleService,
     allServicesSelected,
     handleAllServicesChange,
+    reset,
   } = useMapPinContext();
 
   return (
@@ -72,14 +73,20 @@ export function AccordionFilter() {
               key="all"
               label="All Services"
               checked={allServicesSelected || false}
-              onChange={handleAllServicesChange}
+              onChange={() => {
+                handleAllServicesChange();
+                reset();
+              }}
             />
             {mapDomesticServices?.map((service, index) => (
               <CheckboxFilter
                 key={index}
                 label={service?.title || "Service"}
                 checked={selectedServices.includes(service?.slug || "")}
-                onChange={() => toggleService(service?.slug || "")}
+                onChange={() => {
+                  toggleService(service?.slug || "");
+                  reset();
+                }}
               />
             ))}
           </AccordionContent>

@@ -1,42 +1,47 @@
 import {
+  LISTING_DESKTOP_LIMIT,
+  LISTING_MOBILE_LIMIT,
+  RELATED_LIMIT,
+} from "@/lib/constants/job-listing.constants";
+import {
   getJobPostings,
   getJobPostingCategories,
 } from "@/services/careers.service";
 import { isMobile } from "@/lib/ssr.util";
 import { JobListingClient } from "@/components/client/careers/JobListingClient";
-import type { JobListingFragmentFragment } from "@/lib/graphql/generated/graphql";
+import type { JobListingProps } from "@/types/careers/job-listing.types";
 
-const DESKTOP_LIMIT = 8;
-const MOBILE_LIMIT = 5;
-
-type Props = {
-  data: JobListingFragmentFragment;
-  variant?: "dark" | "light";
-};
-
-export async function JobListingSection({ data, variant = "light" }: Props) {
+export async function JobListingSection({
+  data,
+  config = {
+    type: "main-listing",
+  },
+}: JobListingProps) {
   const [jobs, categories, mobile] = await Promise.all([
     getJobPostings(null),
     getJobPostingCategories(),
     isMobile(),
   ]);
 
-  const limit = mobile ? MOBILE_LIMIT : DESKTOP_LIMIT;
-  const categoryNames = (categories ?? [])
-    .map((c) => c?.name)
-    .filter(Boolean) as string[];
+  const { text } = data;
 
-  const overline = data.text?.overline ?? undefined;
-  const title = data.text?.title ?? undefined;
+  const limit = (() => {
+    switch (config?.type) {
+      case "main-listing":
+      default:
+        return mobile ? LISTING_MOBILE_LIMIT : LISTING_DESKTOP_LIMIT;
+      case "more-listing":
+        return RELATED_LIMIT;
+    }
+  })();
 
   return (
     <JobListingClient
-      initialJobs={jobs ?? []}
-      categories={categoryNames}
+      initialJobs={jobs}
+      categories={categories}
       limit={limit}
-      overline={overline}
-      title={title}
-      variant={variant}
+      text={text}
+      config={config}
     />
   );
 }

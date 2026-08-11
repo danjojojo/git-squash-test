@@ -22,27 +22,24 @@ export function JobPostingTemplate({
           { label: title, href: `/${landing}` },
           { label: data.title },
         ]}
-        cta={{
+        scrollToCta={{
           label: "Apply Now",
-          link: {
-            newTab: false,
-            url: `${landing}/${detail}#form`,
-            redirectionType: "External",
-            page: null,
-          },
+          sectionId: "form",
         }}
       />
       <RequirementsSection requirements={data.jobRequirements} />
       <ApplicationSection jobPostingId={data.documentId} />
       <JobListingSection
         data={{
-          __typename: "ComponentCareersJobListing",
           text: {
             overline: "Open Positions",
             title: "View Related Opportunities",
           },
         }}
-        variant="dark"
+        config={{
+          type: "more-listing",
+          excludeSlug: detail,
+        }}
       />
     </>
   );

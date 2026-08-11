@@ -22,6 +22,7 @@ export function DrawerFilter() {
     toggleService,
     allServicesSelected,
     handleAllServicesChange,
+    reset,
   } = useMapPinContext();
 
   useLockScroll(domesticFilterDrawerOpen);
@@ -30,7 +31,7 @@ export function DrawerFilter() {
     <>
       <button
         onClick={() => setDomesticFilterDrawerOpen(true)}
-        className="border-ayala-blue hover:bg-ayala-blue hover:text-ac-white text-ayala-blue absolute top-0 left-0 z-20 flex cursor-pointer items-center justify-center gap-2 rounded-full border p-2 transition-colors lg:hidden lg:ml-0 ml-4"
+        className="border-ayala-blue hover:bg-ayala-blue hover:text-ac-white text-ayala-blue absolute top-0 left-0 z-20 ml-4 flex cursor-pointer items-center justify-center gap-2 rounded-full border p-2 transition-colors lg:ml-0 lg:hidden"
       >
         <FunnelSimpleIcon weight="thin" size={32} />
       </button>
@@ -64,14 +65,20 @@ export function DrawerFilter() {
                 key="all"
                 label="All Services"
                 checked={allServicesSelected || false}
-                onChange={handleAllServicesChange}
+                onChange={() => {
+                  handleAllServicesChange();
+                  reset();
+                }}
               />
               {mapDomesticServices?.map((service, index) => (
                 <CheckboxFilter
                   key={index}
                   label={service?.title || "Service"}
                   checked={selectedServices.includes(service?.slug || "")}
-                  onChange={() => toggleService(service?.slug || "")}
+                  onChange={() => {
+                    toggleService(service?.slug || "");
+                    reset();
+                  }}
                 />
               ))}
             </div>

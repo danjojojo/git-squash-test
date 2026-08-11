@@ -1,49 +1,44 @@
 "use client";
 
-const ALL_JOBS = "All Jobs";
+import { ALL_JOBS } from "@/lib/constants/job-listing.constants";
+import type { JobCategoriesProps } from "@/types/careers/job-categories.types";
 
-type Props = {
-  categories: string[];
-  selectedCategory: string;
-  onSelect: (category: string) => void;
-  variant: "dark" | "light";
-};
-
-export function JobListingCategories({
+export function JobCategories({
   categories,
   selectedCategory,
   variant,
   onSelect,
-}: Props) {
-  const tabs = [ALL_JOBS, ...categories];
+}: JobCategoriesProps) {
+  const tabs = [{ name: ALL_JOBS }, ...categories];
 
   const pillVariant = {
     light: {
+      active: "bg-ac-white text-ayala-blue",
+      inactive: "text-ac-white hover:bg-light-blue/50",
+    },
+    dark: {
       active: "bg-ayala-blue text-ac-white",
       inactive: "text-deep-blue hover:bg-light-blue/50",
     },
-    dark: {
-      active: "bg-ac-white text-ayala-blue",
-      inactive: "text-ac-white hover:bg-light-blue/50",
-    }
   };
 
   return (
     <div className="w-full overflow-hidden overflow-x-auto lg:w-fit">
       <div className="border-light-gray flex w-max items-center rounded-full border p-1">
-        {tabs.map((cat) => {
-          const isActive = cat === selectedCategory;
+        {tabs.map((category) => {
+          if (!category || !category.name) return null;
+          const isActive = category.name === selectedCategory;
           return (
             <button
-              key={cat}
-              onClick={() => onSelect(cat)}
+              key={category.name}
+              onClick={() => onSelect(category.name)}
               className={`universal-button-l h-11 shrink-0 cursor-pointer rounded-full px-4 transition-colors ${
                 isActive
                   ? pillVariant[variant].active
                   : pillVariant[variant].inactive
               }`}
             >
-              {cat}
+              {category.name}
             </button>
           );
         })}

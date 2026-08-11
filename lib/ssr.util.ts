@@ -14,3 +14,7 @@ export async function isMobile() {
   }
   return false;
 }
+
+export function getLimit(isMobile: boolean) {
+  
+}

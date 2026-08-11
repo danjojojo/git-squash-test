@@ -58,7 +58,7 @@ export async function ApplicationSection({
         </div>
 
         {/* Form card */}
-        <div className="bg-white p-8 lg:p-12">
+        <div className="bg-white p-6 lg:p-12">
           <JobApplicationForm
             jobPostingId={jobPostingId}
             privacyPolicyHref={privacyPolicyHref}

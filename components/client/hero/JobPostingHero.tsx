@@ -9,7 +9,8 @@ import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
 import { useAnchorScroll } from "@/hooks/useAnchorScroll";
 
 export function JobPostingHero(props: JobPostingHeroProps) {
-  const { breadcrumbs, overline, title, scrollToCta, subtitle } = props;
+  const { breadcrumbs, overline, title, scrollToCta, subtitle, company } =
+    props;
   const { scrollToSection } = useAnchorScroll();
 
   return (
@@ -25,15 +26,20 @@ export function JobPostingHero(props: JobPostingHeroProps) {
 
         <div className="relative">
           <div className="flex flex-col items-center justify-center px-4 pt-16 pb-10 text-center lg:px-10 lg:pb-[116px]">
-            <div className="flex w-full max-w-[785px] flex-col gap-6 lg:items-center">
-              <div className="flex w-full flex-col gap-6 lg:items-center">
+            <div className="flex w-full max-w-[785px] flex-col justify-center gap-6 lg:items-center">
+              <div className="flex w-full flex-col gap-6 text-left lg:items-center lg:text-center">
                 <Overline text={overline} />
-                <h1 className="lg:desktop-heading-m mobile-heading-m text-ac-white w-full text-left lg:text-center">
+                <h1 className="lg:desktop-heading-m mobile-heading-m text-ac-white w-full">
                   {title}
                 </h1>
+                {company && (
+                  <p className="text-ac-white lg:desktop-label-s mobile-label-s w-full max-w-[554px]">
+                    {company}
+                  </p>
+                )}
               </div>
 
-              <div className="flex flex-col-reverse gap-5 lg:flex-row lg:items-center">
+              <div className="flex flex-col-reverse justify-center gap-5 lg:flex-row lg:items-center">
                 {scrollToCta && (
                   <CTA
                     label={scrollToCta.label}

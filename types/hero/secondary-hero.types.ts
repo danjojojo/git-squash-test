@@ -15,6 +15,7 @@ export interface SecondaryHeroProps {
 }
 
 export interface JobPostingHeroProps extends SecondaryHeroProps {
+  company?: string | null;
   scrollToCta?: {
     label: string;
     sectionId: string;

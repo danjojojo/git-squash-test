@@ -403,7 +403,7 @@ export function JobApplicationForm({
         </div>
 
         {/* Submit */}
-        <div className="flex flex-col items-center gap-3 lg:col-span-2 lg:items-end">
+        <div className="flex flex-col gap-3 lg:col-span-2 items-end">
           {submitError && (
             <p
               className="universal-body-s text-dark-orange w-full"

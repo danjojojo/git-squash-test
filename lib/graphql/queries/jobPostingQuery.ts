@@ -57,6 +57,7 @@ export const JOB_POSTING_QUERY = gql`
     ) {
       __typename
       documentId
+      company
       category {
         name
       }

@@ -18,6 +18,7 @@ export function JobPostingTemplate({
         overline={data?.category?.name}
         title={data?.title}
         subtitle={data?.location}
+        company={data?.company}
         breadcrumbs={[
           { label: title, href: `/${landing}` },
           { label: data.title },

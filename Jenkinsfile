@@ -374,8 +374,20 @@ def create_ticket(cves, cve_ids):
     result = jira_req('POST', 'issue', {'fields': {'project':{'key':JIRA_PROJECT},'summary':f'[Trivy] {severity_tag} vulnerabilities in {IMAGE_NAME} — Build #{BUILD_NUMBER}','description':build_description(cves,cve_ids),'issuetype':{'name':'Task'},'labels':[JIRA_LABEL,'security','trivy',cve_fp_label]}})
     if result: add_to_active_sprint(result['key']); print(f'[Jira] Created: {result["key"]}'); return result['key']
     return None
+_subtask_type_cache = []
+def get_subtask_type():
+    # Projects name their sub-task type differently (DEVOPS vs BCP), so ask
+    # Jira rather than hardcoding. Returns '' if the project has none.
+    if not _subtask_type_cache:
+        meta = jira_req('GET', 'issue/createmeta/' + JIRA_PROJECT + '/issuetypes') or {}
+        found = next((t['name'] for t in meta.get('issueTypes', []) if t.get('subtask')), '')
+        _subtask_type_cache.append(found)
+        print('[Jira] Sub-task issue type: ' + (found or 'NONE — sub-tasks will be skipped'))
+    return _subtask_type_cache[0]
 def create_subtask(parent_key, cve_id):
-    result = jira_req('POST', 'issue', {'fields': {'project':{'key':JIRA_PROJECT},'summary':f'[Resolved] {cve_id} — Build #{BUILD_NUMBER}','issuetype':{'name':'Subtask'},'parent':{'key':parent_key},'description':{'type':'doc','version':1,'content':[{'type':'paragraph','content':[{'type':'text','text':f'CVE {cve_id} resolved in build #{BUILD_NUMBER} (commit {SHORT_SHA}). Auto-closed.'}]}]}}})
+    subtask_type = get_subtask_type()
+    if not subtask_type: return None
+    result = jira_req('POST', 'issue', {'fields': {'project':{'key':JIRA_PROJECT},'summary':f'[Resolved] {cve_id} — Build #{BUILD_NUMBER}','issuetype':{'name':subtask_type},'parent':{'key':parent_key},'description':{'type':'doc','version':1,'content':[{'type':'paragraph','content':[{'type':'text','text':f'CVE {cve_id} resolved in build #{BUILD_NUMBER} (commit {SHORT_SHA}). Auto-closed.'}]}]}}})
     if not result: return None
     sk = result['key']
     trans = jira_req('GET', f'issue/{sk}/transitions')

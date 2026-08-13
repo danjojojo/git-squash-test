@@ -12,7 +12,7 @@ export const PRIMARY_HERO_FRAGMENT = gql`
     cta {
       ...CTAFragment
     }
-    backgroundImage {
+    backgroundMedia {
       ...MediaFragment
     }
     certifications {
@@ -34,7 +34,17 @@ export const SECONDARY_HERO_FRAGMENT = gql`
     text {
       ...OverlineTitleSubtitleFragment
     }
-    backgroundColor
   }
   ${TEXT.OVERLINE_TITLE_SUBTITLE_FRAGMENT}
+`;
+
+export const UTILITY_HERO_FRAGMENT = gql`
+  fragment UtilityHeroFragment on ComponentHeroUtilityHero {
+    __typename
+    id
+    text {
+      overline
+      title
+    }
+  }
 `;

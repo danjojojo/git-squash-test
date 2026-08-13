@@ -1,16 +1,11 @@
 import type {
-  PageQuery,
   SiteSettingsQuery,
+  MapQuery,
+  SocialsQuery,
+  ContactInfoQuery,
 } from "@/lib/graphql/generated/graphql";
 
 export type SiteSettings = SiteSettingsQuery["siteSetting"];
-
-export interface LandingPageProps {
-  params: Promise<{
-    landing: string;
-  }>;
-}
-
-export interface LandingPageDataProps {
-  data: PageQuery["pages"][number];
-}
+export type Map = MapQuery;
+export type Socials = SocialsQuery["social"];
+export type ContactInfo = ContactInfoQuery["contactInfo"];

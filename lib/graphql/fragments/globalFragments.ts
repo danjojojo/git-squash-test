@@ -6,6 +6,7 @@ export const MEDIA_FRAGMENT = gql`
     url
     height
     width
+    mime
   }
 `;
 
@@ -26,7 +27,6 @@ export const CTA_FRAGMENT = gql`
     link {
       ...LinkFragment
     }
-    variant
   }
 
   ${LINK_FRAGMENT}

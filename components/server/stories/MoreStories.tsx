@@ -1,0 +1,27 @@
+import { MoreStoriesProps, Stories } from "@/types/stories/more-stories.types";
+import { getStoriesListing } from "@/services/stories.service";
+import { MoreStoriesClient } from "@/components/client/stories/MoreStoriesClient";
+
+export async function MoreStories({ data, slug }: MoreStoriesProps) {
+  if (!data) return null;
+
+  const { openLinkInNewTab } = data;
+  const pullType = data?.pullType;
+
+  let stories: Stories;
+
+  if (pullType === "Curated") {
+    stories = data.stories.filter(Boolean);
+  } else {
+    stories = (await getStoriesListing(null, null, slug, 3)) as Stories;
+  }
+
+  return (
+    <section className="bg-ac-white w-full">
+      <MoreStoriesClient
+        stories={stories}
+        openLinkInNewTab={openLinkInNewTab}
+      />
+    </section>
+  );
+}

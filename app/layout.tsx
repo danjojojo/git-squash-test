@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
-import { aptosLight, aptos, aptosSemiBold, aptosMono } from "@/lib/fonts";
-import AppProvider from "@/providers/app-provider";
-// import { Header } from "@/components/server/layout/Header";
-// import { Footer } from "@/components/server/layout/Footer";
-import { getSiteSettings } from "@/services/layout.service";
+import { aptosLight, aptos, aptosSemiBold, aptosMono } from "@/lib/fonts.util";
+import { AppProvider } from "@/providers/app.provider";
+import { Header } from "@/components/server/layout/Header";
+import { Footer } from "@/components/server/layout/Footer";
 import { resolveMediaUrl } from "@/lib/url.util";
+import {
+  getSiteSettings,
+  getMap,
+  getSocials,
+  getContactInfo,
+} from "@/services/global.service";
+import type { Metadata } from "next";
 import "@/styles/globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,19 +32,31 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const siteSettings = await getSiteSettings();
+  const [siteSettings, map, socials, contactInfo] = await Promise.all([
+    getSiteSettings(),
+    getMap(),
+    getSocials(),
+    getContactInfo(),
+  ]);
 
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${aptosLight.variable} ${aptos.variable} ${aptosSemiBold.variable} ${aptosMono.variable} h-full antialiased`}
+      className={`${aptosLight.variable} ${aptos.variable} ${aptosSemiBold.variable} ${aptosMono.variable} custom-scrollbar h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <AppProvider siteSettings={siteSettings}>
-          {/* <Header /> */}
+        <AppProvider
+          global={{
+            siteSettings,
+            map,
+            socials,
+            contactInfo,
+          }}
+        >
+          <Header />
           <main>{children}</main>
-          {/* <Footer /> */}
+          <Footer />
         </AppProvider>
       </body>
     </html>

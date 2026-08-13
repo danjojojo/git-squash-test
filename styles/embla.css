@@ -1,0 +1,5 @@
+/* DO NOT REMOVE THIS: IMPORTANT FOR SLIDE PANNING */
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}

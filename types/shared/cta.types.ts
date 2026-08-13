@@ -1,7 +1,8 @@
-import { Enum_Componentglobalcta_Variant } from "@/lib/graphql/generated/graphql";
 import { SiteSettings } from "../global.types";
+import { CtaFragmentFragment } from "@/lib/graphql/generated/graphql";
 
-export type CtaVariant = Enum_Componentglobalcta_Variant;
+export type Cta = CtaFragmentFragment;
+export type CtaVariant = "primary" | "secondary" | "tertiary";
 export type CtaSize = "large" | "small";
 
 type CtaBase = {
@@ -33,7 +34,7 @@ type CtaAsButton = CtaBase & {
 export type CtaProps = CtaAsLink | CtaAsButton;
 
 export interface CtaRouteProps {
-  settings: SiteSettings;
+  settings: SiteSettings | undefined;
   type: CtaProps["type"];
   href: string;
 }

@@ -4,8 +4,8 @@ import * as GLOBAL from "@/lib/graphql/fragments/globalFragments";
 import * as TEXT from "@/lib/graphql/fragments/textFragments";
 
 export const HEADER_QUERY = gql`
-  query Header {
-    header {
+  query Header($status: PublicationStatus) {
+    header(status: $status) {
       logoColored {
         ...MediaFragment
       }
@@ -26,8 +26,8 @@ export const HEADER_QUERY = gql`
 `;
 
 export const FOOTER_QUERY = gql`
-  query Footer {
-    footer {
+  query Footer($status: PublicationStatus) {
+    footer(status: $status) {
       text {
         ...OverlineTitleFragment
       }
@@ -52,7 +52,7 @@ export const FOOTER_QUERY = gql`
       termsOfServicePage {
         ...PageFragment
       }
-      cookieSettingsPage {
+      whistleBlowerPolicyPage {
         ...PageFragment
       }
     }
@@ -65,8 +65,8 @@ export const FOOTER_QUERY = gql`
 `;
 
 export const NOT_FOUND_PAGE_QUERY = gql`
-  query NotFoundPage {
-    notFoundPage {
+  query NotFoundPage($status: PublicationStatus) {
+    notFoundPage(status: $status) {
       header {
         ...OverlineTitleSubtitleFragment
       }
@@ -97,8 +97,8 @@ export const NOT_FOUND_PAGE_QUERY = gql`
 `;
 
 export const SERVICES_TABS_QUERY = gql`
-  query ServicesTabs {
-    services {
+  query ServicesTabs($status: PublicationStatus) {
+    services(status: $status, sort: ["title:ASC"], pagination: { limit: 100 }) {
       title
       slug
     }
@@ -106,59 +106,14 @@ export const SERVICES_TABS_QUERY = gql`
 `;
 
 export const INDUSTRIES_TABS_QUERY = gql`
-  query IndustriesTabs {
-    industries {
+  query IndustriesTabs($status: PublicationStatus) {
+    industries(
+      status: $status
+      sort: ["title:ASC"]
+      pagination: { limit: 100 }
+    ) {
       title
       slug
     }
   }
-`;
-
-export const SOCIALS_QUERY = gql`
-  query Socials {
-    social {
-      facebook
-      instagram
-      tiktok
-      linkedIn
-    }
-  }
-`;
-
-export const CONTACT_INFO_QUERY = gql`
-  query ContactInfo {
-    contactInfo {
-      info {
-        ...TitleSubtitleFragment
-      }
-    }
-  }
-  ${TEXT.TITLE_SUBTITLE_FRAGMENT}
-`;
-
-export const SITE_SETTINGS_QUERY = gql`
-  query SiteSettings {
-    siteSetting {
-      homepage {
-        ...PageFragment
-      }
-      favicon {
-        ...MediaFragment
-      }
-      servicesRoute {
-        ...PageFragment
-      }
-      industriesRoute {
-        ...PageFragment
-      }
-      storiesRoute {
-        ...PageFragment
-      }
-      jobPostingsRoute {
-        ...PageFragment
-      }
-    }
-  }
-  ${GLOBAL.MEDIA_FRAGMENT}
-  ${COLLECTION.PAGE_FRAGMENT}
 `;

@@ -1,5 +1,5 @@
 export interface OverlineProps {
-  text?: string;
+  text?: string | null;
   className?: string;
   variant?: "light" | "dark";
 }

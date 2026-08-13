@@ -167,7 +167,8 @@ export function useMapPin(actionsRef?: RefObject<PopoverRootActions | null>) {
      */
     if (
       eventDetails.reason === "outside-press" ||
-      eventDetails.reason === "focus-out"
+      eventDetails.reason === "focus-out" ||
+      eventDetails.reason === "escape-key"
     ) {
       const target = eventDetails.event?.target as Element;
       const isClickingAnotherTrigger = target?.closest(

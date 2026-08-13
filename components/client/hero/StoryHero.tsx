@@ -1,12 +1,13 @@
 "use client";
 
-import { Overline } from "@/components/shared/Overline";
-import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
-import { SecondaryHeroProps } from "@/types/hero/secondary-hero.types";
-import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
-import { displayDate } from "@/lib/timezone.util";
 import Image from "next/image";
 import { resolveMediaUrl } from "@/lib/url.util";
+import { displayDate } from "@/lib/timezone.util";
+import { GSAPFade } from "@/components/shared/GSAPFade";
+import { Overline } from "@/components/shared/Overline";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
+import type { SecondaryHeroProps } from "@/types/hero/secondary-hero.types";
 
 export function StoryHero(props: SecondaryHeroProps) {
   const { breadcrumbs, overline, title, subtitle, featuredImage } = props;
@@ -22,18 +23,22 @@ export function StoryHero(props: SecondaryHeroProps) {
           </div>
         )}
 
-        <div className="relative lg:pl-20 ">
-          <div className="mx-auto flex flex-col justify-between text-left lg:max-w-[1440px] lg:flex-row lg:pr-10">
+        <div className="relative lg:pl-20">
+          <GSAPFade
+            flow="fade-to-top"
+            stagger={0.2}
+            className="mx-auto flex flex-col justify-between text-left lg:max-w-[1440px] lg:flex-row lg:pr-10"
+          >
             <div className="flex w-full max-w-[570px] flex-col gap-6 px-4 pt-10 lg:p-10">
               <div className="flex w-full flex-col gap-6">
-                <Overline text={overline} />
-                <h1 className="lg:desktop-heading-s mobile-heading-s text-ac-white w-full">
+                <Overline text={overline} className="fade-to-top" />
+                <h1 className="lg:desktop-heading-s mobile-heading-s text-ac-white fade-to-top w-full">
                   {title}
                 </h1>
               </div>
 
               {subtitle && (
-                <p className="desktop-label-s text-ac-white">
+                <p className="desktop-label-s text-ac-white fade-to-top">
                   {displayDate(subtitle)}
                 </p>
               )}
@@ -45,11 +50,11 @@ export function StoryHero(props: SecondaryHeroProps) {
                   alt={title || "Story"}
                   width={670}
                   height={377}
-                  className="border-ac-white h-[211px] w-full border object-cover lg:h-[377px] lg:max-w-[670px]"
+                  className="border-ac-white fade-to-top h-[211px] w-full border object-cover lg:h-[377px] lg:max-w-[670px]"
                 />
               </div>
             )}
-          </div>
+          </GSAPFade>
         </div>
       </div>
     </section>

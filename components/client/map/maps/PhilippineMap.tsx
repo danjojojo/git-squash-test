@@ -6,6 +6,7 @@ import { useMapZoom } from "@/hooks/useMap";
 import { MapButtons } from "../shared/MapButtons";
 import { Filter } from "../filters/Filter";
 import { MapPins } from "../shared/MapPins";
+import { GSAPFade } from "@/components/shared/GSAPFade";
 
 export function PhilippineMap() {
   const { map } = useGlobal();
@@ -56,20 +57,24 @@ function MapContent() {
           isAtMinZoom={isAtMinZoom}
         />
       </div>
-      <div className="flex w-full justify-center lg:ml-auto lg:w-[404px]">
+      <div className="fade-to-top flex w-full justify-center lg:ml-auto lg:w-[404px]">
         <TransformComponent
           wrapperClass={zoomValue !== 1 ? "map-inset-shadow" : ""}
         >
-          <MapPins type="domestic" />
-          <Image
-            src="/assets/maps/philippine_map_highlighted.svg"
-            alt="Philippine Map"
-            className="h-[518px] w-[375px] object-cover md:h-[600px] md:w-[404px] lg:h-[600px] lg:w-[404px]"
-            width={375}
-            height={518}
-            draggable={false}
-            loading="lazy"
-          />
+          <GSAPFade flow="fade-to-top" stagger={0.1} delay={0.3}>
+            <MapPins type="domestic" />
+          </GSAPFade>
+
+          <GSAPFade flow="fade-to-top" stagger={0.1}>
+            <Image
+              src="/assets/maps/philippine_map_highlighted.svg"
+              alt="Philippine Map"
+              className="fade-to-top h-[518px] w-[375px] object-cover md:h-[600px] md:w-[404px] lg:h-[600px] lg:w-[404px]"
+              width={375}
+              height={518}
+              draggable={false}
+            />
+          </GSAPFade>
         </TransformComponent>
       </div>
     </div>

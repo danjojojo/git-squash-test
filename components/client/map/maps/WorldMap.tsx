@@ -3,6 +3,7 @@ import Image from "next/image";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import { useMapZoom } from "@/hooks/useMap";
 import { MapPins } from "../shared/MapPins";
+import { GSAPFade } from "@/components/shared/GSAPFade";
 
 export function WorldMap() {
   return (
@@ -36,16 +37,20 @@ function MapContent() {
         <TransformComponent
           wrapperClass={zoomValue !== 1 ? "map-inset-shadow" : ""}
         >
-          <MapPins type="international" />
-          <Image
-            src="/assets/maps/world_map_highlighted.svg"
-            alt="Philippine Map"
-            className="h-auto w-full object-contain lg:h-[600px]"
-            width={375}
-            height={518}
-            draggable={false}
-            loading="lazy"
-          />
+          <GSAPFade flow="fade-to-top" stagger={0.1} delay={0.3} triggerOnMount>
+            <MapPins type="international" />
+          </GSAPFade>
+
+          <GSAPFade flow="fade-to-top" stagger={0.1} triggerOnMount>
+            <Image
+              src="/assets/maps/world_map_highlighted.svg"
+              alt="Philippine Map"
+              className="fade-to-top h-auto w-full object-contain lg:h-[600px]"
+              width={1200}
+              height={600}
+              draggable={false}
+            />
+          </GSAPFade>
         </TransformComponent>
       </div>
     </div>

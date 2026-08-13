@@ -37,3 +37,14 @@ export const SECONDARY_HERO_FRAGMENT = gql`
   }
   ${TEXT.OVERLINE_TITLE_SUBTITLE_FRAGMENT}
 `;
+
+export const UTILITY_HERO_FRAGMENT = gql`
+  fragment UtilityHeroFragment on ComponentHeroUtilityHero {
+    __typename
+    id
+    text {
+      overline
+      title
+    }
+  }
+`;

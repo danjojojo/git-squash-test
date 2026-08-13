@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { CaretDownIcon } from "@phosphor-icons/react";
 import { useId, useState, ReactNode } from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { cn } from "@/lib/utils";
@@ -68,9 +68,12 @@ export function DropdownFilter({
     options.find((opt) => opt.value === currentValue)?.label ?? placeholder;
 
   return (
-    <div className={containerClassName || "flex flex-col gap-2"}>
+    <div className={cn(containerClassName, "flex flex-col gap-2")}>
       {showLabel && (
-        <label htmlFor={id} className="universal-body-l text-deep-blue font-medium">
+        <label
+          htmlFor={id}
+          className="universal-body-l text-deep-blue font-medium"
+        >
           {label}
         </label>
       )}
@@ -105,7 +108,7 @@ export function DropdownFilter({
           >
             {displayValue}
           </span>
-          <ChevronDown
+          <CaretDownIcon
             className={cn(
               "text-ayala-blue pointer-events-none size-6 flex-shrink-0 transition-transform",
               open ? "rotate-180" : ""
@@ -130,7 +133,9 @@ export function DropdownFilter({
                   value=""
                   className="border-light-gray universal-body-m text-dark-gray cursor-pointer border-b px-4 py-3 outline-none hover:bg-gray-50 data-highlighted:bg-gray-50"
                 >
-                  <SelectPrimitive.ItemText>{placeholder}</SelectPrimitive.ItemText>
+                  <SelectPrimitive.ItemText>
+                    {placeholder}
+                  </SelectPrimitive.ItemText>
                 </SelectPrimitive.Item>
 
                 {options.map((option) => (
@@ -139,7 +144,9 @@ export function DropdownFilter({
                     value={option.value}
                     className="border-light-gray universal-body-m text-deep-blue cursor-pointer border-b px-4 py-3 outline-none last:border-b-0 hover:bg-gray-50 data-highlighted:bg-gray-50"
                   >
-                    <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
+                    <SelectPrimitive.ItemText>
+                      {option.label}
+                    </SelectPrimitive.ItemText>
                   </SelectPrimitive.Item>
                 ))}
               </SelectPrimitive.List>

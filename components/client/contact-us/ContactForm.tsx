@@ -11,6 +11,7 @@ import {
   contactUsSchema,
   type ContactUsFormValues,
 } from "@/schemas/contact-us.schema";
+import { GSAPFade } from "@/components/shared/GSAPFade";
 
 interface ContactFormProps {
   title: string;
@@ -92,9 +93,13 @@ export function ContactForm({
   }
 
   return (
-    <div className="flex flex-col gap-8 lg:gap-10">
+    <GSAPFade
+      flow="fade-to-top"
+      stagger={0.2}
+      className="flex flex-col gap-8 lg:gap-10"
+    >
       {/* Heading */}
-      <div className="flex flex-col gap-4 lg:gap-6">
+      <div className="fade-to-top flex flex-col gap-4 lg:gap-6">
         <h2 className="mobile-heading-xxs lg:desktop-heading-xxs text-deep-blue">
           {title}
         </h2>
@@ -106,7 +111,11 @@ export function ContactForm({
       </div>
 
       {/* Form */}
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="fade-to-top"
+        noValidate
+      >
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-5 lg:gap-y-8">
           {/* Complete Name */}
           <div className="flex flex-col gap-2">
@@ -279,6 +288,6 @@ export function ContactForm({
           </div>
         </div>
       </form>
-    </div>
+    </GSAPFade>
   );
 }

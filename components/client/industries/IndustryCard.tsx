@@ -1,19 +1,23 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
 import { resolveMediaUrl } from "@/lib/url.util";
-import { ArrowRight } from "lucide-react";
 import { useGlobal } from "@/contexts/global.context";
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import type { Industry } from "@/types/shared/industry-card.types";
 
-export function IndustryCard({ data }: Industry) {
+export function IndustryCard({ data, className }: Industry) {
   const { siteSettings } = useGlobal();
 
   return (
     <Link
       href={`/${siteSettings?.industriesRoute?.slug}/${data?.slug}`}
-      className="group bg-ac-white relative flex h-full w-full max-w-[440px] flex-col justify-between gap-4 p-4 lg:h-[354px] lg:w-[33.333%] lg:gap-6 lg:p-6"
+      className={cn(
+        className,
+        "group bg-ac-white relative flex h-full w-full max-w-[440px] flex-col justify-between gap-4 p-4 lg:h-[354px] lg:w-[33.333%] lg:gap-6 lg:p-6"
+      )}
     >
       <div className="flex flex-row items-center gap-6 lg:flex-col lg:items-start">
         {data?.featuredImage?.url && (
@@ -36,7 +40,7 @@ export function IndustryCard({ data }: Industry) {
       </div>
       <div className="right-6 bottom-6 ml-auto lg:absolute">
         <div className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white flex size-12 items-center justify-center rounded-full border p-2">
-          <ArrowRight className="size-8" strokeWidth={1} />
+          <ArrowRightIcon className="size-8" weight="thin" />
         </div>
       </div>
     </Link>

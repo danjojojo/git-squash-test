@@ -1,23 +1,23 @@
 "use client";
 
+import Image from "next/image";
 import { CTA } from "@/components/shared/CTA";
 import { resolveMediaUrl } from "@/lib/url.util";
-import type { PrimaryHeroProps } from "@/types/hero/primary-hero.types";
-import Image from "next/image";
 import { PrimaryHeroLine } from "@/lib/lines/primary-hero-line.util";
+import { GSAPFade } from "@/components/shared/GSAPFade";
+import { useLockSection } from "@/hooks/usePrimaryHero";
+import { getCtaHref } from "@/lib/route.util";
+import type { PrimaryHeroProps } from "@/types/hero/primary-hero.types";
 
 export function PrimaryHero({ data }: PrimaryHeroProps) {
   if (!data) return null;
+  useLockSection({ delay: 2 });
 
   const { text, cta, certifications, backgroundMedia } = data;
 
-  const ctaHref =
-    cta?.link?.redirectionType === "Page"
-      ? `/${cta.link.page?.slug ?? ""}`
-      : (cta?.link?.url ?? "#");
-
+  const ctaHref = getCtaHref(cta);
   return (
-    <section className="relative flex min-h-screen w-full flex-col overflow-hidden">
+    <section className="relative flex min-h-screen w-full flex-col overflow-hidden lg:max-h-[810px]">
       {backgroundMedia?.mime.startsWith("image") && backgroundMedia?.url && (
         <Image
           src={resolveMediaUrl(backgroundMedia.url)}
@@ -38,9 +38,14 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
           loop
         />
       )}
-      <div className="relative flex flex-1 flex-col gap-10 pt-[80px] lg:gap-[45px] lg:pt-[140px]">
+      <GSAPFade
+        flow="fade-to-top"
+        delay={1}
+        stagger={0.1}
+        className="relative mx-auto flex min-h-screen w-full max-w-[1536px] flex-col justify-between pt-[80px] lg:gap-[45px] lg:pt-[140px]"
+      >
         <div className="flex flex-col gap-10 px-4 lg:px-10">
-          <h1 className="text-ac-white lg:desktop-heading-l mobile-heading-l">
+          <h1 className="text-ac-white lg:desktop-heading-l mobile-heading-l fade-to-top">
             {text?.title}
           </h1>
           <div className="flex flex-col items-center gap-[54px] lg:flex-row lg:justify-between">
@@ -55,32 +60,34 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
                       alt={certification?.title}
                       width={100}
                       height={100}
-                      className="h-[80px] w-[80px] lg:h-[100px] lg:w-[100px]"
+                      className="fade-to-top h-[80px] w-[80px] lg:h-[100px] lg:w-[100px]"
                       key={index}
                     />
                   );
                 })}
             </div>
             <div className="flex flex-col gap-6 lg:max-w-[440px]">
-              <p className="text-ac-white universal-body-l">{text?.subtitle}</p>
+              <p className="text-ac-white universal-body-l fade-to-top">
+                {text?.subtitle}
+              </p>
               <CTA
                 as="link"
                 variant="primary"
                 label={cta?.label || "Get in Touch"}
                 newTab={cta?.link?.newTab}
                 href={ctaHref}
-                className="w-fit"
+                className="fade-to-top w-fit"
               />
             </div>
           </div>
         </div>
-        <div className="relative flex flex-1 flex-row gap-y-[35px] px-4 pb-[35px] lg:flex-col lg:px-10 lg:pb-0">
-          <p className="text-ac-white universal-body-l text-left lg:mx-auto lg:max-w-[209px] lg:text-center">
+        <div className="relative flex h-[120px] flex-row gap-y-[35px] px-4 lg:flex-1 lg:flex-col lg:px-10">
+          <p className="text-ac-white universal-body-l fade-to-top pb-[35px] text-left lg:mx-auto lg:max-w-[209px] lg:pb-0 lg:text-center">
             {text?.tagline}
           </p>
-          <PrimaryHeroLine className="flex-1" />
+          <PrimaryHeroLine className="fade-to-top flex-1" />
         </div>
-      </div>
+      </GSAPFade>
     </section>
   );
 }

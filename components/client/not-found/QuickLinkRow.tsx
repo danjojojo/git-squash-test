@@ -25,7 +25,7 @@ export function QuickLinkRow({ item, className }: QuickLinkRow) {
   return (
     <Link
       href={`/${slug}`}
-      className={`border-ac-white focus-visible:ring-ac-white block border-t outline-none focus-visible:rounded focus-visible:ring-2 ${className}`}
+      className={`border-ac-white focus-visible:ring-ac-white block outline-none not-first:border-t last:border-b focus-visible:rounded focus-visible:ring-2 ${className}`}
     >
       {inner}
     </Link>

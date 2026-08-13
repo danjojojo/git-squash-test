@@ -10,4 +10,5 @@ export interface ServiceCardProps {
   data: ServicesFragmentFragment["services"][number];
   showOverline?: ServicesProps["showOverline"];
   openLinkInNewTab: boolean;
+  className?: string;
 }

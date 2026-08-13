@@ -4,10 +4,14 @@ import type {
   IndustriesListingQuery,
 } from "@/lib/graphql/generated/graphql";
 
+export type IndustryItem = NonNullable<
+  IndustriesListingQuery["industries"][number]
+>;
+export type ServiceItem = NonNullable<ServicesListingQuery["services"][number]>;
+
 export interface RecirculationSectionProps {
   data: RecirculationFragmentFragment;
-  content?: ServicesListingQuery["services"] &
-    IndustriesListingQuery["industries"];
+  content?: (IndustryItem | ServiceItem | null)[];
   exclude?: string;
 }
 

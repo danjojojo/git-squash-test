@@ -24,7 +24,7 @@ export function MapTabs({ domesticMap, internationalMap }: MapTabsProps) {
             ? MAP_TAB.DOMESTIC
             : MAP_TAB.INTERNATIONAL
       }
-      className="w-full h-full flex flex-col gap-6"
+      className="flex h-full w-full flex-col gap-6"
     >
       <TabsList className="mx-auto">
         <TabsTrigger
@@ -42,7 +42,9 @@ export function MapTabs({ domesticMap, internationalMap }: MapTabsProps) {
           International Map
         </TabsTrigger>
       </TabsList>
-      <TabsContent value={MAP_TAB.DOMESTIC} className="w-full">{domesticMap}</TabsContent>
+      <TabsContent value={MAP_TAB.DOMESTIC} className="w-full">
+        {domesticMap}
+      </TabsContent>
       <TabsContent value={MAP_TAB.INTERNATIONAL} className="w-full">
         {internationalMap}
       </TabsContent>

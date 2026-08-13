@@ -1,11 +1,17 @@
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { JobTag } from "./JobTag";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import type { JobCardProps } from "@/types/careers/job-card.types";
 
-export function JobCard({ job, href }: JobCardProps) {
+export function JobCard({ job, href, className }: JobCardProps) {
   return (
-    <div className="bg-ac-white border-b-light-gray/50 w-full border-b">
+    <div
+      className={cn(
+        className,
+        "bg-ac-white border-b-light-gray/50 w-full border-b"
+      )}
+    >
       <div className="flex flex-col gap-3 px-6 py-4 md:flex-row md:items-center md:gap-4">
         {/* Title + category */}
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-1 lg:flex-row">

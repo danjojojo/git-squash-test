@@ -1,20 +1,23 @@
 "use client";
-import { ServiceCardProps } from "@/types/sections/services.types";
-import { useGlobal } from "@/contexts/global.context";
-import Image from "next/image";
+
 import Link from "next/link";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import { resolveMediaUrl } from "@/lib/url.util";
-import { ArrowRight } from "lucide-react";
+import { useGlobal } from "@/contexts/global.context";
+import type { ServiceCardProps } from "@/types/sections/services.types";
 
 export function ServiceCard({
   data,
   showOverline,
   openLinkInNewTab,
+  className,
 }: ServiceCardProps) {
   if (!data) return null;
+  const { siteSettings } = useGlobal();
   const { featuredImage, featureOverline, questionOverline, title, slug } =
     data;
-  const { siteSettings } = useGlobal();
   const baseUrl = siteSettings?.servicesRoute?.slug;
   const href = `/${baseUrl}/${slug}`;
 
@@ -22,7 +25,10 @@ export function ServiceCard({
     <Link
       href={href}
       target={openLinkInNewTab ? "_blank" : undefined}
-      className="bg-ac-white group relative flex h-auto w-full flex-col lg:h-[438px] lg:w-[325px] max-w-[325px]"
+      className={cn(
+        className,
+        "bg-ac-white group relative flex h-auto w-full max-w-[325px] flex-col lg:h-[438px] lg:w-[325px]"
+      )}
     >
       <Image
         src={resolveMediaUrl(featuredImage?.url)}
@@ -43,7 +49,11 @@ export function ServiceCard({
           </p>
         </div>
         <button className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white ml-auto flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors">
-          <ArrowRight className="size-8 transition-colors" strokeWidth={1} />
+          <ArrowRightIcon
+            className="size-8 transition-colors"
+            strokeWidth={1}
+            weight="thin"
+          />
         </button>
       </div>
     </Link>

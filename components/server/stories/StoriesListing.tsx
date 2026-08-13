@@ -1,18 +1,14 @@
-import { isMobile } from "@/lib/ssr.util";
 import {
   getStoriesListing,
   getStoriesCategories,
   getStoriesTypes,
 } from "@/services/stories.service";
-import type { StoriesListingFragmentFragment } from "@/lib/graphql/generated/graphql";
-import { FeaturedStory } from "./FeaturedStory";
+import { isMobile } from "@/lib/ssr.util";
+import { FeaturedStory } from "../../client/stories/FeaturedStory";
 import { StoriesListingClient } from "@/components/client/stories/StoriesListingClient";
+import type { StoriesListingServerProps } from "@/types/stories/stories-listing.types";
 
-type Props = {
-  data: StoriesListingFragmentFragment;
-};
-
-export async function StoriesListing({ data }: Props) {
+export async function StoriesListing({ data }: StoriesListingServerProps) {
   const featuredStorySlug = data.featuredStory?.story?.slug ?? null;
   const openLinkInNewTab = data.openLinkInNewTab ?? false;
 

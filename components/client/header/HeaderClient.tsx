@@ -6,6 +6,7 @@ import { ChevronDown, ChevronUp, Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { CTA } from "@/components/shared/CTA";
+import { GSAPFade } from "@/components/shared/GSAPFade";
 import { MegaMenu } from "./MegaMenu";
 import { MobileMenu } from "./MobileMenu";
 import { useHeader } from "@/hooks/useHeader";
@@ -81,135 +82,142 @@ export function HeaderClient({
         />
       )}
 
-      <header
-        className={cn(
-          "fixed top-0 right-0 left-0 z-40 flex flex-col transition-[background-color,box-shadow] duration-300",
-          isFilled && "bg-ac-white shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
-        )}
+      <GSAPFade
+        flow="fade-to-bottom"
+        delay={mustBeTransparent ? 1 : 0}
+        stagger={0.05}
       >
-        <div className="flex items-center justify-between px-10 py-4 max-lg:h-16 max-lg:px-5 max-lg:py-0">
-          <Link
-            href="/"
-            aria-label="AC Logistics home"
-            className="flex shrink-0 items-center"
-          >
-            {logoSrc ? (
-              <Image
-                src={logoSrc}
-                alt={logoAlt}
-                width={200}
-                height={63}
-                className="h-[63px] w-auto object-contain max-lg:h-10"
-              />
-            ) : (
-              <span
-                className={cn(
-                  "universal-button-l",
-                  isFilled ? "text-deep-blue" : "text-ac-white"
-                )}
-              >
-                AC Logistics
-              </span>
-            )}
-          </Link>
-
-          {/* Desktop: nav links + CTA grouped right */}
-          <div className="hidden items-center gap-10 lg:flex">
-            <nav
-              className="flex items-center gap-10"
-              aria-label="Main navigation"
+        <header
+          className={cn(
+            "fade-to-bottom fixed top-0 right-0 left-0 z-40 flex flex-col transition-[background-color,box-shadow] duration-300",
+            isFilled && "bg-ac-white shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
+          )}
+        >
+          <div className="flex items-center justify-between px-10 py-4 max-lg:h-16 max-lg:px-5 max-lg:py-0">
+            <Link
+              href="/"
+              aria-label="AC Logistics home"
+              className="fade-to-bottom flex shrink-0 items-center"
             >
-              {safePages.map((page) => {
-                const menuType = page.headerMegaMenu?.content as
-                  MegaMenuType | undefined;
-                const hasDropdown =
-                  page.headerMegaMenu?.hasDropdownMenu && menuType;
-                const active =
-                  openMenu === menuType || pathname === `/${page.slug}`;
-                const linkClass = cn(
-                  "relative flex items-center gap-1 universal-button-l capitalize rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ayala-blue",
-                  active
-                    ? "text-ayala-blue"
-                    : isFilled
-                      ? "text-deep-blue"
-                      : "text-ac-white"
-                );
-                const underline = active && (
-                  <span
-                    aria-hidden="true"
-                    className="bg-ayala-blue absolute right-0 -bottom-1 left-0 h-0.5 rounded-full"
-                  />
-                );
+              {logoSrc ? (
+                <Image
+                  src={logoSrc}
+                  alt={logoAlt}
+                  width={200}
+                  height={63}
+                  className="h-[63px] w-auto object-contain max-lg:h-10"
+                />
+              ) : (
+                <span
+                  className={cn(
+                    "universal-button-l",
+                    isFilled ? "text-deep-blue" : "text-ac-white"
+                  )}
+                >
+                  AC Logistics
+                </span>
+              )}
+            </Link>
 
-                return (
-                  <div key={page.slug} className="relative">
-                    {hasDropdown ? (
-                      <button
-                        type="button"
-                        onClick={() => toggleMenu(menuType!)}
-                        aria-expanded={openMenu === menuType}
-                        aria-haspopup="true"
-                        className={linkClass}
-                      >
-                        <span className="line-clamp-1">{page.title}</span>
-                        {openMenu === menuType ? (
-                          <ChevronUp className="size-6 shrink-0" />
-                        ) : (
-                          <ChevronDown className="size-6 shrink-0" />
-                        )}
-                        {underline}
-                      </button>
-                    ) : (
-                      <Link
-                        href={`/${siteSettings?.homepage?.slug === page.slug ? "/" : page.slug}`}
-                        className={linkClass}
-                      >
-                        <span className="line-clamp-1">{page.title}</span>
-                        {underline}
-                      </Link>
-                    )}
-                  </div>
-                );
-              })}
-            </nav>
+            {/* Desktop: nav links + CTA grouped right */}
+            <div className="hidden items-center gap-10 lg:flex">
+              <nav
+                className="flex items-center gap-10"
+                aria-label="Main navigation"
+              >
+                {safePages.map((page) => {
+                  const menuType = page.headerMegaMenu?.content as
+                    MegaMenuType | undefined;
+                  const hasDropdown =
+                    page.headerMegaMenu?.hasDropdownMenu && menuType;
+                  const active =
+                    openMenu === menuType || pathname === `/${page.slug}`;
+                  const linkClass = cn(
+                    "relative flex items-center gap-1 universal-button-l capitalize rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ayala-blue",
+                    active
+                      ? "text-ayala-blue"
+                      : isFilled
+                        ? "text-deep-blue"
+                        : "text-ac-white"
+                  );
+                  const underline = active && (
+                    <span
+                      aria-hidden="true"
+                      className="bg-ayala-blue absolute right-0 -bottom-1 left-0 h-0.5 rounded-full"
+                    />
+                  );
 
-            {header.cta && (
-              <CTA
-                as="link"
-                href={ctaHref}
-                newTab={header.cta.link.newTab}
-                label={header.cta.label}
-                variant="primary"
-              />
-            )}
+                  return (
+                    <div key={page.slug} className="fade-to-bottom relative">
+                      {hasDropdown ? (
+                        <button
+                          type="button"
+                          onClick={() => toggleMenu(menuType!)}
+                          aria-expanded={openMenu === menuType}
+                          aria-haspopup="true"
+                          className={linkClass}
+                        >
+                          <span className="line-clamp-1">{page.title}</span>
+                          {openMenu === menuType ? (
+                            <ChevronUp className="size-6 shrink-0" />
+                          ) : (
+                            <ChevronDown className="size-6 shrink-0" />
+                          )}
+                          {underline}
+                        </button>
+                      ) : (
+                        <Link
+                          href={`/${siteSettings?.homepage?.slug === page.slug ? "/" : page.slug}`}
+                          className={linkClass}
+                        >
+                          <span className="line-clamp-1">{page.title}</span>
+                          {underline}
+                        </Link>
+                      )}
+                    </div>
+                  );
+                })}
+              </nav>
+
+              {header.cta && (
+                <CTA
+                  as="link"
+                  href={ctaHref}
+                  newTab={header.cta.link.newTab}
+                  label={header.cta.label}
+                  variant="primary"
+                  className="fade-to-bottom"
+                />
+              )}
+            </div>
+
+            {/* Mobile: hamburger */}
+            <button
+              type="button"
+              aria-label="Open navigation menu"
+              className={cn(
+                "focus-visible:ring-ayala-blue flex items-center justify-center rounded p-1 outline-none focus-visible:ring-2 lg:hidden",
+                isFilled ? "text-deep-blue" : "text-ac-white"
+              )}
+              onClick={() => {
+                setMobileMenuOpen(true);
+                setMobileSub(null);
+              }}
+            >
+              <Menu className="size-6" />
+            </button>
           </div>
 
-          {/* Mobile: hamburger */}
-          <button
-            type="button"
-            aria-label="Open navigation menu"
-            className={cn(
-              "focus-visible:ring-ayala-blue flex items-center justify-center rounded p-1 outline-none focus-visible:ring-2 lg:hidden",
-              isFilled ? "text-deep-blue" : "text-ac-white"
-            )}
-            onClick={() => {
-              setMobileMenuOpen(true);
-              setMobileSub(null);
-            }}
-          >
-            <Menu className="size-6" />
-          </button>
-        </div>
-
-        {openMenu && (
-          <MegaMenu
-            openMenu={openMenu}
-            megaMenuPage={megaMenuPage}
-            megaMenuItems={megaMenuItems}
-            onClose={() => setOpenMenu(null)}
-          />
-        )}
-      </header>
+          {openMenu && (
+            <MegaMenu
+              openMenu={openMenu}
+              megaMenuPage={megaMenuPage}
+              megaMenuItems={megaMenuItems}
+              onClose={() => setOpenMenu(null)}
+            />
+          )}
+        </header>
+      </GSAPFade>
 
       {mobileMenuOpen && (
         <MobileMenu

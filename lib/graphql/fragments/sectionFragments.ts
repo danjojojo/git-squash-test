@@ -105,7 +105,7 @@ export const ACCREDITATION_FRAGMENT = gql`
     text {
       ...OverlineTitleSubtitleFragment
     }
-    certifications {
+    certifications(pagination: { limit: 3 }) {
       logo {
         ...MediaFragment
       }
@@ -123,7 +123,7 @@ export const CREDENTIALS_FRAGMENT = gql`
     text {
       ...TitleSubtitleFragment
     }
-    certifications {
+    certifications(pagination: { limit: 3 }) {
       logo {
         ...MediaFragment
       }
@@ -139,7 +139,7 @@ export const CERTIFICATION_FRAGMENT = gql`
     text {
       ...TitleSubtitleFragment
     }
-    certifications {
+    certifications(pagination: { limit: 3 }) {
       logo {
         ...MediaFragment
       }
@@ -260,7 +260,7 @@ export const RESOURCES_FRAGMENT = gql`
     text {
       ...OverlineTitleFragment
     }
-    resources {
+    resources(pagination: { limit: 12 }) {
       title
       type
       file {

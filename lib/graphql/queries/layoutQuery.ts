@@ -52,7 +52,7 @@ export const FOOTER_QUERY = gql`
       termsOfServicePage {
         ...PageFragment
       }
-      cookieSettingsPage {
+      whistleBlowerPolicyPage {
         ...PageFragment
       }
     }

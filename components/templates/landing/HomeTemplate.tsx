@@ -8,7 +8,7 @@ import { ServicesSection } from "@/components/server/sections/ServicesSection";
 import { MoreStories } from "@/components/server/stories/MoreStories";
 import { IndustriesSection } from "@/components/server/sections/IndustriesSection";
 import { FeaturedStoriesSection } from "@/components/server/sections/FeaturedStoriesSection";
-import { CutoutTextLightTrailBlock } from "@/components/server/blocks/CutoutTextLightTrailBlock";
+import { CutoutTextLightTrailBlock } from "@/components/client/blocks/CutoutTextLightTrailBlock";
 import { ReelsSection } from "@/components/server/sections/ReelsSection";
 import { MapSection } from "@/components/server/sections/MapSection";
 

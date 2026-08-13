@@ -21,6 +21,9 @@ export interface ReelsClientProps {
 
 export type ReelPlatform = "facebook" | "instagram" | "tiktok" | "youtube";
 
+// Social media platforms that have social links (excludes youtube which is only for embeds)
+export type SocialPlatform = "facebook" | "instagram" | "tiktok";
+
 export interface RawReel {
   url: string;
   title: string;

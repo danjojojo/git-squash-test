@@ -1,4 +1,4 @@
-import type { ReelPlatform } from "@/types/sections/reels.types";
+import type { ReelPlatform, SocialPlatform } from "@/types/sections/reels.types";
 
 export const REELS_HEADERS = {
   FACEBOOK: {
@@ -18,7 +18,7 @@ export const REELS_HEADERS = {
 };
 
 export const PLATFORM_TABS: Array<{
-  key: ReelPlatform;
+  key: SocialPlatform;
   label: string;
   iconPath: string;
 }> = [

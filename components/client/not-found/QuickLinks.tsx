@@ -1,11 +1,15 @@
+"use client";
+
 import Image from "next/image";
-import { Overline } from "@/components/shared/Overline";
-import { QuickLinkRow } from "@/components/client/not-found/QuickLinkRow";
+import { cn } from "@/lib/utils";
 import type {
   QuickLinksItem,
   QuickLinksProps,
 } from "@/types/sections/quick-links.types";
 import { resolveMediaUrl } from "@/lib/url.util";
+import { GSAPFade } from "@/components/shared/GSAPFade";
+import { Overline } from "@/components/shared/Overline";
+import { QuickLinkRow } from "@/components/client/not-found/QuickLinkRow";
 
 export function QuickLinks({
   data,
@@ -27,30 +31,35 @@ export function QuickLinks({
         <div className="bg-ayala-blue order-1 flex flex-col justify-between px-4 py-10 lg:order-2 lg:w-1/2 lg:py-[80px] lg:pr-[40px] lg:pl-[25px]">
           <div className="flex h-full flex-col gap-8 lg:justify-between lg:gap-10">
             {data.text && (
-              <div className="flex flex-col gap-6 text-center lg:text-left">
+              <GSAPFade
+                flow="fade-to-top"
+                stagger={0.2}
+                className="flex flex-col gap-6 text-center lg:text-left"
+              >
                 <Overline
                   text={data.text.overline}
-                  className="flex w-full justify-center text-center lg:justify-start"
+                  className="fade-to-top flex w-full justify-center text-center lg:justify-start"
                 />
-                <h2 className="desktop-heading-m text-ac-white max-lg:mobile-heading-s">
+                <h2 className="desktop-heading-m text-ac-white max-lg:mobile-heading-s fade-to-top">
                   {data.text.title}
                 </h2>
-              </div>
+              </GSAPFade>
             )}
 
             {safePages.length > 0 && (
-              <div className="mt-2 flex flex-col">
+              <GSAPFade
+                flow="fade-to-top"
+                stagger={0.2}
+                className="mt-2 flex flex-col"
+              >
                 {safePages.map((item, index) => (
-                  
                   <QuickLinkRow
                     key={item.page?.slug ?? index}
                     item={item}
-                    className={index === 0 ? "border-none" : ""}
+                    className={cn(index === 0 && "border-none", "fade-to-top")}
                   />
                 ))}
-                {/* bottom border */}
-                <div className="border-ac-white border-t" />
-              </div>
+              </GSAPFade>
             )}
           </div>
         </div>

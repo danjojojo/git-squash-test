@@ -1,9 +1,10 @@
-import { QuickLinks } from "@/components/server/not-found/QuickLinks";
+import { QuickLinks } from "@/components/client/not-found/QuickLinks";
 import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
 import { getNotFoundPage } from "@/services/layout.service";
 
 export default async function NotFound() {
   const notFoundData = await getNotFoundPage();
+
   return (
     <main className="flex flex-1 flex-col">
       <SecondaryHero

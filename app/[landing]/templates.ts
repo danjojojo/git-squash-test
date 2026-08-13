@@ -1,11 +1,12 @@
+import { HomeTemplate } from "@/components/templates/landing/HomeTemplate";
 import { AboutUsTemplate } from "@/components/templates/landing/AboutUsTemplate";
 import { CareersTemplate } from "@/components/templates/landing/CareersTemplate";
-import { ContactUsTemplate } from "@/components/templates/landing/ContactUsTemplate";
-import { HomeTemplate } from "@/components/templates/landing/HomeTemplate";
-import { IndustriesTemplate } from "@/components/templates/landing/IndustriesTemplate";
-import { ServicesTemplate } from "@/components/templates/landing/ServicesTemplate";
 import { StoriesTemplate } from "@/components/templates/landing/StoriesTemplate";
-import { LandingPageTemplatesType } from "@/types/pages/landing.types";
+import { UtilityTemplate } from "@/components/templates/landing/UtilityTemplate";
+import { ServicesTemplate } from "@/components/templates/landing/ServicesTemplate";
+import { ContactUsTemplate } from "@/components/templates/landing/ContactUsTemplate";
+import { IndustriesTemplate } from "@/components/templates/landing/IndustriesTemplate";
+import type { LandingPageTemplatesType } from "@/types/pages/landing.types";
 
 export const LandingTemplates: LandingPageTemplatesType = {
   About_Us: AboutUsTemplate,
@@ -14,5 +15,6 @@ export const LandingTemplates: LandingPageTemplatesType = {
   Stories: StoriesTemplate,
   Industries: IndustriesTemplate,
   Services: ServicesTemplate,
-  Home: HomeTemplate
+  Home: HomeTemplate,
+  Utility: UtilityTemplate,
 };

@@ -1,22 +1,26 @@
-import { Enum_Componentcardcardicon_Icon } from "@/lib/graphql/generated/graphql";
-import { HandHeart, Handshake, Building, Star, Users } from "lucide-react";
+"use client";
 
-export function IconShape({
-  icon,
-}: {
-  icon: Enum_Componentcardcardicon_Icon | null;
-}) {
+import {
+  HandHeartIcon,
+  HandshakeIcon,
+  BuildingIcon,
+  StarIcon,
+  UsersIcon,
+} from "@phosphor-icons/react";
+import type { IconShapeProps } from "@/types/utils/icons.types";
+
+export function IconShape({ icon }: IconShapeProps) {
   switch (icon) {
     case "HandHeart":
-      return <HandHeart className="size-6" />;
+      return <HandHeartIcon className="size-6" />;
     case "Handshake":
-      return <Handshake className="size-6" />;
+      return <HandshakeIcon className="size-6" />;
     case "Buildings":
-      return <Building className="size-6" />;
+      return <BuildingIcon className="size-6" />;
     case "Star":
-      return <Star className="size-6" />;
+      return <StarIcon className="size-6" />;
     case "UsersFour":
-      return <Users className="size-6" />;
+      return <UsersIcon className="size-6" />;
     default:
       return null;
   }

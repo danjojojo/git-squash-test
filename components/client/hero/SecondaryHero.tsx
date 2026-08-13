@@ -5,6 +5,7 @@ import { CTA } from "@/components/shared/CTA";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { SecondaryHeroProps } from "@/types/hero/secondary-hero.types";
 import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
+import { GSAPFade } from "@/components/shared/GSAPFade";
 import { cn } from "@/lib/utils";
 
 export function SecondaryHero(props: SecondaryHeroProps) {
@@ -27,7 +28,7 @@ export function SecondaryHero(props: SecondaryHeroProps) {
     <section
       className={cn(
         getBgColor(),
-        "border-ac-white w-full border-b"
+        "border-ac-white w-full border-b pt-[64px] lg:pt-[95px]"
       )}
     >
       <div className="relative mx-auto w-full">
@@ -39,35 +40,38 @@ export function SecondaryHero(props: SecondaryHeroProps) {
           </div>
         )}
 
-        <div className="relative">
-          <div className="flex flex-col items-center justify-center px-10 pt-16 pb-[116px] text-center">
-            <div className="flex w-full max-w-[785px] flex-col items-center gap-6">
-              <div className="flex w-full flex-col items-center gap-6">
-                <Overline text={overline} />
-                <h1 className="lg:desktop-heading-m mobile-heading-m text-ac-white w-full">
-                  {title}
-                </h1>
+        <GSAPFade flow="fade-to-top" className="w-full" stagger={0.2}>
+          <div className="relative">
+            <div className="flex flex-col items-center justify-center px-10 pt-16 pb-[116px] text-center">
+              <div className="flex w-full max-w-[785px] flex-col items-center gap-6">
+                <div className="flex w-full flex-col items-center gap-6">
+                  <Overline text={overline} className="fade-to-top" />
+                  <h1 className="fade-to-top lg:desktop-heading-m mobile-heading-m text-ac-white w-full">
+                    {title}
+                  </h1>
+                </div>
+
+                {subtitle && (
+                  <p className="fade-to-top desktop-label-s text-ac-white lg:max-w-[554px]">
+                    {subtitle}
+                  </p>
+                )}
+
+                {cta && (
+                  <CTA
+                    as="link"
+                    label={cta.label}
+                    variant="secondary"
+                    newTab={cta.link.newTab}
+                    type="Page"
+                    href={`/${cta.link.redirectionType === "Page" ? cta.link.page?.slug : cta.link.url || "#"}`}
+                    className="fade-to-top"
+                  />
+                )}
               </div>
-
-              {subtitle && (
-                <p className="desktop-label-s text-ac-white lg:max-w-[554px]">
-                  {subtitle}
-                </p>
-              )}
-
-              {cta && (
-                <CTA
-                  as="link"
-                  label={cta.label}
-                  variant="secondary"
-                  newTab={cta.link.newTab}
-                  type="Page"
-                  href={`/${cta.link.redirectionType === "Page" ? cta.link.page?.slug : cta.link.url || "#"}`}
-                />
-              )}
             </div>
           </div>
-        </div>
+        </GSAPFade>
       </div>
     </section>
   );

@@ -1,13 +1,20 @@
 import { CheckIcon } from "@phosphor-icons/react";
 import type { CheckboxFilterProps } from "@/types/shared/filter.types";
+import { cn } from "@/lib/utils";
 
 export function CheckboxFilter({
   label,
   checked,
   onChange,
+  className,
 }: CheckboxFilterProps) {
   return (
-    <label className="flex cursor-pointer flex-row items-center gap-4">
+    <label
+      className={cn(
+        className,
+        "flex cursor-pointer flex-row items-center gap-4"
+      )}
+    >
       <div className="relative flex items-center justify-center">
         <input
           checked={checked}

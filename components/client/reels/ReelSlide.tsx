@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { Play } from "lucide-react";
 import { decodeHtmlEntities } from "@/lib/html.util";
 import type { ReelPlatform } from "@/types/sections/reels.types";
@@ -10,6 +11,7 @@ export function ReelSlide({
   reel,
   onPlayClick,
   toEmbedUrl,
+  className,
 }: ReelSlideProps) {
   const getPlatformIcon = (platform: ReelPlatform): string => {
     const iconMap = {
@@ -22,7 +24,12 @@ export function ReelSlide({
   };
 
   return (
-    <div className="flex w-[325px] flex-col overflow-hidden last:pr-4">
+    <div
+      className={cn(
+        className,
+        "flex w-[325px] flex-col overflow-hidden last:pr-4"
+      )}
+    >
       {/* Video thumbnail area */}
       <div className="relative h-[578px] overflow-hidden bg-black">
         {reel.thumbnail ? (
@@ -52,11 +59,7 @@ export function ReelSlide({
           aria-label={`Play reel: ${decodeHtmlEntities(reel.title)}`}
           className="absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white transition-transform hover:scale-110"
         >
-          <Play
-            size={32}
-            className="text-ayala-blue ml-0.5"
-            strokeWidth={1}
-          />
+          <Play size={32} className="text-ayala-blue ml-0.5" strokeWidth={1} />
         </button>
       </div>
       {/* Card footer */}
@@ -78,9 +81,7 @@ export function ReelSlide({
             </span>
           </Link>
         ) : (
-          <p className="universal-overline text-ac-white">
-            @ACLOGISTICS
-          </p>
+          <p className="universal-overline text-ac-white">@ACLOGISTICS</p>
         )}
         <p className="lg:desktop-label-s mobile-label-s text-ac-white line-clamp-3">
           {decodeHtmlEntities(reel.title)}

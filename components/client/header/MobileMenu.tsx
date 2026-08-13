@@ -1,23 +1,23 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowRight,
-  ArrowLeft,
-  ChevronDown,
-  ChevronLeft,
-  X,
-} from "lucide-react";
+  ArrowRightIcon,
+  ArrowLeftIcon,
+  CaretDownIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
-import { resolveMediaUrl } from "@/lib/url.util";
-import { CTA } from "@/components/shared/CTA";
 import type {
   MobileMenuProps,
   MegaMenuType,
   NavCta,
 } from "../../../types/layout/header.types";
+import { CTA } from "@/components/shared/CTA";
+import { resolveMediaUrl } from "@/lib/url.util";
+import { useLockScroll } from "@/hooks/useLockScroll";
+import { GSAPFade } from "@/components/shared/GSAPFade";
 
 function resolveCmsLinkHref(link: NavCta["link"]): string {
   if (link.redirectionType === "Page" && link.page?.slug)
@@ -36,28 +36,7 @@ export function MobileMenu({
   pathname,
 }: MobileMenuProps) {
   // Lock body scroll when menu is open
-  useEffect(() => {
-    const scrollY = window.scrollY;
-    const originalStyle = {
-      overflow: document.body.style.overflow,
-      position: document.body.style.position,
-      top: document.body.style.top,
-      width: document.body.style.width,
-    };
-
-    document.body.style.overflow = "hidden";
-    document.body.style.position = "fixed";
-    document.body.style.top = `-${scrollY}px`;
-    document.body.style.width = "100%";
-
-    return () => {
-      document.body.style.overflow = originalStyle.overflow;
-      document.body.style.position = originalStyle.position;
-      document.body.style.top = originalStyle.top;
-      document.body.style.width = originalStyle.width;
-      window.scrollTo(0, scrollY);
-    };
-  }, []);
+  useLockScroll(true);
 
   const subItems = mobileSub === "Services" ? services : industries;
   const subPage = mobileSub
@@ -104,7 +83,7 @@ export function MobileMenu({
           className="text-deep-blue focus-visible:ring-ayala-blue flex items-center justify-center rounded p-1 outline-none focus-visible:ring-2"
           onClick={onClose}
         >
-          <X className="size-6" />
+          <XIcon weight="thin" className="size-6" />
         </button>
       </div>
 
@@ -119,7 +98,7 @@ export function MobileMenu({
                 onClick={() => setMobileSub(null)}
                 className="text-deep-blue focus-visible:ring-ayala-blue outline-none focus-visible:ring-2"
               >
-                <ArrowLeft className="size-8" strokeWidth={1.5} />
+                <ArrowLeftIcon className="size-8" />
               </button>
               <span className="universal-body-s text-deep-blue">Back</span>
             </div>
@@ -135,30 +114,40 @@ export function MobileMenu({
                     {subPage?.title ?? mobileSub}
                   </span>
                   <span className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white flex size-8 flex-none items-center justify-center rounded-full border transition-colors duration-150">
-                    <ArrowRight className="size-5" strokeWidth={1} />
+                    <ArrowRightIcon className="size-5" />
                   </span>
                 </Link>
               )}
-              {subItems.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={`/${subPage?.slug ? `${subPage.slug}/` : ""}${item.slug}`}
-                  onClick={onClose}
-                  className="bg-ac-white group focus-visible:ring-ayala-blue flex items-center justify-between gap-4 p-4 transition-colors duration-150 outline-none hover:bg-[#f5f7ff] focus-visible:ring-2 focus-visible:ring-inset"
-                >
-                  <span className="desktop-label-m text-deep-blue min-w-0 flex-1 pl-4">
-                    {item.title}
-                  </span>
-                  <span className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white flex size-8 flex-none items-center justify-center rounded-full border transition-colors duration-150">
-                    <ArrowRight className="size-5" strokeWidth={1} />
-                  </span>
-                </Link>
-              ))}
+              <GSAPFade
+                flow="fade-to-top"
+                stagger={0.1}
+                className="flex flex-col p-3"
+              >
+                {subItems.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/${subPage?.slug ? `${subPage.slug}/` : ""}${item.slug}`}
+                    onClick={onClose}
+                    className="bg-ac-white group focus-visible:ring-ayala-blue fade-to-top flex items-center justify-between gap-4 p-4 transition-colors duration-150 outline-none hover:bg-[#f5f7ff] focus-visible:ring-2 focus-visible:ring-inset"
+                  >
+                    <span className="desktop-label-m text-deep-blue min-w-0 flex-1 pl-4">
+                      {item.title}
+                    </span>
+                    <span className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white flex size-8 flex-none items-center justify-center rounded-full border transition-colors duration-150">
+                      <ArrowRightIcon className="size-5" />
+                    </span>
+                  </Link>
+                ))}
+              </GSAPFade>
             </div>
           </>
         ) : (
           /* ── Main nav links ── */
-          <div className="flex flex-col p-3">
+          <GSAPFade
+            flow="fade-to-top"
+            stagger={0.1}
+            className="flex h-full flex-col justify-between p-3"
+          >
             {pages.map((page) => {
               const menuType = page.headerMegaMenu?.content as
                 MegaMenuType | undefined;
@@ -170,7 +159,7 @@ export function MobileMenu({
                     key={page.slug}
                     type="button"
                     onClick={() => setMobileSub(menuType)}
-                    className="focus-visible:ring-ayala-blue flex w-full items-center justify-between px-4 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset"
+                    className="focus-visible:ring-ayala-blue fade-to-top flex w-full items-center justify-between px-4 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset"
                   >
                     <span
                       className={cn(
@@ -180,7 +169,7 @@ export function MobileMenu({
                     >
                       {page.title}
                     </span>
-                    <ChevronDown className="text-deep-blue size-6 shrink-0" />
+                    <CaretDownIcon className="text-deep-blue size-6 shrink-0" />
                   </button>
                 );
               }
@@ -191,7 +180,7 @@ export function MobileMenu({
                   href={`/${page.slug}`}
                   onClick={onClose}
                   className={cn(
-                    "universal-button-l focus-visible:ring-ayala-blue flex items-center px-4 py-4 capitalize outline-none focus-visible:ring-2 focus-visible:ring-inset",
+                    "universal-button-l focus-visible:ring-ayala-blue fade-to-top flex items-center px-4 py-4 capitalize outline-none focus-visible:ring-2 focus-visible:ring-inset",
                     active ? "text-ayala-blue" : "text-deep-blue"
                   )}
                 >
@@ -201,7 +190,7 @@ export function MobileMenu({
             })}
 
             {header.cta && (
-              <div className="mt-2 px-4 pt-6">
+              <div className="mt-auto px-4 pt-6">
                 <CTA
                   as="link"
                   type="Page"
@@ -210,11 +199,11 @@ export function MobileMenu({
                   label={header.cta.label}
                   variant="primary"
                   onClick={onClose}
-                  className="w-full justify-center"
+                  className="fade-to-top w-full justify-center"
                 />
               </div>
             )}
-          </div>
+          </GSAPFade>
         )}
       </div>
     </div>

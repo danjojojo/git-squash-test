@@ -1,10 +1,10 @@
 import { StoryHero } from "@/components/client/hero/StoryHero";
-import { ArticleContent } from "@/components/server/article/ArticleContent";
-import { ArticleQuote } from "@/components/server/article/ArticleQuote";
-import { ArticleTitleParagraphImage } from "@/components/server/article/ArticleTitleParagraphImage";
-import { ArticleVideo } from "@/components/server/article/ArticleVideo";
-import { MoreStories } from "@/components/server/stories/MoreStories";
 import type { StoryTemplateProps } from "@/types/pages/detail.types";
+import { MoreStories } from "@/components/server/stories/MoreStories";
+import { ArticleQuote } from "@/components/server/article/ArticleQuote";
+import { ArticleVideo } from "@/components/server/article/ArticleVideo";
+import { ArticleContent } from "@/components/server/article/ArticleContent";
+import { ArticleTitleParagraphImage } from "@/components/server/article/ArticleTitleParagraphImage";
 
 export function StoryTemplate({ data, title, landing }: StoryTemplateProps) {
   if (!data) return null;

@@ -8,7 +8,11 @@ import { useResourcesCarousel } from "@/hooks/useResourcesCarousel";
 import { useGlobal } from "@/contexts/global.context";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import { RecirculationProps } from "@/types/sections/recirculation.types";
+import type {
+  RecirculationProps,
+  ServiceItem,
+  IndustryItem,
+} from "@/types/sections/recirculation.types";
 import Link from "next/link";
 import { resolveMediaUrl } from "@/lib/url.util";
 
@@ -46,7 +50,8 @@ export function Recirculation({ type, data }: RecirculationProps) {
           {data.map((content, index) => {
             if (!content) return null;
             if (type === "Industries") {
-              const { title, slug, excerpt, featuredImage } = content;
+              const { title, slug, excerpt, featuredImage } =
+                content as IndustryItem;
               return (
                 <SwiperSlide
                   key={index}
@@ -83,7 +88,8 @@ export function Recirculation({ type, data }: RecirculationProps) {
                 </SwiperSlide>
               );
             } else {
-              const { title, slug, questionOverline, featuredImage } = content;
+              const { title, slug, questionOverline, featuredImage } =
+                content as ServiceItem;
               return (
                 <SwiperSlide
                   key={index}

@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "@phosphor-icons/react";
+import { GSAPFade } from "@/components/shared/GSAPFade";
 import type { MegaMenuProps } from "../../../types/layout/header.types";
 
 export function MegaMenu({
@@ -25,28 +28,32 @@ export function MegaMenu({
             {megaMenuPage?.title ?? openMenu}
           </span>
           <span className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white flex size-8 flex-none items-center justify-center rounded-full border transition-colors duration-150">
-            <ArrowRight className="size-5" strokeWidth={1} />
+            <ArrowRightIcon className="size-5" weight="thin" />
           </span>
         </Link>
       )}
 
-      <div className="custom-scrollbar grid max-h-[332px] w-full grid-cols-3 content-start overflow-y-auto">
+      <GSAPFade
+        flow="fade-to-top"
+        className="custom-scrollbar grid max-h-[332px] w-full grid-cols-3 content-start overflow-y-auto"
+        stagger={0.01}
+      >
         {megaMenuItems.map((item) => (
           <Link
             key={item.slug}
             href={`/${parentSlug}/${item.slug}`}
             onClick={onClose}
-            className="bg-ac-white group focus-visible:ring-ayala-blue flex w-full justify-between gap-4 p-4 transition-colors duration-150 outline-none hover:bg-[#f5f7ff] focus-visible:ring-2 focus-visible:ring-inset"
+            className="bg-ac-white group focus-visible:ring-ayala-blue fade-to-top flex w-full justify-between gap-4 p-4 transition-colors duration-150 outline-none hover:bg-[#f5f7ff] focus-visible:ring-2 focus-visible:ring-inset"
           >
-            <span className="desktop-label-m text-deep-blue min-w-0">
+            <span className="desktop-label-m text-deep-blue line-clamp-2 min-w-0">
               {item.title}
             </span>
             <span className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white flex size-8 flex-none items-center justify-center rounded-full border transition-colors duration-150">
-              <ArrowRight className="size-5" strokeWidth={1} />
+              <ArrowRightIcon className="size-5" weight="thin" />
             </span>
           </Link>
         ))}
-      </div>
+      </GSAPFade>
     </div>
   );
 }

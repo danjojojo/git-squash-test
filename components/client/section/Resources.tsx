@@ -1,14 +1,20 @@
 "use client";
-import { ArrowLeft, ArrowRight, FileText, Download } from "lucide-react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y } from "swiper/modules";
-import "swiper/css";
 
+import "swiper/css";
+import { A11y } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  FileTextIcon,
+  ArrowLineDownIcon,
+} from "@phosphor-icons/react";
+import { cn } from "@/lib/utils";
+import { resolveMediaUrl } from "@/lib/url.util";
+import { GSAPFade } from "@/components/shared/GSAPFade";
 import { useDownloadFile } from "@/hooks/useDownloadFile";
 import { useResourcesCarousel } from "@/hooks/useResourcesCarousel";
-import { resolveMediaUrl } from "@/lib/url.util";
 import type { ResourcesProps } from "@/types/sections/resources.types";
-import { cn } from "@/lib/utils";
 
 export function Resources({ data }: ResourcesProps) {
   const { resources } = data;
@@ -20,7 +26,7 @@ export function Resources({ data }: ResourcesProps) {
   if (!resources?.length) return null;
 
   return (
-    <section className="w-full">
+    <GSAPFade flow="fade-to-top" stagger={0.2} delay={0.1} className="w-full">
       <div className="mx-auto flex w-full flex-col items-center gap-5 pb-10 pl-4 lg:max-w-[1440px] lg:gap-20 lg:px-10 lg:pt-0 lg:pb-20">
         <Swiper
           modules={[A11y]}
@@ -28,6 +34,7 @@ export function Resources({ data }: ResourcesProps) {
           onSwiper={handleSwiper}
           className="w-full"
           spaceBetween="20px"
+          rewind
         >
           {resources.map((resource, index) => {
             if (!resource) return null;
@@ -40,11 +47,11 @@ export function Resources({ data }: ResourcesProps) {
                 className="!w-auto last:!pr-4 lg:last:!pr-0"
               >
                 <div
-                  className="group border-light-gray flex h-[361px] w-[269px] cursor-pointer flex-col justify-between border p-6 lg:h-[300px] lg:w-[440px]"
+                  className="group border-light-gray fade-to-top flex h-[361px] w-[269px] cursor-pointer flex-col justify-between border p-6 lg:h-[300px] lg:w-[440px]"
                   onClick={() => downloadFile(fileUrl)}
                 >
                   <div className="bg-light-blue text-ayala-blue flex size-[88px] items-center justify-center rounded-full">
-                    <FileText className="size-10" strokeWidth={1} />
+                    <FileTextIcon className="size-10" weight="thin" />
                   </div>
                   <div className="flex flex-col justify-between lg:flex-row">
                     <div className="flex max-w-[328px] flex-col gap-6">
@@ -60,7 +67,7 @@ export function Resources({ data }: ResourcesProps) {
                       onClick={() => downloadFile(fileUrl)}
                       disabled={isDownloading}
                     >
-                      <Download className="size-8" strokeWidth={1} />
+                      <ArrowLineDownIcon className="size-8" weight="thin" />
                     </button>
                   </div>
                 </div>
@@ -76,7 +83,7 @@ export function Resources({ data }: ResourcesProps) {
               type="button"
               onClick={handlePrev}
               disabled={!canGoPrev}
-              aria-label="Previous testimonial"
+              aria-label="Previous resource"
               className={cn(
                 "flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10",
                 !canGoPrev
@@ -84,25 +91,21 @@ export function Resources({ data }: ResourcesProps) {
                   : "text-ayala-blue border-ayala-blue"
               )}
             >
-              <ArrowLeft size={32} strokeWidth={1} aria-hidden />
+              <ArrowLeftIcon size={32} weight="thin" aria-hidden />
             </button>
             <button
               type="button"
               onClick={handleNext}
-              disabled={!canGoNext}
-              aria-label="Next testimonial"
+              aria-label="Next resource"
               className={cn(
-                "flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10",
-                !canGoNext
-                  ? "border-light-gray text-light-gray"
-                  : "text-ayala-blue border-ayala-blue"
+                "text-ayala-blue border-ayala-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
               )}
             >
-              <ArrowRight size={32} strokeWidth={1} aria-hidden />
+              <ArrowRightIcon size={32} weight="thin" aria-hidden />
             </button>
           </div>
         )}
       </div>
-    </section>
+    </GSAPFade>
   );
 }

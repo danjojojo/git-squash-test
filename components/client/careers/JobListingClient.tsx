@@ -1,13 +1,15 @@
 "use client";
 
-import { useGlobal } from "@/contexts/global.context";
-import { JobCategories } from "./JobCategories";
-import { CTA } from "@/components/shared/CTA";
-import { Overline } from "@/components/shared/Overline";
-import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
 import { cn } from "@/lib/utils";
 import { JobCard } from "./JobCard";
+import { CTA } from "@/components/shared/CTA";
+import { JobCategories } from "./JobCategories";
+import { useGlobal } from "@/contexts/global.context";
 import { useJobListing } from "@/hooks/useJobListing";
+import { GSAPFade } from "@/components/shared/GSAPFade";
+import { Overline } from "@/components/shared/Overline";
+import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
+import { JobCardSkeleton } from "@/components/skeletons/JobCardSkeleton";
 import type { JobListingClientProps } from "@/types/careers/job-listing.types";
 
 export function JobListingClient({
@@ -43,24 +45,29 @@ export function JobListingClient({
       />
 
       <div className="relative z-3 mx-auto flex max-w-[1080px] flex-col gap-12 py-10 lg:py-20">
-        <div className="flex flex-col gap-6 px-4 lg:px-10">
+        <GSAPFade
+          flow="fade-to-top"
+          className="flex flex-col gap-6 px-4 lg:px-10"
+          stagger={0.2}
+        >
           {text?.overline && (
             <Overline
               text={text.overline}
               variant={asMainListing ? "dark" : "light"}
+              className="fade-to-top"
             />
           )}
           {text?.title && (
             <h2
               className={cn(
                 asMainListing ? "text-deep-blue" : "text-ac-white",
-                "mobile-heading-xs lg:desktop-heading-xs"
+                "mobile-heading-xs lg:desktop-heading-xs fade-to-top"
               )}
             >
               {text.title}
             </h2>
           )}
-        </div>
+        </GSAPFade>
 
         <div className="pl-4 lg:px-10">
           <JobCategories
@@ -72,11 +79,14 @@ export function JobListingClient({
         </div>
 
         <div className="flex flex-col gap-10 px-4 lg:px-10">
-          <div className="flex w-full flex-col">
+          <GSAPFade
+            flow="fade-to-top"
+            stagger={0.2}
+            delay={0.2}
+            className="flex w-full flex-col"
+          >
             {isFetchingJobs ? (
-              <div className="universal-body-s text-charcoal-gray flex items-center justify-center py-12">
-                Loading...
-              </div>
+              <JobCardSkeleton />
             ) : visibleJobs.length === 0 ? (
               <div className="universal-body-s text-charcoal-gray flex items-center justify-center py-12">
                 No job listings found.
@@ -87,10 +97,11 @@ export function JobListingClient({
                   key={job.slug}
                   job={job}
                   href={`/${jobPostingsRoute}/${job.slug}`}
+                  className="fade-to-top"
                 />
               ))
             )}
-          </div>
+          </GSAPFade>
 
           {config?.type === "main-listing" && hasMore && !isFetchingJobs && (
             <CTA

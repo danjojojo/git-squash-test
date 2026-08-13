@@ -37,21 +37,15 @@ export const getHeader = cache(async () => {
 });
 
 export const getFooter = cache(async () => {
-  const [footerData, socialData] = await Promise.all([
-    graphql.fetch<T.FooterQuery>({
-      query: Q.FOOTER_QUERY,
-      next: {
-        revalidate: 3600,
-        tags: ["footer"],
-      },
-    }),
-    getSocials(),
-  ]);
+  const data = await graphql.fetch<T.FooterQuery>({
+    query: Q.FOOTER_QUERY,
+    next: {
+      revalidate: 3600,
+      tags: ["footer"],
+    },
+  });
 
-  return {
-    footer: footerData.footer,
-    socials: socialData,
-  };
+  return data.footer;
 });
 
 export const getNotFoundPage = cache(async () => {

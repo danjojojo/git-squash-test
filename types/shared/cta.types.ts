@@ -1,5 +1,7 @@
 import { SiteSettings } from "../global.types";
+import { CtaFragmentFragment } from "@/lib/graphql/generated/graphql";
 
+export type Cta = CtaFragmentFragment;
 export type CtaVariant = "primary" | "secondary" | "tertiary";
 export type CtaSize = "large" | "small";
 

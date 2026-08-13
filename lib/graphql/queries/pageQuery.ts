@@ -30,6 +30,9 @@ export const PAGE_QUERY = gql`
       contactUsContent {
         ...ContactUsPageContentFragment
       }
+      utilityContent {
+        ...UtilityPageContentFragment
+      }
       seoFields {
         ...SEOFragment
       }
@@ -42,5 +45,6 @@ export const PAGE_QUERY = gql`
   ${CONTENT.ABOUT_US_PAGE_CONTENT}
   ${CONTENT.CAREERS_PAGE_CONTENT}
   ${CONTENT.CONTACT_US_PAGE_CONTENT}
+  ${CONTENT.UTILITY_PAGE_CONTENT}
   ${SEO_FRAGMENT}
 `;

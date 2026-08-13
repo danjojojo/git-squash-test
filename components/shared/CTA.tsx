@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
-import type { CtaProps } from "../../types/shared/cta.types";
+import { cva } from "class-variance-authority";
 import { handleCTARoute } from "@/lib/route.util";
 import { useGlobal } from "@/contexts/global.context";
+import { ArrowRightIcon } from "@phosphor-icons/react";
+import type { CtaProps } from "../../types/shared/cta.types";
 
 // ─────────────────────────────────────────────────────────────────────
 // Variants map directly to Enum_Componentglobalcta_Variant from the CMS.
@@ -60,7 +60,9 @@ export function CTA({
     ctaVariants({ variant: variant ?? "primary", size }),
     className
   );
-  const icon = showIcon ? <ArrowRight className="shrink-0" /> : null;
+  const icon = showIcon ? (
+    <ArrowRightIcon className="shrink-0" weight="thin" />
+  ) : null;
   const { siteSettings } = useGlobal();
 
   if ("as" in rest && rest.as === "link") {

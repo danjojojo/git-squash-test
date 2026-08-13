@@ -10,7 +10,7 @@ export function PlatformTabs() {
 
   return (
     <div
-      className="flex items-center gap-4"
+      className="fade-to-top flex items-center gap-4"
       role="tablist"
       aria-label="Social media platforms"
     >

@@ -4,6 +4,7 @@ import * as BLOCK from "@/lib/graphql/fragments/blockFragments";
 import * as SECTION from "@/lib/graphql/fragments/sectionFragments";
 import * as CAREER from "@/lib/graphql/fragments/careerFragments";
 import * as STORIES from "@/lib/graphql/fragments/storiesFragments";
+import { ARTICLE_CONTENT_FRAGMENT } from "./articleFragments";
 
 export const CONTACT_US_PAGE_CONTENT = gql`
   fragment ContactUsPageContentFragment on PageContactUsContentDynamicZone {
@@ -224,4 +225,17 @@ export const HOME_PAGE_CONTENT = gql`
   ${STORIES.MORE_STORIES_FRAGMENT}
   ${SECTION.REELS_FRAGMENT}
   ${SECTION.MAP_FRAGMENT}
+`;
+
+export const UTILITY_PAGE_CONTENT = gql`
+  fragment UtilityPageContentFragment on PageUtilityContentDynamicZone {
+    ... on ComponentHeroUtilityHero {
+      ...UtilityHeroFragment
+    }
+    ... on ComponentArticleArticleContent {
+      ...ArticleContentFragment
+    }
+  }
+  ${ARTICLE_CONTENT_FRAGMENT}
+  ${HERO.UTILITY_HERO_FRAGMENT}
 `;

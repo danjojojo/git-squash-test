@@ -1,4 +1,4 @@
-import type { CtaRouteProps } from "@/types/shared/cta.types";
+import type { CtaRouteProps, Cta } from "@/types/shared/cta.types";
 
 export function handleCTARoute(props: CtaRouteProps) {
   const { settings, type, href } = props;
@@ -34,4 +34,10 @@ export function handleCTARoute(props: CtaRouteProps) {
       break;
   }
   return newHref;
+}
+
+export function getCtaHref(cta: Cta | null) {
+  return cta?.link.redirectionType === "Page" && cta.link.page?.slug
+    ? `/${cta.link.page.slug}`
+    : (cta?.link.url ?? "#");
 }

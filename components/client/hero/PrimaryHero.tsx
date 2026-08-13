@@ -17,7 +17,7 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
 
   const ctaHref = getCtaHref(cta);
   return (
-    <section className="relative flex min-h-screen w-full flex-col overflow-hidden lg:max-h-[810px]">
+    <section className="relative flex max-h-[810px] min-h-screen w-full flex-col overflow-hidden lg:min-h-full">
       {backgroundMedia?.mime.startsWith("image") && backgroundMedia?.url && (
         <Image
           src={resolveMediaUrl(backgroundMedia.url)}
@@ -42,7 +42,7 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
         flow="fade-to-top"
         delay={1}
         stagger={0.1}
-        className="relative mx-auto flex min-h-screen w-full max-w-[1536px] flex-col justify-between pt-[80px] lg:gap-[45px] lg:pt-[140px]"
+        className="relative mx-auto flex max-h-[810px] min-h-screen w-full max-w-[1536px] flex-col justify-between gap-10 pt-[80px] lg:h-full lg:gap-[45px] lg:pt-[140px]"
       >
         <div className="flex flex-col gap-10 px-4 lg:px-10">
           <h1 className="text-ac-white lg:desktop-heading-l mobile-heading-l fade-to-top">

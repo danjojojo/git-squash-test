@@ -46,6 +46,10 @@
   background-color: var(--color-ac-orange);
 }
 
+.stories-content a {
+  text-decoration: underline;
+}
+
 .stories-content ol li::before {
   @apply universal-body-l;
   font-size: 16px !important;

@@ -4,6 +4,7 @@ import type { ArticleContentProps } from "@/types/article/article-content.types"
 export function ArticleContent({ data }: ArticleContentProps) {
   if (!data || !data.content) return null;
   const { content } = data;
+  
   return (
     <section className="relative px-4 lg:px-0">
       <div

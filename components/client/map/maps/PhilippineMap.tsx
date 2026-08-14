@@ -67,7 +67,7 @@ function MapContent() {
 
           <GSAPFade flow="fade-to-top" stagger={0.1}>
             <Image
-              src="/assets/maps/philippine_map_highlighted.svg"
+              src="/visuals/maps/philippine_map_highlighted.svg"
               alt="Philippine Map"
               className="fade-to-top h-[518px] w-[375px] object-cover md:h-[600px] md:w-[404px] lg:h-[600px] lg:w-[404px]"
               width={375}

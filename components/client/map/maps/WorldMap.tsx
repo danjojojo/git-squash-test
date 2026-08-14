@@ -43,7 +43,7 @@ function MapContent() {
 
           <GSAPFade flow="fade-to-top" stagger={0.1} triggerOnMount>
             <Image
-              src="/assets/maps/world_map_highlighted.svg"
+              src="/visuals/maps/world_map_highlighted.svg"
               alt="Philippine Map"
               className="fade-to-top h-auto w-full object-contain lg:h-[600px]"
               width={1200}

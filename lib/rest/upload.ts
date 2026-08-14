@@ -1,13 +1,12 @@
-import {
-  STRAPI_API_URL,
-  STRAPI_MUTATION_TOKEN,
-} from "../constants/app.constants";
+"use server";
+
+import { getRequiredEnv } from "../env.util";
 import { normalizeEndpoint } from "../utils";
 
 export async function upload(file: File, endpoint?: string) {
   try {
-    const apiUrl = STRAPI_API_URL;
-    const mutationToken = STRAPI_MUTATION_TOKEN;
+    const apiUrl = getRequiredEnv("STRAPI_API_URL");
+    const mutationToken = getRequiredEnv("STRAPI_MUTATION_TOKEN");
 
     const formData = new FormData();
     formData.append("files", file);

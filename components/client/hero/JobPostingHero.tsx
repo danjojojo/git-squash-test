@@ -7,6 +7,7 @@ import { JobPostingHeroProps } from "@/types/hero/secondary-hero.types";
 import { MapPin } from "lucide-react";
 import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
 import { useAnchorScroll } from "@/hooks/useAnchorScroll";
+import { GSAPFade } from "@/components/shared/GSAPFade";
 
 export function JobPostingHero(props: JobPostingHeroProps) {
   const { breadcrumbs, overline, title, scrollToCta, subtitle, company } =
@@ -25,15 +26,19 @@ export function JobPostingHero(props: JobPostingHeroProps) {
         )}
 
         <div className="relative">
-          <div className="flex flex-col items-center justify-center px-4 pt-16 pb-10 text-center lg:px-10 lg:pb-[116px]">
+          <GSAPFade
+            stagger={0.2}
+            flow="fade-to-top"
+            className="flex flex-col items-center justify-center px-4 pt-16 pb-10 text-center lg:px-10 lg:pb-[116px]"
+          >
             <div className="flex w-full max-w-[785px] flex-col justify-center gap-6 lg:items-center">
               <div className="flex w-full flex-col gap-6 text-left lg:items-center lg:text-center">
-                <Overline text={overline} />
-                <h1 className="lg:desktop-heading-m mobile-heading-m text-ac-white w-full">
+                <Overline text={overline} className="fade-to-top" />
+                <h1 className="lg:desktop-heading-m mobile-heading-m text-ac-white fade-to-top w-full">
                   {title}
                 </h1>
                 {company && (
-                  <p className="text-ac-white lg:desktop-label-s mobile-label-s w-full max-w-[554px]">
+                  <p className="text-ac-white lg:desktop-label-s mobile-label-s fade-to-top w-full max-w-[554px]">
                     {company}
                   </p>
                 )}
@@ -44,11 +49,11 @@ export function JobPostingHero(props: JobPostingHeroProps) {
                   <CTA
                     label={scrollToCta.label}
                     variant="secondary"
-                    className="w-fit"
+                    className="fade-to-top w-fit"
                     onClick={() => scrollToSection(scrollToCta.sectionId)}
                   />
                 )}
-                <p className="flex gap-2">
+                <p className="fade-to-top flex gap-2">
                   <MapPin className="text-ac-white" strokeWidth={1} />
                   <span className="text-ac-white universal-button-l">
                     {subtitle}
@@ -56,7 +61,7 @@ export function JobPostingHero(props: JobPostingHeroProps) {
                 </p>
               </div>
             </div>
-          </div>
+          </GSAPFade>
         </div>
       </div>
     </section>

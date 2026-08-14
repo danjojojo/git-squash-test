@@ -26,13 +26,8 @@ export async function submitJobApplication(
   payload: SubmitJobApplicationPayload
 ): Promise<SubmitJobApplicationResult> {
   try {
-    const [open, resumeId, coverLetterId] = await Promise.all([
-      isJobPostingOpen(payload.jobPostingId),
-      uploadJobApplication(payload.resume),
-      payload.coverLetter
-        ? uploadJobApplication(payload.coverLetter)
-        : Promise.resolve(undefined),
-    ]);
+    // Check if job posting is open first, before uploading files
+    const open = await isJobPostingOpen(payload.jobPostingId);
 
     if (!open) {
       return {
@@ -41,6 +36,14 @@ export async function submitJobApplication(
           "Applications for this position are now closed. Please check back for future openings.",
       };
     }
+
+    // Upload files only after confirming the job posting is open
+    const [resumeId, coverLetterId] = await Promise.all([
+      uploadJobApplication(payload.resume),
+      payload.coverLetter
+        ? uploadJobApplication(payload.coverLetter)
+        : Promise.resolve(undefined),
+    ]);
 
     await graphql.mutate<
       ApplicationFormMutation,

@@ -88,7 +88,12 @@ export function JobListingClient({
             {isFetchingJobs ? (
               <JobCardSkeleton />
             ) : visibleJobs.length === 0 ? (
-              <div className="universal-body-s text-charcoal-gray flex items-center justify-center py-12">
+              <div
+                className={cn(
+                  asMainListing ? "text-charcoal-gray" : "text-ac-white",
+                  "universal-body-s flex items-center justify-center py-12"
+                )}
+              >
                 No job listings found.
               </div>
             ) : (

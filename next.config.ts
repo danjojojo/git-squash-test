@@ -4,6 +4,7 @@ const isLocalStrapi = process.env.STRAPI_API_URL?.includes("localhost");
 
 const nextConfig: NextConfig = {
   images: {
+    unoptimized: true,
     dangerouslyAllowLocalIP: isLocalStrapi,
     remotePatterns: [
       {

@@ -39,7 +39,7 @@ export function CutoutTextLightTrailBlock({ data }: CutoutTextLightTrailProps) {
         <GSAPFade flow="fade-to-bottom" delay={0.8}>
           <div className="absolute bottom-[-50px] left-1/2 h-[207px] w-screen -translate-x-1/2 lg:bottom-[-246px] lg:h-[468px] lg:w-[1174px]">
             <Image
-              src="/assets/light_trail.png"
+              src="/visuals/light_trail.png"
               alt="Light trail"
               fill
               className="fade-to-bottom object-cover lg:object-contain"

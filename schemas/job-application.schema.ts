@@ -9,7 +9,7 @@ const ACCEPTED_FILE_TYPES = [
 ];
 
 const fileSchema = z
-  .instanceof(File)
+  .instanceof(File, { message: "Please upload a file" })
   .refine((f) => f.size <= MAX_FILE_SIZE, "File size must be less than 5MB")
   .refine(
     (f) => ACCEPTED_FILE_TYPES.includes(f.type),

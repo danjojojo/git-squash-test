@@ -1,39 +1,15 @@
-import {
-  STRAPI_API_URL,
-  STRAPI_MUTATION_TOKEN,
-} from "../constants/app.constants";
+import { upload } from "./upload";
 
-function createRestClient() {
-  const apiUrl = STRAPI_API_URL;
-  const mutationToken = STRAPI_MUTATION_TOKEN;
-
-  async function uploadToStrapi(file: File): Promise<number> {
-    const formData = new FormData();
-    formData.append("files", file);
-
-    const response = await fetch(`${apiUrl}/api/upload`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${mutationToken}`,
-      },
-      body: formData,
-    });
-
-    if (!response.ok) {
-      throw new Error(`Upload failed: ${response.statusText}`);
-    }
-
-    const result = (await response.json()) as Array<{ id: number }>;
-
-    const id = result[0]?.id;
-    if (!id) {
-      throw new Error("Upload succeeded but no file ID was returned");
-    }
-
+export const rest = {
+  async uploadStrapiMedia(file: File): Promise<number> {
+    const res = await upload(file);
+    const id = res[0]?.id;
     return id;
-  }
-
-  return { upload: uploadToStrapi };
-}
-
-export const rest = createRestClient();
+  },
+  async uploadJobApplicationMedia(file: File): Promise<number> {
+    const res = await upload(file, "/job-application/upload");
+    const data = res.data;
+    const id = data[0]?.id;
+    return id;
+  },
+};

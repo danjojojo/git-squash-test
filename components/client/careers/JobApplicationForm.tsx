@@ -1,203 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
-import { useForm, Controller } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle, Upload, X } from "lucide-react";
+import { CheckCircle } from "lucide-react";
+import { Controller } from "react-hook-form";
 import { CTA } from "@/components/shared/CTA";
-import {
-  jobApplicationSchema,
-  type JobApplicationFormValues,
-} from "@/schemas/job-application.schema";
-import { submitJobApplication } from "@/app/actions/job-application.action";
-
-interface JobApplicationFormProps {
-  jobPostingId: string;
-  privacyPolicyHref: string;
-  termsHref: string;
-}
+import { Error } from "@/components/form/Error";
+import { FileUpload } from "@/components/form/FileUpload";
+import { useJobApplication } from "@/hooks/useJobApplication";
+import type { JobApplicationFormProps } from "@/types/careers/job-application-form.types";
 
 const inputClass =
   "w-full border border-light-gray bg-white px-[17px] py-[13px] universal-body-m text-deep-blue placeholder:text-deep-blue/50 outline-none focus:border-deep-blue transition-colors [&:-webkit-autofill]:shadow-[0_0_0_1000px_white_inset] [&:-webkit-autofill]:[-webkit-text-fill-color:#10173b]";
-
-function FieldError({ message }: { message?: string }) {
-  if (!message) return null;
-  return (
-    <p className="universal-body-s text-dark-orange mt-1" role="alert">
-      {message}
-    </p>
-  );
-}
-
-function FileUploadField({
-  label,
-  required,
-  error,
-  value,
-  onChange,
-}: {
-  label: string;
-  required?: boolean;
-  error?: string;
-  value?: File;
-  onChange: (file: File | undefined) => void;
-}) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
-
-  const handleFile = useCallback(
-    (file: File | undefined) => {
-      onChange(file);
-    },
-    [onChange],
-  );
-
-  const handleDrop = useCallback(
-    (e: React.DragEvent<HTMLDivElement>) => {
-      e.preventDefault();
-      setIsDragging(false);
-      const file = e.dataTransfer.files[0];
-      if (file) handleFile(file);
-    },
-    [handleFile],
-  );
-
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    setIsDragging(true);
-  };
-
-  const handleDragLeave = () => setIsDragging(false);
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    handleFile(file);
-    // Reset input so the same file can be re-selected after removal
-    e.target.value = "";
-  };
-
-  return (
-    <div className="flex flex-col gap-2 lg:col-span-2">
-      <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
-        {label}
-        {required && (
-          <span className="text-ac-orange ml-1" aria-hidden>
-            *
-          </span>
-        )}
-      </label>
-
-      {value ? (
-        <div className="border border-light-gray bg-white px-5 py-4 flex items-center justify-between gap-4">
-          <span className="universal-body-m text-deep-blue truncate">
-            {value.name}
-          </span>
-          <button
-            type="button"
-            onClick={() => handleFile(undefined)}
-            className="text-ac-gray hover:text-dark-orange shrink-0 transition-colors"
-            aria-label={`Remove ${label}`}
-          >
-            <X className="size-5" />
-          </button>
-        </div>
-      ) : (
-        <div
-          role="button"
-          tabIndex={0}
-          onDrop={handleDrop}
-          onDragOver={handleDragOver}
-          onDragLeave={handleDragLeave}
-          onClick={() => inputRef.current?.click()}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") inputRef.current?.click();
-          }}
-          className={[
-            "border border-dashed bg-white flex flex-col items-center justify-center gap-4 py-10 px-6 cursor-pointer transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ayala-blue focus-visible:ring-offset-2",
-            isDragging
-              ? "border-ayala-blue bg-light-blue"
-              : "border-light-gray hover:border-deep-blue",
-            error ? "border-dark-orange" : "",
-          ]
-            .filter(Boolean)
-            .join(" ")}
-        >
-          <Upload className="size-8 text-ayala-blue" strokeWidth={1.5} />
-          <div className="flex flex-col items-center gap-1 text-center">
-            <span className="universal-body-l text-deep-blue font-[var(--font-aptos)]">
-              <span className="hidden lg:inline">
-                Drag your file here or click to upload
-              </span>
-              <span className="lg:hidden">Click to upload file</span>
-            </span>
-            <span className="universal-body-s text-ac-gray">
-              PDF, DOC, or DOCX — max 5MB
-            </span>
-          </div>
-          <CTA
-            as="button"
-            variant="secondary"
-            size="small"
-            label="Browse File"
-            onClick={() => inputRef.current?.click()}
-          />
-        </div>
-      )}
-
-      <input
-        ref={inputRef}
-        type="file"
-        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-        className="sr-only"
-        onChange={handleInputChange}
-        aria-hidden
-        tabIndex={-1}
-      />
-
-      <FieldError message={error} />
-    </div>
-  );
-}
 
 export function JobApplicationForm({
   jobPostingId,
   privacyPolicyHref,
   termsHref,
 }: JobApplicationFormProps) {
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
-
   const {
-    register,
-    control,
+    submitted,
     handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<JobApplicationFormValues>({
-    resolver: zodResolver(jobApplicationSchema),
-    defaultValues: {
-      consentPrivacy: false,
-      consentAccuracy: false,
-    },
-  });
-
-  async function onSubmit(data: JobApplicationFormValues) {
-    setSubmitError(null);
-    const result = await submitJobApplication({
-      completeName: data.completeName,
-      emailAddress: data.emailAddress,
-      mobileNumber: data.mobileNumber,
-      linkedInProfile: data.linkedInProfile,
-      resume: data.resume,
-      coverLetter: data.coverLetter,
-      jobPostingId,
-    });
-    if (result.success) {
-      setSubmitted(true);
-    } else {
-      setSubmitError(result.error);
-    }
-  }
+    onSubmit,
+    register,
+    errors,
+    control,
+    submitError,
+    isSubmitting,
+  } = useJobApplication(jobPostingId);
 
   if (submitted) {
     return (
@@ -234,7 +63,7 @@ export function JobApplicationForm({
             className={inputClass}
             aria-invalid={!!errors.completeName}
           />
-          <FieldError message={errors.completeName?.message} />
+          <Error message={errors.completeName?.message} />
         </div>
 
         {/* Email Address */}
@@ -252,7 +81,7 @@ export function JobApplicationForm({
             className={inputClass}
             aria-invalid={!!errors.emailAddress}
           />
-          <FieldError message={errors.emailAddress?.message} />
+          <Error message={errors.emailAddress?.message} />
         </div>
 
         {/* Mobile Number */}
@@ -270,7 +99,7 @@ export function JobApplicationForm({
             className={inputClass}
             aria-invalid={!!errors.mobileNumber}
           />
-          <FieldError message={errors.mobileNumber?.message} />
+          <Error message={errors.mobileNumber?.message} />
         </div>
 
         {/* LinkedIn Profile */}
@@ -284,7 +113,7 @@ export function JobApplicationForm({
             placeholder="linkedin.com/in/yourprofile"
             className={inputClass}
           />
-          <FieldError message={errors.linkedInProfile?.message} />
+          <Error message={errors.linkedInProfile?.message} />
         </div>
 
         {/* Resume */}
@@ -292,7 +121,7 @@ export function JobApplicationForm({
           control={control}
           name="resume"
           render={({ field }) => (
-            <FileUploadField
+            <FileUpload
               label="Resume"
               required
               error={errors.resume?.message}
@@ -307,7 +136,7 @@ export function JobApplicationForm({
           control={control}
           name="coverLetter"
           render={({ field }) => (
-            <FileUploadField
+            <FileUpload
               label="Cover Letter"
               error={errors.coverLetter?.message}
               value={field.value as File | undefined}
@@ -363,7 +192,7 @@ export function JobApplicationForm({
               </span>
             </span>
           </label>
-          <FieldError message={errors.consentPrivacy?.message} />
+          <Error message={errors.consentPrivacy?.message} />
         </div>
 
         {/* Consent: Accuracy */}
@@ -399,11 +228,11 @@ export function JobApplicationForm({
               </span>
             </span>
           </label>
-          <FieldError message={errors.consentAccuracy?.message} />
+          <Error message={errors.consentAccuracy?.message} />
         </div>
 
         {/* Submit */}
-        <div className="flex flex-col gap-3 lg:col-span-2 items-end">
+        <div className="flex flex-col items-end gap-3 lg:col-span-2">
           {submitError && (
             <p
               className="universal-body-s text-dark-orange w-full"

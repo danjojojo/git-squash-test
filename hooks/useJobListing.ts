@@ -16,13 +16,16 @@ export function useJobListing({
   const [visibleCount, setVisibleCount] = useState<number>(limit);
 
   const { data: jobs = initialJobs, isFetching: isFetchingJobs } = useQuery({
-    queryKey: ["jobPostings", selectedCategory],
+    queryKey: ["jobPostings", selectedCategory, config?.excludeSlug || null],
     queryFn: () =>
       fetchJobPostings(
         selectedCategory === ALL_JOBS ? null : selectedCategory,
-        config?.excludeSlug ?? null
+        config?.excludeSlug ? config.excludeSlug : null,
       ),
-    initialData: selectedCategory === ALL_JOBS ? initialJobs : undefined,
+    initialData:
+      selectedCategory === ALL_JOBS && !config?.excludeSlug
+        ? initialJobs
+        : undefined,
     // staleTime: 60 * 1000,
   });
 

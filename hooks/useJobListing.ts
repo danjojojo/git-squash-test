@@ -15,14 +15,17 @@ export function useJobListing({
   const [selectedCategory, setSelectedCategory] = useState<string>(ALL_JOBS);
   const [visibleCount, setVisibleCount] = useState<number>(limit);
 
-  const { data: jobs = initialJobs, isFetching: isFetchingJobs } = useQuery({
-    queryKey: ["jobPostings", selectedCategory],
+  const { data: jobs, isFetching: isFetchingJobs } = useQuery({
+    queryKey: ["jobPostings", selectedCategory, config?.excludeSlug || null],
     queryFn: () =>
       fetchJobPostings(
         selectedCategory === ALL_JOBS ? null : selectedCategory,
-        config?.excludeSlug ?? null
+        config?.excludeSlug ? config.excludeSlug : null,
       ),
-    initialData: selectedCategory === ALL_JOBS ? initialJobs : undefined,
+    initialData:
+      selectedCategory === ALL_JOBS && !config?.excludeSlug
+        ? initialJobs
+        : undefined,
     // staleTime: 60 * 1000,
   });
 
@@ -30,8 +33,8 @@ export function useJobListing({
     setVisibleCount(limit);
   }, [selectedCategory, limit]);
 
-  const visibleJobs = jobs.slice(0, visibleCount).filter(Boolean) as JobItem[];
-  const hasMore = visibleCount < jobs.length;
+  const visibleJobs = jobs?.slice(0, visibleCount).filter(Boolean) as JobItem[];
+  const hasMore = jobs?.length ? visibleCount < jobs.length : false;
 
   function handleCategorySelect(category: string) {
     setSelectedCategory(category);

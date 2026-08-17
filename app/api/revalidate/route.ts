@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
 
   const tag = tagMap[uid];
   if (tag) {
-    revalidateTag(tag, { expire: 0});
+    revalidateTag(tag, { expire: 0 });
     return NextResponse.json({ revalidated: true, tag });
   }
 

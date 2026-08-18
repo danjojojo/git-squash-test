@@ -1,4 +1,4 @@
-import { sanitize } from "isomorphic-dompurify";
+import sanitizeHtml from "sanitize-html";
 import type { ArticleContentProps } from "@/types/article/article-content.types";
 
 export function ArticleContent({ data }: ArticleContentProps) {
@@ -10,7 +10,7 @@ export function ArticleContent({ data }: ArticleContentProps) {
       <div
         className="stories-content text-charcoal-gray"
         dangerouslySetInnerHTML={{
-          __html: sanitize(content),
+          __html: sanitizeHtml(content),
         }}
       ></div>
     </section>

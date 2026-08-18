@@ -1,4 +1,4 @@
-import DOMPurify from "isomorphic-dompurify";
+import sanitizeHtml from "sanitize-html";
 import { Overline } from "@/components/shared/Overline";
 import type { JobPostingQuery } from "@/lib/graphql/generated/graphql";
 
@@ -26,7 +26,7 @@ export function RequirementsSection({
                 <div
                   className="requirements-content universal-body-l text-charcoal-gray"
                   dangerouslySetInnerHTML={{
-                    __html: DOMPurify.sanitize(req.content),
+                    __html: sanitizeHtml(req.content),
                   }}
                 />
               )}

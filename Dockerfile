@@ -3,7 +3,10 @@
 FROM node:22-alpine AS deps
 WORKDIR /app
 RUN npm install -g pnpm
-COPY package.json pnpm-lock.yaml ./
+# pnpm-workspace.yaml carries the allowBuilds policy for @parcel/watcher,
+# sharp and unrs-resolver. Without it pnpm sees no policy, blocks their
+# build scripts, and exits 1 with ERR_PNPM_IGNORED_BUILDS.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 # ── Stage 2: Build Next.js app ─────────────────────────────────────────────────

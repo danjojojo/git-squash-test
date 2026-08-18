@@ -4,7 +4,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { useModal } from "@/hooks/useModal";
-import DOMPurify from "isomorphic-dompurify";
+import sanitizeHtml from "sanitize-html";
 import { resolveMediaUrl } from "@/lib/url.util";
 import type { BrandsFragmentFragment } from "@/lib/graphql/generated/graphql";
 
@@ -17,7 +17,7 @@ export function BrandsModal({ brand, trigger }: BrandsModalProps) {
   const { isOpen, setIsOpen } = useModal();
   if (!brand) return null;
   const { title, logo, content, dateIntegrated, coreServices } = brand;
-  const sanitizedContent = content ? DOMPurify.sanitize(content) : null;
+  const sanitizedContent = content ? sanitizeHtml(content) : null;
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>

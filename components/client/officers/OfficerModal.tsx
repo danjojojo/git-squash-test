@@ -3,7 +3,7 @@
 import { Dialog } from "@base-ui/react/dialog";
 import Image from "next/image";
 import { X } from "lucide-react";
-import DOMPurify from "isomorphic-dompurify";
+import sanitizeHtml from "sanitize-html";
 import { resolveMediaUrl } from "@/lib/url.util";
 import type { OfficerFragmentFragment } from "@/lib/graphql/generated/graphql";
 import { useModal } from "@/hooks/useModal";
@@ -17,7 +17,7 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
   const { isOpen, setIsOpen } = useModal();
   if (!officer) return null;
   const { name, position, dateAppointed, content, profilePicture } = officer;
-  const sanitizedContent = content ? DOMPurify.sanitize(content) : null;
+  const sanitizedContent = content ? sanitizeHtml(content) : null;
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>

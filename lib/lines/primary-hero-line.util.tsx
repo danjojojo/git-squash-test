@@ -13,7 +13,7 @@ export function PrimaryHeroLine({ className = "border-ac-white" }: LineProps) {
     <div ref={sectionRef} className={`flex ${className}`}>
       <div
         ref={desktopLineRef}
-        className="border-ac-white relative z-3 mx-auto hidden h-full w-0 border lg:block lg:min-h-[140px]"
+        className="border-ac-white relative left-1/2 z-3 hidden h-full w-0 -translate-x-1/2 border-x lg:block lg:min-h-[140px]"
       >
         <div
           ref={desktopGlowRef}

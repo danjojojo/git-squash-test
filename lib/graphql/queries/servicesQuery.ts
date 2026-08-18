@@ -73,6 +73,9 @@ export const SERVICE_QUERY = gql`
         ... on ComponentBlockGalleryMarquee {
           ...GalleryMarqueeFragment
         }
+        ... on ComponentSectionMap {
+          ...MapFragment
+        }
       }
     }
   }
@@ -88,4 +91,5 @@ export const SERVICE_QUERY = gql`
   ${SECTION.SUB_SOLUTIONS_FRAGMENT}
   ${SECTION.RECIRCULATION_FRAGMENT}
   ${BLOCK.GALLERY_MARQUEE_FRAGMENT}
+  ${SECTION.MAP_FRAGMENT}
 `;

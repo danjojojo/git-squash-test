@@ -7,6 +7,7 @@ import { useGlobal } from "@/contexts/global.context";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import type { MoreStoriesClientProps } from "@/types/stories/more-stories.types";
+import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
 
 export function MoreStoriesClient({
   stories,
@@ -14,9 +15,10 @@ export function MoreStoriesClient({
 }: MoreStoriesClientProps) {
   const { siteSettings } = useGlobal();
   return (
-    <View className="mx-auto flex w-full flex-col items-center justify-center gap-16 px-4 py-10 lg:px-10 lg:py-20">
+    <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-16 px-4 py-10 lg:px-10 lg:py-20 ">
+      <LeftCurvedLine variant="dark" />
       <GSAPFade flow="fade-to-top">
-        <div className="fade-to-top flex flex-col items-center justify-center gap-6">
+        <div className="fade-to-top relative z-3 flex flex-col items-center justify-center gap-6">
           <Overline text="Stories" variant="dark" />
           <h1 className="text-deep-blue lg:desktop-heading-m mobile-heading-m">
             Insights & Updates
@@ -33,7 +35,7 @@ export function MoreStoriesClient({
       </GSAPFade>
 
       <GSAPFade flow="fade-to-top" className="w-full" stagger={0.1} delay={0.5}>
-        <div className="flex w-full flex-col gap-5 lg:flex-row">
+        <div className="relative z-3 flex w-full flex-col gap-5 lg:flex-row">
           {stories &&
             stories.map((story, index) => {
               if (!story) return null;

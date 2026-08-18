@@ -1,31 +1,33 @@
 "use client";
 
-import { resolveMediaUrl } from "@/lib/url.util";
 import { View } from "@/components/layout/View";
+import { Video } from "@/components/shared/Video";
 import useEmblaCarousel from "embla-carousel-react";
-import { useVideoPlayer } from "@/hooks/useVideoPlayer";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { useVideoCarousel } from "@/hooks/useVideoCarousel";
-import { ArrowLeftIcon, ArrowRightIcon, PlayIcon } from "@phosphor-icons/react";
+import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
+import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import type { VideoCarouselSectionProps } from "@/types/sections/videos.types";
 
 export function Videos({ data }: VideoCarouselSectionProps) {
   const { text, videos } = data;
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: true,
+    dragFree: false,
+  });
 
   const { prevBtnDisabled, nextBtnDisabled, handlePrev, handleNext } =
     useVideoCarousel(emblaApi);
 
-  const { setVideoRef, play, pauseAll, isPlaying } = useVideoPlayer();
-
   return (
-    <section className="bg-ayala-blue relative w-full overflow-hidden py-20">
-      <div className="mx-auto flex w-full flex-col items-center gap-16">
+    <section className="bg-ayala-blue relative w-full overflow-hidden">
+      <View className="relative mx-auto flex w-full flex-col items-center gap-16 py-20">
         {/* Header */}
+        <LeftCurvedLine />
         <GSAPFade flow="fade-to-top">
           {text && (
-            <div className="fade-to-top flex flex-col items-center gap-6 text-center">
+            <div className="fade-to-top relative z-3 flex flex-col items-center gap-6 text-center">
               <Overline text={text.overline} />
               <h2 className="mobile-heading-m lg:desktop-heading-m text-ac-white">
                 {text.title}
@@ -37,19 +39,15 @@ export function Videos({ data }: VideoCarouselSectionProps) {
         {/* Carousel + Nav */}
         <GSAPFade flow="fade-to-top">
           {videos && videos.length > 0 && (
-            <View className="fade-to-top flex w-full flex-col items-center gap-6">
-              <div className="w-full overflow-hidden" ref={emblaRef}>
-                <div
-                  className="embla__container"
-                  onScrollCapture={() => {
-                    if (!document.fullscreenElement) pauseAll();
-                  }}
-                >
+            <View className="video-carousel-overlay fade-to-top relative z-3 flex w-full flex-col items-center gap-6">
+              <div
+                className="w-screen overflow-hidden lg:w-full"
+                ref={emblaRef}
+              >
+                <div className="embla__container">
                   {videos.map((item, index) => {
                     if (!item) return null;
                     const { video, text: cardText } = item;
-                    const videoUrl = resolveMediaUrl(video.url);
-                    const playing = isPlaying(index);
 
                     return (
                       <div
@@ -57,40 +55,7 @@ export function Videos({ data }: VideoCarouselSectionProps) {
                         className="mr-6 w-[min(898px,calc(100vw-4rem))] flex-none"
                       >
                         <div className="flex flex-col items-center justify-center gap-4">
-                          {/* Thumbnail / Video */}
-                          <div className="relative aspect-video w-full">
-                            <video
-                              ref={setVideoRef(index)}
-                              src={videoUrl}
-                              className="size-full object-cover"
-                              preload="metadata"
-                              controls={playing}
-                              onEnded={() => pauseAll()}
-                              playsInline
-                            />
-                            {/* Overlay + play button — hidden while playing */}
-                            {!playing && (
-                              <>
-                                <div className="bg-deep-blue/20 pointer-events-none absolute inset-0" />
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    pauseAll();
-                                    play(index);
-                                  }}
-                                  aria-label={`Play video: ${cardText?.title ?? ""}`}
-                                  className="bg-ac-white absolute top-1/2 left-1/2 flex size-[70px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-110"
-                                >
-                                  <PlayIcon
-                                    weight="fill"
-                                    size={24}
-                                    className="fill-ayala-blue text-ayala-blue translate-x-0.5"
-                                    aria-hidden
-                                  />
-                                </button>
-                              </>
-                            )}
-                          </div>
+                          <Video url={video.url} />
 
                           {/* Card text */}
                           {cardText && (
@@ -146,7 +111,7 @@ export function Videos({ data }: VideoCarouselSectionProps) {
             </View>
           )}
         </GSAPFade>
-      </div>
+      </View>
     </section>
   );
 }

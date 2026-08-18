@@ -8,10 +8,12 @@ export function BenefitCard({ icon, title, subtitle }: BenefitCardProps) {
         <IconShape icon={icon} />
       </div>
       <div className="flex flex-col gap-3">
-        <p className="mobile-label-l lg:desktop-label-l text-deep-blue">
+        <p className="mobile-label-l lg:desktop-label-l text-deep-blue text-[24px] lg:text-[32px]">
           {title}
         </p>
-        <p className="universal-body-l text-charcoal-gray">{subtitle}</p>
+        <p className="universal-body-l text-charcoal-gray text-[18px] lg:text-[20px]">
+          {subtitle}
+        </p>
       </div>
     </div>
   );

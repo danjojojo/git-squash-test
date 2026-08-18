@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { GSAPFade } from "./GSAPFade";
 import { ArrowLeftIcon } from "@phosphor-icons/react";
-import { BreadcrumbsProps } from "@/types/shared/breadcrumbs.types";
+import type { BreadcrumbsProps } from "@/types/shared/breadcrumbs.types";
 
 export function Breadcrumbs({ breadcrumbs }: BreadcrumbsProps) {
   const allCrumbs: BreadcrumbsProps["breadcrumbs"] = [

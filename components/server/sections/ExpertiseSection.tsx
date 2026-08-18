@@ -8,7 +8,7 @@ export async function ExpertiseSection({ data }: ExpertiseSectionProps) {
   const industries = await getIndustriesListing();
 
   return (
-    <section className="bg-deep-blue w-full py-10 lg:py-20">
+    <section className="bg-deep-blue w-full overflow-hidden">
       <Expertise data={data} industries={industries} />
     </section>
   );

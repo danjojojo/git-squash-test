@@ -1,12 +1,12 @@
 "use client";
 
-import useEmblaCarousel from "embla-carousel-react";
-import AutoScroll from "embla-carousel-auto-scroll";
 import Image from "next/image";
-import { GalleryProps } from "@/types/blocks/gallery-marquee.types";
-import { resolveMediaUrl } from "@/lib/url.util";
 import { cn } from "@/lib/utils";
 import { useEffect } from "react";
+import { resolveMediaUrl } from "@/lib/url.util";
+import AutoScroll from "embla-carousel-auto-scroll";
+import useEmblaCarousel from "embla-carousel-react";
+import type { GalleryProps } from "@/types/blocks/gallery-marquee.types";
 
 export function GalleryMarquee({ slides }: GalleryProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [AutoScroll()]);
@@ -15,11 +15,21 @@ export function GalleryMarquee({ slides }: GalleryProps) {
     emblaApi?.plugins()?.autoScroll?.play();
   }, [emblaApi]);
 
+  useEffect(() => {
+    const handleResize = () => {
+      emblaApi?.reInit();
+      emblaApi?.plugins()?.autoScroll?.play();
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [emblaApi]);
+
   if (!slides) return null;
 
   return (
-    <div className="pointer-events-none relative w-full overflow-hidden py-16">
-      <div className="w-full max-w-[1440px]" ref={emblaRef}>
+    <div className="pointer-events-none relative z-3 w-full overflow-hidden py-16">
+      <div className="max-w-[1440px] w-screen" ref={emblaRef}>
         <div className="flex flex-row">
           {[...slides, ...slides].map((slide, index) => (
             <div

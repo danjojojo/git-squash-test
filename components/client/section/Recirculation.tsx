@@ -15,10 +15,10 @@ import type {
 } from "@/types/sections/recirculation.types";
 import Link from "next/link";
 import { resolveMediaUrl } from "@/lib/url.util";
+import { View } from "@/components/layout/View";
 
 export function Recirculation({ type, data }: RecirculationProps) {
-  const { handleSwiper, handlePrev, handleNext, canGoPrev, canGoNext } =
-    useResourcesCarousel();
+  const { handleSwiper, handlePrev, handleNext } = useResourcesCarousel();
   const { siteSettings } = useGlobal();
 
   if (!data?.length) return null;
@@ -36,16 +36,17 @@ export function Recirculation({ type, data }: RecirculationProps) {
 
   return (
     <section className="w-full">
-      <div className="mx-auto flex w-full flex-col items-center gap-5 pt-16 pb-10 pl-4 lg:max-w-[1440px] lg:gap-20 lg:px-10 lg:pt-0 lg:pb-20">
+      <View className="mx-auto flex w-full flex-col items-center gap-5 pt-16 pb-10 pl-4 md:pl-4 lg:gap-20 lg:px-0 lg:pt-0 lg:pb-20">
         <Swiper
           modules={[A11y]}
           slidesPerView="auto"
           onSwiper={handleSwiper}
           className={cn(
-            type === "Industries" ? "lg:!max-w-[1359px]" : "lg:!max-w-[1440px]",
+            type === "Industries" ? "lg:!max-w-[1359px]" : "lg:!max-w-[1360px]",
             "w-full"
           )}
           spaceBetween="20px"
+          rewind
         >
           {data.map((content, index) => {
             if (!content) return null;
@@ -108,7 +109,7 @@ export function Recirculation({ type, data }: RecirculationProps) {
                     />
                     <div className="flex h-full flex-row justify-between px-4 py-4 lg:flex-col lg:pt-6">
                       <div className="flex max-w-[248px] flex-col lg:max-w-full lg:gap-4">
-                        <p className="universal-overline text-light-gray line-clamp-3 hidden text-[14px] lg:block lg:text-[16px]">
+                        <p className="universal-overline text-dark-gray line-clamp-3 hidden text-[14px] lg:block lg:text-[16px]">
                           {questionOverline}
                         </p>
                         <p className="lg:desktop-label-l mobile-label-l text-deep-blue">
@@ -135,34 +136,22 @@ export function Recirculation({ type, data }: RecirculationProps) {
             <button
               type="button"
               onClick={handlePrev}
-              disabled={!canGoPrev}
               aria-label="Previous"
-              className={cn(
-                "flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10",
-                !canGoPrev
-                  ? "border-ac-white/50 text-ac-white/50"
-                  : "text-ac-white border-ac-white"
-              )}
+              className="flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
             >
               <ArrowLeft size={32} strokeWidth={1} aria-hidden />
             </button>
             <button
               type="button"
               onClick={handleNext}
-              disabled={!canGoNext}
               aria-label="Next"
-              className={cn(
-                "flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10",
-                !canGoNext
-                  ? "border-ac-white/50 text-ac-white/50"
-                  : "text-ac-white border-ac-white"
-              )}
+              className="flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
             >
               <ArrowRight size={32} strokeWidth={1} aria-hidden />
             </button>
           </div>
         )}
-      </div>
+      </View>
     </section>
   );
 }

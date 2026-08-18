@@ -5,8 +5,8 @@ import { View } from "@/components/layout/View";
 import { BenefitCard } from "../benefits/BenefitCard";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
+import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
 import type { BenefitsProps } from "@/types/sections/benefits.types";
-import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
 
 export function Benefits({ data, cardOrientation }: BenefitsProps) {
   const { text, cards } = data;
@@ -15,11 +15,11 @@ export function Benefits({ data, cardOrientation }: BenefitsProps) {
 
   return (
     <section className="bg-ac-white relative w-full overflow-hidden">
-      <SecondaryHeroLine className="border-deep-blue" />
-      <View className="relative z-3 mx-auto flex flex-col items-center gap-10 px-4 py-16 lg:py-20">
+      <View className="relative z-3 mx-auto flex flex-col items-center gap-10 px-4 py-16 lg:px-0 lg:py-20">
+        <LeftCurvedLine variant="dark" />
         {text && (
           <GSAPFade flow="fade-to-top">
-            <div className="fade-to-top flex flex-col items-center gap-6 text-center lg:max-w-[900px]">
+            <div className="fade-to-top relative z-3 flex flex-col items-center gap-6 text-center lg:max-w-[900px]">
               <Overline text={text.overline} variant="dark" />
               <h2 className="mobile-heading-m lg:desktop-heading-m text-deep-blue">
                 {text.title}
@@ -34,7 +34,7 @@ export function Benefits({ data, cardOrientation }: BenefitsProps) {
         )}
 
         <GSAPFade flow="fade-to-top" stagger={0.2}>
-          <div className="flex w-full flex-wrap justify-center gap-5">
+          <div className="relative z-3 flex w-full flex-wrap justify-center gap-5">
             {cards.map((card, index) => {
               if (!card?.text) return null;
               return (

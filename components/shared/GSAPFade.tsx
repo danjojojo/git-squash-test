@@ -1,9 +1,9 @@
 "use client";
 
 import { gsap } from "gsap";
-import { useRef, useLayoutEffect } from "react";
 import { cn } from "@/lib/utils";
 import { useGSAP } from "@gsap/react";
+import { useRef, useLayoutEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { GSAPFadeProps } from "@/types/shared/gsap-fade.types";
 
@@ -25,6 +25,7 @@ export function GSAPFade(props: GSAPFadeProps) {
     disableFade = false,
     triggerOnMount = false,
     className,
+    start = "top 85%",
   } = props;
 
   const offsetY = "offsetY" in props ? (props.offsetY ?? 40) : 40;
@@ -67,7 +68,7 @@ export function GSAPFade(props: GSAPFadeProps) {
           ? undefined
           : {
               trigger: container.current,
-              start: "top 85%",
+              start: start,
               toggleActions: "play none none none",
             },
       });

@@ -1,8 +1,6 @@
 "use client";
 
 import "swiper/css";
-import { A11y } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -10,7 +8,10 @@ import {
   ArrowLineDownIcon,
 } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
+import { A11y } from "swiper/modules";
+import { View } from "@/components/layout/View";
 import { resolveMediaUrl } from "@/lib/url.util";
+import { Swiper, SwiperSlide } from "swiper/react";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { useDownloadFile } from "@/hooks/useDownloadFile";
 import { useResourcesCarousel } from "@/hooks/useResourcesCarousel";
@@ -18,21 +19,19 @@ import type { ResourcesProps } from "@/types/sections/resources.types";
 
 export function Resources({ data }: ResourcesProps) {
   const { resources } = data;
-  const { handleSwiper, handlePrev, handleNext, canGoPrev, canGoNext } =
-    useResourcesCarousel();
-
+  const { handleSwiper, handlePrev, handleNext } = useResourcesCarousel();
   const { downloadFile, isDownloading } = useDownloadFile();
 
   if (!resources?.length) return null;
 
   return (
     <GSAPFade flow="fade-to-top" stagger={0.2} delay={0.1} className="w-full">
-      <div className="mx-auto flex w-full flex-col items-center gap-5 pb-10 pl-4 lg:max-w-[1440px] lg:gap-20 lg:px-10 lg:pt-0 lg:pb-20">
+      <View className="relative z-3 mx-auto flex w-full flex-col items-center gap-5 pb-10 pl-4 lg:gap-20 md:pl-4 lg:px-0 lg:pt-0 lg:pb-20">
         <Swiper
           modules={[A11y]}
           slidesPerView="auto"
           onSwiper={handleSwiper}
-          className="w-full"
+          className="w-full !max-w-[1360px]"
           spaceBetween="20px"
           rewind
         >
@@ -47,7 +46,7 @@ export function Resources({ data }: ResourcesProps) {
                 className="!w-auto last:!pr-4 lg:last:!pr-0"
               >
                 <div
-                  className="group border-light-gray fade-to-top flex h-[361px] w-[269px] cursor-pointer flex-col justify-between border p-6 lg:h-[300px] lg:w-[440px]"
+                  className="group border-light-gray bg-ac-white fade-to-top flex h-[361px] w-[269px] cursor-pointer flex-col justify-between border p-6 lg:h-[300px] lg:w-[440px]"
                   onClick={() => downloadFile(fileUrl)}
                 >
                   <div className="bg-light-blue text-ayala-blue flex size-[88px] items-center justify-center rounded-full">
@@ -82,14 +81,8 @@ export function Resources({ data }: ResourcesProps) {
             <button
               type="button"
               onClick={handlePrev}
-              disabled={!canGoPrev}
               aria-label="Previous resource"
-              className={cn(
-                "flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10",
-                !canGoPrev
-                  ? "border-light-gray text-light-gray"
-                  : "text-ayala-blue border-ayala-blue"
-              )}
+              className="text-ayala-blue border-ayala-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
             >
               <ArrowLeftIcon size={32} weight="thin" aria-hidden />
             </button>
@@ -97,15 +90,13 @@ export function Resources({ data }: ResourcesProps) {
               type="button"
               onClick={handleNext}
               aria-label="Next resource"
-              className={cn(
-                "text-ayala-blue border-ayala-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
-              )}
+              className="text-ayala-blue border-ayala-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
             >
               <ArrowRightIcon size={32} weight="thin" aria-hidden />
             </button>
           </div>
         )}
-      </div>
+      </View>
     </GSAPFade>
   );
 }

@@ -8,22 +8,24 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { resolveMediaUrl } from "@/lib/url.util";
+import { View } from "@/components/layout/View";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
+import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
 import type { SubSolutionsProps } from "@/types/sections/sub-solutions.types";
-import { View } from "@/components/layout/View";
 
 export function SubSolutions({ data }: SubSolutionsProps) {
   const { text, featuredImage, solutions } = data;
 
   return (
-    <View className="mx-auto flex w-full max-w-[1440px] flex-col-reverse lg:flex-row">
+    <View className="relative mx-auto flex w-full flex-col-reverse lg:flex-row">
+      <LeftCurvedLine variant="dark" />
       <Image
         src={resolveMediaUrl(featuredImage?.url)}
         alt={featuredImage?.alternativeText || "Sub Solutions"}
         width={595}
         height={599}
-        className="mt-auto h-full w-full object-cover lg:min-h-[599px] lg:max-w-[595px]"
+        className="mt-auto h-full w-full object-cover lg:min-h-[599px] lg:max-w-[595px] relative z-3"
       />
       <div className="flex flex-col gap-10 px-4 py-10 lg:gap-[58px] lg:py-20 lg:pr-10 lg:pl-14">
         <GSAPFade

@@ -1,10 +1,10 @@
-import { ServiceIndustryHero } from "@/components/client/hero/ServiceIndustryHero";
 import { ImageTextBlock } from "@/components/server/blocks/ImageTextBlock";
-import { StatisticsBlock } from "@/components/server/blocks/StatisticsBlock";
 import { BrandsSection } from "@/components/server/sections/BrandsSection";
-import { CaseStudyFeaturesSection } from "@/components/server/sections/CaseStudyFeaturesSection";
-import { RecirculationSection } from "@/components/server/sections/RecirculationSection";
+import { StatisticsBlock } from "@/components/server/blocks/StatisticsBlock";
 import { ServicesSection } from "@/components/server/sections/ServicesSection";
+import { ServiceIndustryHero } from "@/components/client/hero/ServiceIndustryHero";
+import { RecirculationSection } from "@/components/server/sections/RecirculationSection";
+import { CaseStudyFeaturesSection } from "@/components/server/sections/CaseStudyFeaturesSection";
 import { TestimonialCarouselSection } from "@/components/server/sections/TestimonialCarouselSection";
 import type { IndustryTemplateProps } from "@/types/pages/detail.types";
 

@@ -1,12 +1,13 @@
 "use client";
 
-import { Overline } from "@/components/shared/Overline";
-import { CTA } from "@/components/shared/CTA";
-import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
-import { SecondaryHeroProps } from "@/types/hero/secondary-hero.types";
-import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
-import { GSAPFade } from "@/components/shared/GSAPFade";
 import { cn } from "@/lib/utils";
+import { CTA } from "@/components/shared/CTA";
+import { View } from "@/components/layout/View";
+import { Overline } from "@/components/shared/Overline";
+import { GSAPFade } from "@/components/shared/GSAPFade";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
+import type { SecondaryHeroProps } from "@/types/hero/secondary-hero.types";
 
 export function SecondaryHero(props: SecondaryHeroProps) {
   const { breadcrumbs, overline, title, cta, subtitle, variant } = props;
@@ -31,8 +32,8 @@ export function SecondaryHero(props: SecondaryHeroProps) {
         "border-ac-white w-full border-b pt-[64px] lg:pt-[95px]"
       )}
     >
-      <div className="relative mx-auto w-full">
-        <SecondaryHeroLine />
+      <View className="border-ac-white relative mx-auto w-full">
+        <VerticalLine />
 
         {breadcrumbs && breadcrumbs.length > 0 && (
           <div className="relative z-1 mr-2 border-b border-white lg:mr-0 lg:ml-20">
@@ -72,7 +73,7 @@ export function SecondaryHero(props: SecondaryHeroProps) {
             </div>
           </div>
         </GSAPFade>
-      </div>
+      </View>
     </section>
   );
 }

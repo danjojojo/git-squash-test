@@ -1,12 +1,12 @@
+import { notFound } from "next/navigation";
 import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
-import { ImageTextItemsBlock } from "@/components/server/blocks/ImageTextItemsBlock";
 import { ImageTextBlock } from "@/components/server/blocks/ImageTextBlock";
-import { RedirectionSection } from "@/components/server/sections/RedirectionSection";
-import { TestimonialCarouselSection } from "@/components/server/sections/TestimonialCarouselSection";
 import { VideosSection } from "@/components/server/sections/VideosSection";
 import { JobListingSection } from "@/components/server/careers/JobListingSection";
-import { LandingPageDataProps } from "@/types/pages/landing.types";
-import { notFound } from "next/navigation";
+import { ImageTextItemsBlock } from "@/components/server/blocks/ImageTextItemsBlock";
+import { RedirectionSection } from "@/components/server/sections/RedirectionSection";
+import { TestimonialCarouselSection } from "@/components/server/sections/TestimonialCarouselSection";
+import type { LandingPageDataProps } from "@/types/pages/landing.types";
 
 export function CareersTemplate({ data }: LandingPageDataProps) {
   if (!data || !data.careersContent || data.careersContent?.length === 0)

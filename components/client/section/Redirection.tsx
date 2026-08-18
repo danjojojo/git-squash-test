@@ -5,9 +5,10 @@ import { cn } from "@/lib/utils";
 import { CTA } from "@/components/shared/CTA";
 import { getCtaHref } from "@/lib/route.util";
 import { resolveMediaUrl } from "@/lib/url.util";
+import { View } from "@/components/layout/View";
+import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { RedirectionSectionProps } from "@/types/sections/redirection.types";
-import { GSAPFade } from "@/components/shared/GSAPFade";
 
 export function Redirection({ data }: RedirectionSectionProps) {
   const { text, cta, featuredImage, featuredRedirection } = data;
@@ -53,7 +54,7 @@ export function Redirection({ data }: RedirectionSectionProps) {
         "w-full px-4 py-10 lg:px-10 lg:py-20"
       )}
     >
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-10 lg:flex-row lg:items-start lg:gap-20">
+      <View className="mx-auto flex w-full flex-col justify-between gap-10 lg:flex-row lg:items-start lg:gap-20">
         {/* Left: text block */}
         <GSAPFade
           flow="fade-to-top"
@@ -214,7 +215,7 @@ export function Redirection({ data }: RedirectionSectionProps) {
               )}
           </GSAPFade>
         </div>
-      </div>
+      </View>
     </section>
   );
 }

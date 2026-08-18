@@ -2,29 +2,29 @@
 
 import Image from "next/image";
 import { Credits } from "./Credits";
-import type {
-  FooterClientProps,
-  FooterPageItem,
-  FooterServiceItem,
-} from "@/types/layout/footer.types";
 import { FooterColumn } from "./FooterColumn";
 import { CTA } from "@/components/shared/CTA";
 import { getCtaHref } from "@/lib/route.util";
+import { View } from "@/components/layout/View";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { SocialLinks } from "@/components/shared/SocialLinks";
-import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
+import type {
+  FooterClientProps,
+  FooterPageItem,
+  FooterServiceItem,
+} from "@/types/layout/footer.types";
 
 export function FooterClient({ footer }: FooterClientProps) {
   const { socials } = useGlobal();
 
   return (
     <footer className="bg-dark-blue text-ac-white relative h-full overflow-hidden">
-      <SecondaryHeroLine />
-
-      <div className="px-4 py-[60px] lg:py-15 lg:pr-10 lg:pl-[155px]">
+      <View className="relative mx-auto w-full px-4 py-[60px] lg:py-15 lg:pr-10 lg:pl-[155px]">
+        <VerticalLine />
         <GSAPFade flow="fade-to-top">
           <div className="fade-to-top mb-10 flex max-w-[900px] flex-col gap-6">
             {footer?.text?.overline && <Overline text={footer.text.overline} />}
@@ -61,7 +61,7 @@ export function FooterClient({ footer }: FooterClientProps) {
                   newTab={footer.cta.link.newTab}
                   label={footer.cta.label}
                   variant="secondary"
-                  className="fade-to-top"
+                  className="fade-to-top border-none"
                 />
               </GSAPFade>
             </div>
@@ -111,7 +111,7 @@ export function FooterClient({ footer }: FooterClientProps) {
           termsOfServicePage={footer.termsOfServicePage}
           whistleBlowerPolicyPage={footer.whistleBlowerPolicyPage}
         />
-      </div>
+      </View>
     </footer>
   );
 }

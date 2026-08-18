@@ -1,11 +1,11 @@
+import { notFound } from "next/navigation";
 import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
-import { RedirectionSection } from "@/components/server/sections/RedirectionSection";
-import { LandingPageDataProps } from "@/types/pages/landing.types";
 import { ImageTextBlock } from "@/components/server/blocks/ImageTextBlock";
 import { ExpertiseSection } from "@/components/server/sections/ExpertiseSection";
-import { CaseStudyFeaturesSection } from "@/components/server/sections/CaseStudyFeaturesSection";
 import { ResourcesSection } from "@/components/server/sections/ResourcesSection";
-import { notFound } from "next/navigation";
+import { RedirectionSection } from "@/components/server/sections/RedirectionSection";
+import { CaseStudyFeaturesSection } from "@/components/server/sections/CaseStudyFeaturesSection";
+import type { LandingPageDataProps } from "@/types/pages/landing.types";
 
 export function IndustriesTemplate({ data }: LandingPageDataProps) {
   if (!data || !data.industriesContent || data.industriesContent?.length === 0)

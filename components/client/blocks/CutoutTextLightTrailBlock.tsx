@@ -1,10 +1,11 @@
 "use client";
 
-import { resolveMediaUrl } from "@/lib/url.util";
-import type { CutoutTextLightTrailProps } from "@/types/blocks/cutout-text-light-trail.types";
 import Image from "next/image";
-import { GSAPFade } from "@/components/shared/GSAPFade";
 import { View } from "@/components/layout/View";
+import { resolveMediaUrl } from "@/lib/url.util";
+import { GSAPFade } from "@/components/shared/GSAPFade";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
+import type { CutoutTextLightTrailProps } from "@/types/blocks/cutout-text-light-trail.types";
 
 export function CutoutTextLightTrailBlock({ data }: CutoutTextLightTrailProps) {
   if (!data) return null;
@@ -12,9 +13,14 @@ export function CutoutTextLightTrailBlock({ data }: CutoutTextLightTrailProps) {
   const { cutoutImage, text } = data;
 
   return (
-    <section className="bg-light-blue relative h-full w-full overflow-hidden">
-      <View className="mx-auto flex flex-col-reverse gap-6 pt-10 lg:flex-row lg:pt-20">
-        <GSAPFade flow="fade-to-right" delay={0.2} className="w-full">
+    <section className="bg-light-blue h-full w-full overflow-hidden">
+      <View className="relative mx-auto flex flex-col-reverse gap-6 pt-10 lg:flex-row lg:pt-20">
+        <VerticalLine className="border-deep-blue z-1" hideMobileLine />
+        <GSAPFade
+          flow="fade-to-right"
+          delay={0.2}
+          className="relative z-3 w-full"
+        >
           {cutoutImage?.url && (
             <Image
               src={resolveMediaUrl(cutoutImage.url)}

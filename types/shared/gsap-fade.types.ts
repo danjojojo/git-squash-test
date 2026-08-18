@@ -11,6 +11,7 @@ interface GSAPFadeBaseProps {
   disableFade?: boolean;
   triggerOnMount?: boolean;
   className?: string;
+  start?: string;
 }
 
 interface GSAPFadeVerticalProps extends GSAPFadeBaseProps {

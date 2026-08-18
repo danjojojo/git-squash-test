@@ -1,8 +1,8 @@
+import { notFound } from "next/navigation";
 import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
-import { LandingPageDataProps } from "@/types/pages/landing.types";
 import { VideosSection } from "@/components/server/sections/VideosSection";
 import { StoriesListing } from "@/components/server/stories/StoriesListing";
-import { notFound } from "next/navigation";
+import type { LandingPageDataProps } from "@/types/pages/landing.types";
 
 export function StoriesTemplate({ data }: LandingPageDataProps) {
   if (!data || !data.storiesContent || data.storiesContent?.length === 0)

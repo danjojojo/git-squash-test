@@ -1,16 +1,16 @@
-import { CareersSection } from "@/components/server/sections/CareersSection";
-import { LandingPageDataProps } from "@/types/pages/landing.types";
-import { LogosSection } from "@/components/server/sections/LogosSection";
 import { notFound } from "next/navigation";
 import { PrimaryHero } from "@/components/client/hero/PrimaryHero";
-import { StatisticsBlock } from "@/components/server/blocks/StatisticsBlock";
-import { ServicesSection } from "@/components/server/sections/ServicesSection";
+import { MapSection } from "@/components/server/sections/MapSection";
 import { MoreStories } from "@/components/server/stories/MoreStories";
+import { LogosSection } from "@/components/server/sections/LogosSection";
+import { ReelsSection } from "@/components/server/sections/ReelsSection";
+import { StatisticsBlock } from "@/components/server/blocks/StatisticsBlock";
+import { CareersSection } from "@/components/server/sections/CareersSection";
+import { ServicesSection } from "@/components/server/sections/ServicesSection";
 import { IndustriesSection } from "@/components/server/sections/IndustriesSection";
 import { FeaturedStoriesSection } from "@/components/server/sections/FeaturedStoriesSection";
 import { CutoutTextLightTrailBlock } from "@/components/client/blocks/CutoutTextLightTrailBlock";
-import { ReelsSection } from "@/components/server/sections/ReelsSection";
-import { MapSection } from "@/components/server/sections/MapSection";
+import type { LandingPageDataProps } from "@/types/pages/landing.types";
 
 export function HomeTemplate({ data }: LandingPageDataProps) {
   if (!data || !data.homeContent || data.homeContent?.length === 0)
@@ -34,12 +34,18 @@ export function HomeTemplate({ data }: LandingPageDataProps) {
                 bgVariant="blue"
               />
             );
+          case "ComponentBlockStatistics":
+            return (
+              <StatisticsBlock
+                key={index}
+                data={section}
+                enableLightTrail={true}
+              />
+            );
           case "ComponentBlockCutoutTextLightTrail":
             return <CutoutTextLightTrailBlock key={index} data={section} />;
           case "ComponentSectionFeaturedStories":
             return <FeaturedStoriesSection key={index} data={section} />;
-          case "ComponentBlockStatistics":
-            return <StatisticsBlock key={index} data={section} />;
           case "ComponentSectionIndustries":
             return <IndustriesSection key={index} data={section} />;
           case "ComponentStoriesMoreStories":

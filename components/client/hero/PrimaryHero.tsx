@@ -17,7 +17,7 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
 
   const ctaHref = getCtaHref(cta);
   return (
-    <section className="relative flex max-h-[810px] min-h-screen w-full flex-col overflow-hidden lg:min-h-full">
+    <section className="relative flex max-h-[811px] min-h-screen w-full flex-col overflow-hidden lg:min-h-full">
       {backgroundMedia?.mime.startsWith("image") && backgroundMedia?.url && (
         <Image
           src={resolveMediaUrl(backgroundMedia.url)}
@@ -42,7 +42,7 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
         flow="fade-to-top"
         delay={1}
         stagger={0.1}
-        className="relative mx-auto flex max-h-[810px] min-h-screen w-full max-w-[1536px] flex-col justify-between gap-10 pt-[80px] lg:h-full lg:gap-[45px] lg:pt-[140px]"
+        className="fade-to-top relative mx-auto flex max-h-[811px] min-h-screen w-full max-w-[1440px] flex-col justify-between gap-10 pt-[80px] lg:h-full lg:gap-[45px] lg:pt-[140px]"
       >
         <div className="flex flex-col gap-10 px-4 lg:px-10">
           <h1 className="text-ac-white lg:desktop-heading-l mobile-heading-l fade-to-top">
@@ -81,8 +81,8 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
             </div>
           </div>
         </div>
-        <div className="relative flex h-[120px] flex-row gap-y-[35px] px-4 lg:flex-1 lg:flex-col lg:px-10">
-          <p className="text-ac-white universal-body-l fade-to-top pb-[35px] text-left lg:mx-auto lg:max-w-[209px] lg:pb-0 lg:text-center">
+        <div className="relative flex h-[100px] w-full flex-row gap-y-[35px] pl-4 lg:flex-1 lg:flex-col lg:px-10">
+          <p className="text-ac-white universal-body-l fade-to-top max-w-[250px] pb-[35px] text-left lg:mx-auto lg:max-w-[209px] lg:pb-0 lg:text-center">
             {text?.tagline}
           </p>
           <PrimaryHeroLine className="fade-to-top flex-1" />

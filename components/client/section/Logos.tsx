@@ -6,19 +6,19 @@ import { View } from "@/components/layout/View";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { LogosProps } from "@/types/sections/logos.types";
-import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
 
 export function Logos({ data }: LogosProps) {
   const { text, brands } = data;
 
   return (
     <section className="bg-ac-white relative w-full overflow-hidden">
-      <SecondaryHeroLine className="border-deep-blue" />
       <View className="relative z-3 mx-auto flex flex-col items-center gap-11 px-4 py-16 lg:py-20">
+        <VerticalLine className="border-deep-blue" />
         <GSAPFade flow="fade-to-top">
           {text && (
-            <div className="fade-to-top flex flex-col items-center gap-6 text-center lg:max-w-[900px]">
+            <div className="fade-to-top relative z-3 flex flex-col items-center gap-6 text-center lg:max-w-[900px]">
               <Overline text={text.overline} variant="dark" />
               <h2 className="mobile-heading-m lg:desktop-heading-m text-deep-blue">
                 {text.title}
@@ -28,7 +28,7 @@ export function Logos({ data }: LogosProps) {
         </GSAPFade>
 
         <GSAPFade flow="fade-to-top" stagger={0.1} delay={0.5}>
-          <div className="flex w-full flex-wrap justify-center gap-5 gap-y-14">
+          <div className="relative z-3 flex w-full flex-wrap justify-center gap-5 gap-y-14 max-w-[1280px]">
             {brands.map((brand, index) => {
               if (!brand?.logo?.url) return null;
               return (

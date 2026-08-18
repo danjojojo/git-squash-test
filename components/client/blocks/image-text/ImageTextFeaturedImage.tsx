@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { CTA } from "@/components/shared/CTA";
+import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { resolveMediaUrl, resolveLinkUrl } from "@/lib/url.util";
@@ -28,10 +29,10 @@ export function ImageTextFeaturedImage({ data }: ImageTextSectionProps) {
         "w-full border-none px-4 py-10 lg:px-10 lg:py-20"
       )}
     >
-      <div
+      <View
         className={cn(
           imageFirst ? "lg:flex-row" : "lg:flex-row-reverse",
-          "mx-auto flex max-w-[1440px] flex-col gap-5 lg:items-center"
+          "mx-auto flex flex-col gap-5 lg:items-center"
         )}
       >
         {/* Image — always first on mobile via CSS order */}
@@ -93,7 +94,7 @@ export function ImageTextFeaturedImage({ data }: ImageTextSectionProps) {
             </div>
           )}
         </GSAPFade>
-      </div>
+      </View>
     </section>
   );
 }

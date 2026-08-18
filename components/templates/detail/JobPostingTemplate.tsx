@@ -1,7 +1,7 @@
 import { JobPostingHero } from "@/components/client/hero/JobPostingHero";
-import { RequirementsSection } from "@/components/server/careers/RequirementsSection";
-import { ApplicationSection } from "@/components/server/careers/ApplicationSection";
 import { JobListingSection } from "@/components/server/careers/JobListingSection";
+import { ApplicationSection } from "@/components/server/careers/ApplicationSection";
+import { RequirementsSection } from "@/components/server/careers/RequirementsSection";
 import type { JobPostingTemplateProps } from "@/types/pages/detail.types";
 
 export function JobPostingTemplate({

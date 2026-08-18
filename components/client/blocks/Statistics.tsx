@@ -1,10 +1,14 @@
 "use client";
+
+import { cn } from "@/lib/utils";
 import { View } from "@/components/layout/View";
-import { AnimatedNumber } from "@/components/shared/AnimatedNumber";
 import { GSAPFade } from "@/components/shared/GSAPFade";
+import { MiddleLine } from "@/lib/lines/middle-line.util";
+import { AnimatedNumber } from "@/components/shared/AnimatedNumber";
 import type { StatisticsProps } from "@/types/blocks/statistics.types";
 
-export function Statistics({ statistics }: Partial<StatisticsProps["data"]>) {
+export function Statistics({ data, enableLightTrail }: StatisticsProps) {
+  const { statistics } = data;
   return (
     <GSAPFade
       flow="fade-to-top"
@@ -12,14 +16,21 @@ export function Statistics({ statistics }: Partial<StatisticsProps["data"]>) {
       stagger={0.2}
       disableFade
       offsetY={200}
+      className="relative flex w-full justify-center"
     >
-      <View className="fade-to-top mx-auto flex flex-col flex-wrap lg:flex-row">
+      {enableLightTrail && <MiddleLine className="h-full" />}
+      <View
+        className={cn(
+          "fade-to-top grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4",
+          enableLightTrail ? "mr-2 lg:mr-0" : ""
+        )}
+      >
         {statistics &&
           statistics.length > 0 &&
           statistics.map((stat, index) => {
             return (
               <div
-                className="border-ac-white/75 fade-to-top flex h-[210px] w-full flex-col gap-4 border px-4 pb-6 lg:h-[400px] lg:min-w-[360px] lg:flex-1 lg:px-6"
+                className="border-ac-white/75 fade-to-top flex h-[210px] flex-col gap-4 border px-4 pb-6 lg:h-[400px] lg:px-6"
                 key={index}
               >
                 <div className="mt-auto flex flex-row lg:mt-0 lg:pt-[120px]">

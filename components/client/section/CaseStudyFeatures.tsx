@@ -23,7 +23,7 @@ export function CaseStudyFeatures({ data, variant }: CaseStudyFeaturesProps) {
     <View
       className={cn(
         textCentered ? "lg:items-center" : "lg:items-start",
-        "mx-auto flex max-w-[1440px] flex-col gap-[42px] px-4 py-10 lg:px-10 lg:py-20"
+        "mx-auto flex flex-col gap-[42px] px-4 py-10 lg:px-10 lg:py-20"
       )}
     >
       <GSAPFade
@@ -44,8 +44,12 @@ export function CaseStudyFeatures({ data, variant }: CaseStudyFeaturesProps) {
       </GSAPFade>
       <div className="flex flex-col gap-5 lg:flex-row">
         {bigCard && (
-          <GSAPFade flow="fade-to-top" delay={0.3}>
-            <div className="fade-to-top border-light-gray relative flex w-full flex-col border lg:max-w-[670px]">
+          <GSAPFade
+            flow="fade-to-top"
+            delay={0.3}
+            className="border-light-gray w-full border lg:max-w-[670px]"
+          >
+            <div className="fade-to-top relative flex h-full flex-col">
               {bigCard?.featuredImage?.url && (
                 <Image
                   src={resolveMediaUrl(bigCard?.featuredImage?.url)}
@@ -55,7 +59,7 @@ export function CaseStudyFeatures({ data, variant }: CaseStudyFeaturesProps) {
                   className="object-cover"
                 />
               )}
-              <div className="flex h-full flex-col justify-between gap-5 p-4 lg:px-6 lg:pt-5 lg:pb-6">
+              <div className="flex flex-1 flex-col justify-between gap-5 p-4 lg:px-6 lg:pt-5 lg:pb-6">
                 <div className="flex flex-col gap-2 lg:gap-4">
                   <Overline text={bigCard?.category?.name} variant="dark" />
                   <h2 className="lg:desktop-heading-xxs mobile-heading-xxs text-deep-blue line-clamp-4">

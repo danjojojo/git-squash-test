@@ -1,5 +1,9 @@
-import { GalleryMarquee } from "@/components/shared/GalleryMarquee";
+"use client";
+
+import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
+import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
+import { GalleryMarquee } from "@/components/shared/GalleryMarquee";
 import type { GalleryMarqueeProps } from "@/types/blocks/gallery-marquee.types";
 
 export function GalleryMarqueeBlock({ data }: GalleryMarqueeProps) {
@@ -7,16 +11,17 @@ export function GalleryMarqueeBlock({ data }: GalleryMarqueeProps) {
 
   const { text, gallery } = data;
   return (
-    <section className="bg-ayala-blue w-full">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-center pt-10 lg:px-10 lg:pt-20">
-        <div className="flex flex-col items-center justify-center gap-6 px-4">
+    <section className="bg-ayala-blue relative w-full overflow-hidden">
+      <View className="relative mx-auto flex w-full flex-col items-center justify-center pt-10 lg:pt-20">
+        <LeftCurvedLine />
+        <div className="flex flex-col items-center justify-center gap-6 px-4 relative z-3">
           <Overline text={text?.overline} />
           <h2 className="lg:desktop-heading-m mobile-heading-m text-ac-white max-w-[900px] text-center">
             {text?.title}
           </h2>
         </div>
         <GalleryMarquee slides={gallery} />
-      </div>
+      </View>
     </section>
   );
 }

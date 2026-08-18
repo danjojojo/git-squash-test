@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { View } from "@/components/layout/View";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import type { MegaMenuProps } from "../../../types/layout/header.types";
@@ -14,8 +15,8 @@ export function MegaMenu({
   const parentSlug = megaMenuPage?.slug ?? "";
 
   return (
-    <div
-      className="border-light-gray bg-ac-white hidden h-full flex-col items-start gap-5 border-t px-10 py-10 lg:flex"
+    <View
+      className="border-light-gray bg-ac-white mx-auto hidden h-full w-full flex-col items-start gap-5 border-t px-10 py-10 transition-colors lg:flex"
       data-lenis-prevent
     >
       {megaMenuPage && (
@@ -34,7 +35,7 @@ export function MegaMenu({
       )}
 
       <GSAPFade
-        flow="fade-to-top"
+        flow="fade-to-bottom"
         className="custom-scrollbar grid max-h-[332px] w-full grid-cols-3 content-start overflow-y-auto"
         stagger={0.01}
       >
@@ -43,7 +44,7 @@ export function MegaMenu({
             key={item.slug}
             href={`/${parentSlug}/${item.slug}`}
             onClick={onClose}
-            className="bg-ac-white group focus-visible:ring-ayala-blue fade-to-top flex w-full justify-between gap-4 p-4 transition-colors duration-150 outline-none hover:bg-[#f5f7ff] focus-visible:ring-2 focus-visible:ring-inset"
+            className="bg-ac-white group focus-visible:ring-ayala-blue fade-to-bottom flex w-full justify-between gap-4 p-4 transition-colors duration-150 outline-none hover:bg-[#f5f7ff] focus-visible:ring-2 focus-visible:ring-inset"
           >
             <span className="desktop-label-m text-deep-blue line-clamp-2 min-w-0">
               {item.title}
@@ -54,6 +55,6 @@ export function MegaMenu({
           </Link>
         ))}
       </GSAPFade>
-    </div>
+    </View>
   );
 }

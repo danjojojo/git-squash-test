@@ -6,8 +6,9 @@ import { View } from "@/components/layout/View";
 import { OfficerCard } from "../officers/OfficerCard";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
+import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
 import type { OfficersProps } from "@/types/sections/officers.types";
-import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 
 export function Officers({ data }: OfficersProps) {
   const { text, cta, officers } = data;
@@ -15,10 +16,10 @@ export function Officers({ data }: OfficersProps) {
 
   return (
     <section className="bg-ayala-blue relative w-full overflow-hidden">
-      <SecondaryHeroLine />
-      <View className="relative z-3 mx-auto flex !max-w-[1440px] flex-col items-center gap-20 px-4 py-16 lg:py-20">
+      <View className="relative z-3 mx-auto flex flex-col items-center gap-20 px-4 py-16 lg:py-20">
+        <LeftCurvedLine />
         <GSAPFade flow="fade-to-top">
-          <div className="fade-to-top flex flex-col items-center gap-6 text-center">
+          <div className="fade-to-top relative z-3 flex flex-col items-center gap-6 text-center">
             {text && (
               <>
                 <Overline text={text.overline} variant="light" />
@@ -42,7 +43,7 @@ export function Officers({ data }: OfficersProps) {
 
         <GSAPFade flow="fade-to-top" stagger={0.3}>
           {officers && officers.length > 0 && (
-            <div className="flex w-full flex-wrap justify-center gap-5">
+            <div className="relative z-3 flex w-full flex-wrap justify-center gap-5">
               {officers.map((officer, index) => {
                 if (!officer) return null;
                 return (

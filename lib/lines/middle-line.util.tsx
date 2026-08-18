@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { useScrollLine } from "@/hooks/useScrollLine";
 import type { LineProps } from "@/types/utils/lines.types";
 
-export function SecondaryHeroLine({
+export function MiddleLine({
   className = "border-ac-white",
 }: LineProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -15,14 +15,14 @@ export function SecondaryHeroLine({
     <div ref={sectionRef}>
       <div
         ref={desktopLineRef}
-        className={`${className} relative z-3 ml-20 hidden h-full w-0 border-r lg:absolute lg:block`}
+        className={`${className} relative left-1/2 z-1 hidden h-full w-0 -translate-x-1/2 border-x lg:absolute lg:block`}
       >
         <div
           ref={desktopGlowRef}
           aria-hidden
           className="pointer-events-none absolute inset-0 w-[3px] -translate-x-1/2"
           style={{
-            background: "linear-gradient(to bottom, #FF7B00, #FFA700)",
+            background: "#FFA700",
             boxShadow: "0 4px 15px 2px rgba(255, 217, 102, 0.5)",
           }}
         />
@@ -37,7 +37,7 @@ export function SecondaryHeroLine({
           aria-hidden
           className="pointer-events-none absolute inset-0 w-[3px] -translate-x-1/2"
           style={{
-            background: "linear-gradient(to bottom, #FF7B00, #FFA700)",
+            background: "#FFA700",
             boxShadow: "0 4px 15px 2px rgba(255, 217, 102, 0.5)",
           }}
         />

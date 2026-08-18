@@ -4,7 +4,6 @@ import "swiper/css";
 import { A11y } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { cn } from "@/lib/utils";
 import { useReels } from "@/hooks/useReels";
 import { View } from "@/components/layout/View";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -15,6 +14,7 @@ import { ReelModal } from "@/components/client/reels/ReelModal";
 import { ReelSlide } from "@/components/client/reels/ReelSlide";
 import type { ReelsClientProps } from "@/types/sections/reels.types";
 import { PlatformTabs } from "@/components/client/reels/PlatformTabs";
+import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
 
 export function Reels({ text, reels }: ReelsClientProps) {
   const {
@@ -27,8 +27,6 @@ export function Reels({ text, reels }: ReelsClientProps) {
     handleSlideChange,
     handlePlayClick,
     activeReels,
-    canGoPrev,
-    canGoNext,
     handleCloseModal,
   } = useReels({
     reels,
@@ -36,9 +34,10 @@ export function Reels({ text, reels }: ReelsClientProps) {
 
   return (
     <>
-      <section className="bg-ayala-blue relative w-full overflow-hidden py-16 lg:py-24">
+      <section className="bg-ayala-blue relative w-full overflow-hidden">
         {/* Max width is 1440px intentionally to show 4 slides */}
-        <View className="mx-auto flex w-full !max-w-[1440px] flex-col items-center justify-center gap-10 pl-4 lg:gap-16 lg:px-10">
+        <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-10 py-16 pl-4 lg:gap-16 lg:px-0 lg:py-24">
+          <LeftCurvedLine />
           {/* Header */}
           <GSAPFade flow="fade-to-top">
             <div className="fade-to-top flex flex-col items-center gap-6 pr-4 lg:px-0">
@@ -60,10 +59,11 @@ export function Reels({ text, reels }: ReelsClientProps) {
               <Swiper
                 modules={[A11y]}
                 slidesPerView="auto"
-                spaceBetween={20}
-                className="!w-full"
+                spaceBetween="20px"
+                className="!w-full max-w-[1360px]"
                 onSwiper={handleSwiper}
                 onSlideChange={handleSlideChange}
+                rewind
               >
                 {activeReels.map((reel, index) => {
                   if (!reel) return null;
@@ -91,28 +91,16 @@ export function Reels({ text, reels }: ReelsClientProps) {
               <button
                 type="button"
                 onClick={handlePrev}
-                disabled={!canGoPrev}
                 aria-label="Previous reel"
-                className={cn(
-                  "flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10",
-                  !canGoPrev
-                    ? "border-light-gray text-light-gray"
-                    : "text-ac-white border-ac-white"
-                )}
+                className="text-ac-white border-ac-white flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
               >
                 <ArrowLeft size={32} strokeWidth={1} aria-hidden />
               </button>
               <button
                 type="button"
                 onClick={handleNext}
-                disabled={!canGoNext}
                 aria-label="Next reel"
-                className={cn(
-                  "flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10",
-                  !canGoNext
-                    ? "border-light-gray text-light-gray"
-                    : "text-ac-white border-ac-white"
-                )}
+                className="text-ac-white border-ac-white flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
               >
                 <ArrowRight size={32} strokeWidth={1} aria-hidden />
               </button>

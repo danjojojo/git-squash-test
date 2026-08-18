@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { View } from "@/components/layout/View";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { ArticleTitleParagraphImageSectionProps } from "@/types/article/article-title-paragraph-image.types";
 
@@ -10,10 +12,11 @@ export function ArticleTitleParagraphImage({
 
   return (
     <section className="w-full bg-white px-4 py-6 lg:px-0">
-      <div
-        className={`mx-auto flex w-full max-w-[1440px] flex-col items-start gap-10 lg:flex-row lg:items-center lg:gap-10 ${
+      <View
+        className={cn(
+          "mx-auto flex w-full flex-col items-start gap-10 lg:flex-row lg:items-center lg:gap-10",
           isRight ? "lg:flex-row-reverse" : ""
-        }`}
+        )}
       >
         {/* Media */}
         <div className="relative h-[375px] w-full shrink-0 lg:h-[543px] lg:flex-1">
@@ -33,7 +36,7 @@ export function ArticleTitleParagraphImage({
           </h2>
           <p className="universal-body-l text-charcoal-gray">{paragraph}</p>
         </div>
-      </div>
+      </View>
     </section>
   );
 }

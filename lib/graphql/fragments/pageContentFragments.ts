@@ -86,6 +86,9 @@ export const ABOUT_US_PAGE_CONTENT = gql`
     ... on ComponentSectionCareers {
       ...CareersFragment
     }
+    ... on ComponentSectionMap {
+      ...MapFragment
+    }
   }
   ${HERO.SECONDARY_HERO_FRAGMENT}
   ${BLOCK.FIXED_IMAGE_TEXT_FRAGMENT}
@@ -94,6 +97,7 @@ export const ABOUT_US_PAGE_CONTENT = gql`
   ${SECTION.LOGOS_FRAGMENT}
   ${SECTION.OFFICERS_FRAGMENT}
   ${SECTION.CAREERS_FRAGMENT}
+  ${SECTION.MAP_FRAGMENT}
 `;
 
 export const STORIES_PAGE_CONTENT = gql`

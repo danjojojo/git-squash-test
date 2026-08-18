@@ -1,13 +1,14 @@
+import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
-import type { OfficesProps } from "@/types/sections/offices.types";
-import { CopyPhoneButton } from "@/components/client/contact-us/CopyPhoneButton";
 import { GSAPFade } from "@/components/shared/GSAPFade";
+import { CopyPhoneButton } from "@/components/client/contact-us/CopyPhoneButton";
+import type { OfficesProps } from "@/types/sections/offices.types";
 
 export function Offices({ data }: OfficesProps) {
   const { text, offices } = data;
 
   return (
-    <div className="mx-auto flex max-w-[1536px] flex-col items-center gap-16">
+    <View className="mx-auto flex flex-col items-center gap-16 px-4 py-10 lg:px-0 lg:py-20">
       {text && (
         <GSAPFade
           flow="fade-to-top"
@@ -57,6 +58,6 @@ export function Offices({ data }: OfficesProps) {
           })}
         </GSAPFade>
       )}
-    </div>
+    </View>
   );
 }

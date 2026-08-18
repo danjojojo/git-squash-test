@@ -7,7 +7,6 @@ export const CREATE_CONTACT_US = gql`
       emailAddress
       mobileNumber
       linkedInProfile
-      serviceOfInterest
       message
     }
   }

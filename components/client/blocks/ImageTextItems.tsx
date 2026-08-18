@@ -2,25 +2,26 @@
 
 import Image from "next/image";
 import { IconShape } from "@/lib/icons.util";
+import { View } from "@/components/layout/View";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
-import { ImageTextItemsSectionProps } from "@/types/blocks/image-text-items.types";
+import type { ImageTextItemsSectionProps } from "@/types/blocks/image-text-items.types";
 
 export function ImageTextItems({ data }: ImageTextItemsSectionProps) {
   const { text, featuredImage, items } = data;
   return (
-    <div className="flex flex-col lg:flex-row">
+    <View className="mx-auto flex flex-col lg:flex-row">
       {/* Featured image */}
       <GSAPFade
         flow="fade-to-top"
-        className="relative aspect-[3/4] w-full lg:aspect-auto lg:min-h-[600px] lg:w-[45%] lg:shrink-0"
+        className="relative h-[375px] w-full lg:aspect-auto lg:h-auto lg:w-1/2 lg:shrink-0"
       >
         <Image
           src={resolveMediaUrl(featuredImage.url)}
           alt={featuredImage.alternativeText ?? ""}
           fill
-          className="fade-to-top object-cover"
+          className="fade-to-top object-cover h-full"
           sizes="(max-width: 1024px) 100vw, 45vw"
         />
       </GSAPFade>
@@ -47,7 +48,7 @@ export function ImageTextItems({ data }: ImageTextItemsSectionProps) {
         <GSAPFade flow="fade-to-top" stagger={0.2}>
           {items && items.length > 0 && (
             <ul className="flex flex-col">
-              {items.map((item, index) => {
+              {items.map((item) => {
                 if (!item) return null;
                 return (
                   <li
@@ -55,7 +56,7 @@ export function ImageTextItems({ data }: ImageTextItemsSectionProps) {
                     className="fade-to-top border-t-extra-light-gray border-t-1"
                   >
                     <div className="flex items-start gap-4 py-6">
-                      <div className="bg-ayala-blue flex size-10 shrink-0 items-center justify-center rounded-full p-2">
+                      <div className="bg-ayala-blue text-ac-white flex size-10 shrink-0 items-center justify-center rounded-full p-2">
                         <IconShape icon={item.icon} />
                       </div>
 
@@ -77,6 +78,6 @@ export function ImageTextItems({ data }: ImageTextItemsSectionProps) {
           )}
         </GSAPFade>
       </div>
-    </div>
+    </View>
   );
 }

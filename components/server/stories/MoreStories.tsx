@@ -1,6 +1,6 @@
-import { MoreStoriesProps, Stories } from "@/types/stories/more-stories.types";
 import { getStoriesListing } from "@/services/stories.service";
 import { MoreStoriesClient } from "@/components/client/stories/MoreStoriesClient";
+import type { MoreStoriesProps, Stories } from "@/types/stories/more-stories.types";
 
 export async function MoreStories({ data, slug }: MoreStoriesProps) {
   if (!data) return null;
@@ -17,7 +17,7 @@ export async function MoreStories({ data, slug }: MoreStoriesProps) {
   }
 
   return (
-    <section className="bg-ac-white w-full">
+    <section className="bg-ac-white w-full overflow-hidden">
       <MoreStoriesClient
         stories={stories}
         openLinkInNewTab={openLinkInNewTab}

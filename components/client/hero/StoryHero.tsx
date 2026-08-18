@@ -6,7 +6,7 @@ import { displayDate } from "@/lib/timezone.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
-import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { SecondaryHeroProps } from "@/types/hero/secondary-hero.types";
 
 export function StoryHero(props: SecondaryHeroProps) {
@@ -15,7 +15,7 @@ export function StoryHero(props: SecondaryHeroProps) {
   return (
     <section className="bg-ayala-blue border-ac-white relative w-full border-b pt-[64px] lg:pt-[95px]">
       <div className="relative mx-auto w-full">
-        <SecondaryHeroLine />
+        <VerticalLine />
 
         {breadcrumbs && breadcrumbs.length > 0 && (
           <div className="relative z-1 mr-2 border-b border-white lg:mr-0 lg:ml-20">

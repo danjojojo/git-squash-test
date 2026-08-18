@@ -1,29 +1,24 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowRightIcon,
   ArrowLeftIcon,
   CaretDownIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
-import type {
-  MobileMenuProps,
-  MegaMenuType,
-  NavCta,
-} from "../../../types/layout/header.types";
 import { CTA } from "@/components/shared/CTA";
+import { resolveLinkUrl } from "@/lib/url.util";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { useLockScroll } from "@/hooks/useLockScroll";
 import { GSAPFade } from "@/components/shared/GSAPFade";
-
-function resolveCmsLinkHref(link: NavCta["link"]): string {
-  if (link.redirectionType === "Page" && link.page?.slug)
-    return `/${link.page.slug}`;
-  return link.url ?? "#";
-}
+import { useGlobal } from "@/contexts/global.context";
+import type {
+  MobileMenuProps,
+  MegaMenuType,
+} from "../../../types/layout/header.types";
 
 export function MobileMenu({
   header,
@@ -35,6 +30,7 @@ export function MobileMenu({
   onClose,
   pathname,
 }: MobileMenuProps) {
+  const { siteSettings } = useGlobal();
   // Lock body scroll when menu is open
   useLockScroll(true);
 
@@ -47,7 +43,7 @@ export function MobileMenu({
       )
     : null;
 
-  const ctaHref = header.cta ? resolveCmsLinkHref(header.cta.link) : "#";
+  const ctaHref = header.cta ? resolveLinkUrl(header.cta.link) : "#";
 
   return (
     <div
@@ -177,7 +173,7 @@ export function MobileMenu({
               return (
                 <Link
                   key={page.slug}
-                  href={`/${page.slug}`}
+                  href={`/${siteSettings?.homepage?.slug === page.slug ? "/" : page.slug}`}
                   onClick={onClose}
                   className={cn(
                     "universal-button-l focus-visible:ring-ayala-blue fade-to-top flex items-center px-4 py-4 capitalize outline-none focus-visible:ring-2 focus-visible:ring-inset",

@@ -2,19 +2,22 @@
 
 import Image from "next/image";
 import { resolveMediaUrl } from "@/lib/url.util";
+import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
-import type { AccreditationProps } from "@/types/sections/accreditation.types";
 import { GSAPFade } from "@/components/shared/GSAPFade";
+import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
+import type { AccreditationProps } from "@/types/sections/accreditation.types";
 
 export function Accreditation({ data }: AccreditationProps) {
   const { text, certifications } = data;
 
   return (
-    <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-center gap-16 px-4 py-10 lg:px-10 lg:py-20">
+    <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-16 px-4 py-10 lg:px-0 lg:py-20">
+      <LeftCurvedLine />
       <GSAPFade
         flow="fade-to-top"
         stagger={0.2}
-        className="flex w-full flex-col items-center justify-center gap-6"
+        className="relative z-3 flex w-full flex-col items-center justify-center gap-6"
       >
         <Overline text={text?.overline} className="fade-to-top" />
         <h2 className="lg:desktop-heading-m mobile-heading-m fade-to-top w-full max-w-[900px] text-center">
@@ -28,11 +31,11 @@ export function Accreditation({ data }: AccreditationProps) {
         <GSAPFade
           flow="fade-to-top"
           stagger={0.3}
-          className="flex h-full flex-row flex-wrap items-center justify-center"
+          className="relative z-3 flex h-full flex-row flex-wrap items-center justify-center"
         >
           {certifications.map((certification, index) => (
             <div
-              className="border-ac-white/75 fade-to-top flex h-full w-full flex-col gap-6 border p-4 lg:w-[453px] lg:p-10 lg:not-last:border-r-0"
+              className="border-ac-white/75 fade-to-top bg-ayala-blue flex h-full w-full flex-col gap-6 border p-4 lg:w-[453px] lg:p-10 lg:not-last:border-r-0"
               key={index}
             >
               {certification?.logo?.url && (
@@ -56,6 +59,6 @@ export function Accreditation({ data }: AccreditationProps) {
           ))}
         </GSAPFade>
       )}
-    </div>
+    </View>
   );
 }

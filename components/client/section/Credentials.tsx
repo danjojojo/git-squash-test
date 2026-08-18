@@ -4,7 +4,7 @@ import Image from "next/image";
 import { View } from "@/components/layout/View";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
-import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { CredentialsProps } from "@/types/sections/credentials.types";
 
 export function Credentials({ data }: CredentialsProps) {
@@ -16,9 +16,9 @@ export function Credentials({ data }: CredentialsProps) {
 
   return (
     <section className="bg-ayala-blue relative w-full overflow-hidden">
-      <SecondaryHeroLine />
       <GSAPFade flow="fade-to-top" stagger={0.2}>
         <View className="relative mx-auto flex flex-col items-center gap-10 px-4 py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:py-20 lg:pr-10 lg:pl-15">
+          <VerticalLine />
           {/* Text Block */}
           {text && (
             <div className="fade-to-top flex flex-col items-center gap-6 text-center lg:max-w-[55%] lg:items-start lg:pl-10 lg:text-left">

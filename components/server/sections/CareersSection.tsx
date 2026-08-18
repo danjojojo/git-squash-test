@@ -5,7 +5,7 @@ export function CareersSection({ data }: CareersProps) {
   if (!data) return null;
 
   return (
-    <section className="bg-light-blue relative w-full overflow-hidden px-4 pt-10 lg:px-10 lg:pt-20">
+    <section className="bg-light-blue w-full overflow-hidden">
       <Careers data={data} />
     </section>
   );

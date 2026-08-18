@@ -13,7 +13,7 @@ export function ServicesSection({
     <section
       className={cn(
         bgVariant === "sky-blue" ? "bg-light-blue" : "bg-ayala-blue",
-        "w-full"
+        "w-full overflow-hidden"
       )}
     >
       <Services data={data} showOverline={showOverline} bgVariant={bgVariant} />

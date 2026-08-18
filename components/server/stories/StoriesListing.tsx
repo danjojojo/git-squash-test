@@ -4,6 +4,7 @@ import {
   getStoriesTypes,
 } from "@/services/stories.service";
 import { isMobile } from "@/lib/ssr.util";
+import { View } from "@/components/layout/View";
 import { FeaturedStory } from "../../client/stories/FeaturedStory";
 import { StoriesListingClient } from "@/components/client/stories/StoriesListingClient";
 import type { StoriesListingServerProps } from "@/types/stories/stories-listing.types";
@@ -31,7 +32,7 @@ export async function StoriesListing({ data }: StoriesListingServerProps) {
 
   return (
     <section className="bg-ac-white">
-      <div className="relative mx-auto flex max-w-[1440px] flex-col gap-10 px-4 py-10 lg:gap-16 lg:px-10 lg:py-20">
+      <View className="relative mx-auto flex flex-col gap-10 px-4 py-10 lg:gap-16 lg:px-10 lg:py-20">
         <FeaturedStory data={data.featuredStory} />
         <StoriesListingClient
           initialStories={stories}
@@ -41,7 +42,7 @@ export async function StoriesListing({ data }: StoriesListingServerProps) {
           openLinkInNewTab={openLinkInNewTab}
           isMobile={mobile}
         />
-      </div>
+      </View>
     </section>
   );
 }

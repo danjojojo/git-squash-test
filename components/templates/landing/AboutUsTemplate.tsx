@@ -1,12 +1,13 @@
+import { notFound } from "next/navigation";
+import { MapSection } from "@/components/server/sections/MapSection";
 import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
-import { BenefitsSection } from "@/components/server/sections/BenefitsSection";
+import { LogosSection } from "@/components/server/sections/LogosSection";
 import { CareersSection } from "@/components/server/sections/CareersSection";
+import { OfficersSection } from "@/components/server/sections/OfficersSection";
+import { BenefitsSection } from "@/components/server/sections/BenefitsSection";
 import { CredentialsSection } from "@/components/server/sections/CredentialsSection";
 import { FixedImageTextBlock } from "@/components/server/blocks/FixedImageTextBlock";
-import { LandingPageDataProps } from "@/types/pages/landing.types";
-import { LogosSection } from "@/components/server/sections/LogosSection";
-import { OfficersSection } from "@/components/server/sections/OfficersSection";
-import { notFound } from "next/navigation";
+import type { LandingPageDataProps } from "@/types/pages/landing.types";
 
 export function AboutUsTemplate({ data }: LandingPageDataProps) {
   if (!data || !data.aboutUsContent || data.aboutUsContent?.length === 0)
@@ -40,6 +41,8 @@ export function AboutUsTemplate({ data }: LandingPageDataProps) {
             return <OfficersSection key={index} data={section} />;
           case "ComponentSectionCareers":
             return <CareersSection key={index} data={section} />;
+          case "ComponentSectionMap":
+            return <MapSection key={index} data={section} />;
           default:
             return null;
         }

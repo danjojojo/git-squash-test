@@ -5,7 +5,7 @@ export function SubSolutionsSection({ data }: SubSolutionsProps) {
   if (!data) return null;
 
   return (
-    <section className="bg-ac-white w-full">
+    <section className="bg-ac-white w-full overflow-hidden">
       <SubSolutions data={data} />
     </section>
   );

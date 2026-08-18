@@ -5,7 +5,7 @@ export function ImageTextItemsBlock({ data }: ImageTextItemsSectionProps) {
   if (!data) return null;
 
   return (
-    <section className="bg-ac-white w-full">
+    <section className="bg-ac-white w-full overflow-hidden">
       <ImageTextItems data={data} />
     </section>
   );

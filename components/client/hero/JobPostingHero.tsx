@@ -1,13 +1,14 @@
 "use client";
 
-import { Overline } from "@/components/shared/Overline";
-import { CTA } from "@/components/shared/CTA";
-import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
-import { JobPostingHeroProps } from "@/types/hero/secondary-hero.types";
 import { MapPin } from "lucide-react";
-import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
-import { useAnchorScroll } from "@/hooks/useAnchorScroll";
+import { CTA } from "@/components/shared/CTA";
+import { View } from "@/components/layout/View";
+import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
+import { useAnchorScroll } from "@/hooks/useAnchorScroll";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
+import type { JobPostingHeroProps } from "@/types/hero/secondary-hero.types";
 
 export function JobPostingHero(props: JobPostingHeroProps) {
   const { breadcrumbs, overline, title, scrollToCta, subtitle, company } =
@@ -16,8 +17,8 @@ export function JobPostingHero(props: JobPostingHeroProps) {
 
   return (
     <section className="bg-ayala-blue border-ac-white w-full border-b pt-[64px] lg:pt-[95px]">
-      <div className="relative mx-auto w-full">
-        <SecondaryHeroLine />
+      <View className="border-ac-white relative mx-auto w-full border-r">
+        <VerticalLine />
 
         {breadcrumbs && breadcrumbs.length > 0 && (
           <div className="relative z-1 mr-2 border-b border-white lg:mr-0 lg:ml-20">
@@ -63,7 +64,7 @@ export function JobPostingHero(props: JobPostingHeroProps) {
             </div>
           </GSAPFade>
         </div>
-      </div>
+      </View>
     </section>
   );
 }

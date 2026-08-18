@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { View } from "@/components/layout/View";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { displayDate } from "@/lib/timezone.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { SecondaryHeroProps } from "@/types/hero/secondary-hero.types";
-import { SecondaryHeroLine } from "@/lib/lines/secondary-hero-line.util";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 
 export function ServiceIndustryHero(props: SecondaryHeroProps) {
   const { breadcrumbs, overline, title, subtitle, featuredImage, variant } =
@@ -34,8 +35,8 @@ export function ServiceIndustryHero(props: SecondaryHeroProps) {
         "border-ac-white relative w-full border-b pt-[64px] lg:pt-[95px]"
       )}
     >
-      <div className="relative mx-auto w-full">
-        <SecondaryHeroLine />
+      <View className="relative mx-auto w-full">
+        <VerticalLine />
 
         <div className="relative lg:pl-20">
           <div className="relative mx-auto flex flex-col-reverse text-left lg:flex-row">
@@ -78,7 +79,7 @@ export function ServiceIndustryHero(props: SecondaryHeroProps) {
             )}
           </div>
         </div>
-      </div>
+      </View>
     </section>
   );
 }

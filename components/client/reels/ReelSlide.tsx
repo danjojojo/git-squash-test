@@ -27,7 +27,7 @@ export function ReelSlide({
     <div
       className={cn(
         className,
-        "flex w-[325px] flex-col overflow-hidden last:pr-4"
+        "flex w-[325px] flex-col overflow-hidden last:pr-4 lg:last:pr-0"
       )}
     >
       {/* Video thumbnail area */}
@@ -83,6 +83,7 @@ export function ReelSlide({
         ) : (
           <p className="universal-overline text-ac-white">@ACLOGISTICS</p>
         )}
+
         <p className="lg:desktop-label-s mobile-label-s text-ac-white line-clamp-3">
           {decodeHtmlEntities(reel.title)}
         </p>

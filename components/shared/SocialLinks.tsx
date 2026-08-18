@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
-import { SocialLinksProps } from "@/types/shared/social-links.types";
-import { SOCIAL_PLATFORMS } from "@/lib/constants/shared.constants";
+import Image from "next/image";
 import { GSAPFade } from "./GSAPFade";
+import { SOCIAL_PLATFORMS } from "@/lib/constants/shared.constants";
+import type { SocialLinksProps } from "@/types/shared/social-links.types";
 
 export function SocialLinks({ socials }: SocialLinksProps) {
   const activeLinks = SOCIAL_PLATFORMS.filter((p) => socials[p.key]);

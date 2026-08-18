@@ -4,8 +4,13 @@ import { GSAPFade } from "@/components/shared/GSAPFade";
 
 export function Credits(props: FooterBottomBarProps) {
   return (
-    <GSAPFade flow="fade-to-top" stagger={0.1}>
-      <div className="border-ac-white/20 mt-8 flex flex-wrap items-center gap-6 border-t pt-8 max-lg:flex-col max-lg:items-start max-lg:gap-4">
+    <GSAPFade
+      flow="fade-to-top"
+      stagger={0.1}
+      start="bottom bottom"
+      className="border-ac-white/20 mt-8 flex flex-wrap items-center gap-6 border-t pt-8 max-lg:flex-col max-lg:items-start max-lg:gap-4"
+    >
+      
         {props.copyright && (
           <p className="universal-body-m text-ac-white fade-to-top">
             {props.copyright}
@@ -35,7 +40,6 @@ export function Credits(props: FooterBottomBarProps) {
             {props.whistleBlowerPolicyPage.title}
           </Link>
         )}
-      </div>
     </GSAPFade>
   );
 }

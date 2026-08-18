@@ -1,18 +1,21 @@
 import Image from "next/image";
 import { resolveMediaUrl } from "@/lib/url.util";
+import { View } from "@/components/layout/View";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { ProcessProps } from "@/types/sections/process.types";
 
 export function Process({ data }: ProcessProps) {
   const { text, processes } = data;
 
   return (
-    <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-16 px-4 pt-10 lg:flex-row lg:gap-0 lg:px-10 lg:pt-20">
+    <View className="relative mx-auto flex w-full flex-col justify-between gap-16 px-4 pt-10 lg:flex-row lg:gap-0 lg:px-10 lg:pt-20">
+      <VerticalLine />
       <GSAPFade
         flow="fade-to-top"
         stagger={0.2}
-        className="flex w-full flex-col gap-6 lg:max-w-[475px]"
+        className="flex w-full flex-col gap-6 lg:max-w-[475px] lg:ml-20"
       >
         <Overline
           text={text?.overline}
@@ -69,6 +72,6 @@ export function Process({ data }: ProcessProps) {
           ))}
         </GSAPFade>
       )}
-    </div>
+    </View>
   );
 }

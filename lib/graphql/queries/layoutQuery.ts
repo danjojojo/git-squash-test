@@ -15,7 +15,7 @@ export const HEADER_QUERY = gql`
       cta {
         ...CTAFragment
       }
-      pages {
+      pages(pagination: { limit: 6 }) {
         ...PageForHeaderFragment
       }
     }
@@ -35,11 +35,11 @@ export const FOOTER_QUERY = gql`
         ...CTAFragment
       }
       pagesTitle
-      pages {
+      pages(pagination: { limit: 5 }) {
         ...PageFragment
       }
       servicesTitle
-      services {
+      services(pagination: { limit: 7 }) {
         ...ServiceFragment
       }
       logo {

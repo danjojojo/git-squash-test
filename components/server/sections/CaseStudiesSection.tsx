@@ -5,7 +5,7 @@ export function CaseStudiesSection({ data }: CaseStudiesProps) {
   if (!data) return null;
 
   return (
-    <section className="w-full">
+    <section className="bg-ayala-blue w-full overflow-hidden">
       <CaseStudies data={data} />
     </section>
   );

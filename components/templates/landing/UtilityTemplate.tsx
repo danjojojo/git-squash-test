@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { LandingPageDataProps } from "@/types/pages/landing.types";
 import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
 import { ArticleContent } from "@/components/server/article/ArticleContent";
+import type { LandingPageDataProps } from "@/types/pages/landing.types";
 
 export function UtilityTemplate({ data }: LandingPageDataProps) {
   if (!data || !data.utilityContent || data.utilityContent?.length === 0)

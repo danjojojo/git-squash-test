@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { View } from "@/components/layout/View";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
 import { ArrowRightIcon } from "@phosphor-icons/react";
@@ -14,7 +15,7 @@ export function CaseStudies({ data }: CaseStudiesProps) {
   const { text, featuredImage, stories } = data;
 
   return (
-    <div className="flex flex-col lg:h-[913px] lg:flex-row">
+    <View className="mx-auto flex flex-col lg:h-[913px] lg:flex-row">
       {/* ── Blue content block ── */}
       <div className="bg-ayala-blue order-1 flex flex-col justify-between px-4 py-10 lg:order-2 lg:w-1/2 lg:py-[80px] lg:pr-[40px] lg:pl-[25px]">
         <div className="flex h-full flex-col gap-8 lg:justify-between lg:gap-10">
@@ -92,6 +93,6 @@ export function CaseStudies({ data }: CaseStudiesProps) {
           />
         </GSAPFade>
       )}
-    </div>
+    </View>
   );
 }

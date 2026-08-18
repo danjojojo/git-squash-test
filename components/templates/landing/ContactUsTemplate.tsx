@@ -1,9 +1,9 @@
+import { notFound } from "next/navigation";
 import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
 import { OfficesSection } from "@/components/server/sections/OfficesSection";
 import { ContactSection } from "@/components/server/sections/ContactSection";
 import { RedirectionSection } from "@/components/server/sections/RedirectionSection";
-import { LandingPageDataProps } from "@/types/pages/landing.types";
-import { notFound } from "next/navigation";
+import type { LandingPageDataProps } from "@/types/pages/landing.types";
 
 export function ContactUsTemplate({ data }: LandingPageDataProps) {
   if (!data || !data.contactUsContent || data.contactUsContent?.length === 0)

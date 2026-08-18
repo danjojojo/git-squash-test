@@ -416,7 +416,7 @@ export const CASE_STUDIES_FRAGMENT = gql`
 export const FEATURED_STORIES_FRAGMENT = gql`
   fragment FeaturedStoriesFragment on ComponentSectionFeaturedStories {
     __typename
-    stories {
+    stories(pagination: { limit: 2 }) {
       category {
         name
       }

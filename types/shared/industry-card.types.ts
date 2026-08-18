@@ -1,6 +1,7 @@
 import { IndustriesListingQuery } from "@/lib/graphql/generated/graphql";
 
 export interface Industry {
-  data: IndustriesListingQuery["industries"][number];
+  data: Partial<IndustriesListingQuery["industries"][number]>;
   className?: string;
+  variant?: "expertise" | "industries";
 }

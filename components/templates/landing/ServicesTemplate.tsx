@@ -1,12 +1,12 @@
+import { notFound } from "next/navigation";
 import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
-import { RedirectionSection } from "@/components/server/sections/RedirectionSection";
-import { LandingPageDataProps } from "@/types/pages/landing.types";
 import { ImageTextBlock } from "@/components/server/blocks/ImageTextBlock";
-import { ResourcesSection } from "@/components/server/sections/ResourcesSection";
+import { VideosSection } from "@/components/server/sections/VideosSection";
 import { StatisticsBlock } from "@/components/server/blocks/StatisticsBlock";
 import { ServicesSection } from "@/components/server/sections/ServicesSection";
-import { VideosSection } from "@/components/server/sections/VideosSection";
-import { notFound } from "next/navigation";
+import { ResourcesSection } from "@/components/server/sections/ResourcesSection";
+import { RedirectionSection } from "@/components/server/sections/RedirectionSection";
+import type { LandingPageDataProps } from "@/types/pages/landing.types";
 
 export function ServicesTemplate({ data }: LandingPageDataProps) {
   if (!data || !data.servicesContent || data.servicesContent?.length === 0)

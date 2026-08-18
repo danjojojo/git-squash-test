@@ -6,6 +6,7 @@ import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { IndustryCard } from "../industries/IndustryCard";
+import { ZigzagLine } from "@/lib/lines/zigzag-line.util";
 import type { ExpertiseProps } from "@/types/sections/expertise.types";
 
 export function Expertise({ data, industries }: ExpertiseProps) {
@@ -13,11 +14,12 @@ export function Expertise({ data, industries }: ExpertiseProps) {
   const ctaHref = getCtaHref(cta);
 
   return (
-    <View className="mx-auto flex flex-col gap-16 px-4 lg:px-0">
+    <View className="relative mx-auto flex flex-col gap-16 px-4 lg:px-0 py-10 lg:py-20">
+      <ZigzagLine />
       <GSAPFade
         flow="fade-to-top"
         stagger={0.2}
-        className="mx-auto flex max-w-[900px] flex-col items-center gap-6"
+        className="mx-auto flex max-w-[900px] flex-1 flex-col items-center gap-6"
       >
         <Overline text={text?.overline} className="fade-to-top" />
         <h1 className="lg:desktop-heading-xs mobile-heading-xs fade-to-top text-center text-white">
@@ -42,7 +44,11 @@ export function Expertise({ data, industries }: ExpertiseProps) {
           className="flex flex-row flex-wrap items-center justify-center gap-5"
         >
           {industries?.map((industry, index) => (
-            <IndustryCard key={index} data={industry} className="fade-to-top" />
+            <IndustryCard
+              key={index}
+              data={industry}
+              className="fade-to-top relative z-3"
+            />
           ))}
         </GSAPFade>
       )}

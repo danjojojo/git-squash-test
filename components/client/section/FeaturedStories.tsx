@@ -1,26 +1,31 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useGlobal } from "@/contexts/global.context";
+import Image from "next/image";
+import { View } from "@/components/layout/View";
 import { resolveMediaUrl } from "@/lib/url.util";
+import { useGlobal } from "@/contexts/global.context";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { GSAPFade } from "@/components/shared/GSAPFade";
+import { MiddleLine } from "@/lib/lines/middle-line.util";
 import type { FeaturedStoriesProps } from "@/types/sections/featured-stories.types";
-import { View } from "@/components/layout/View";
 
 export function FeaturedStories({ data }: FeaturedStoriesProps) {
   const { siteSettings } = useGlobal();
   const { stories, openLinkInNewTab } = data;
 
+  if (!stories || stories.length <= 1) return null;
+
   return (
-    <GSAPFade flow="fade-to-top" delay={0.5}>
+    <GSAPFade flow="fade-to-top" delay={0.5} stagger={0.2} className="relative">
+      <MiddleLine className="h-full" />
       <View className="mx-auto flex h-full flex-row flex-wrap justify-center">
         {stories.map((story, index) => (
           <Link
             href={`/${siteSettings?.storiesRoute?.slug}/${story?.slug}`}
-            className="fade-to-top group border-ac-white hover:bg-ac-white flex h-auto w-full flex-col gap-4 border p-4 transition-colors duration-450 lg:max-w-1/2 lg:flex-row lg:gap-[18px] lg:p-10"
+            className="fade-to-top group border-ac-white hover:bg-ac-white lg:border-y-none mr-2 flex h-auto w-full flex-col gap-4 p-4 transition-colors duration-450 lg:mr-0 lg:max-w-1/2 lg:flex-col lg:gap-[18px] lg:border-x lg:p-10 lg:first:border-l-0 lg:last:border-r-0 xl:flex-row"
             target={openLinkInNewTab ? "_blank" : undefined}
+            rel={openLinkInNewTab ? "noopener noreferrer" : undefined}
             key={index}
           >
             {story?.featuredImage?.url && (
@@ -29,7 +34,7 @@ export function FeaturedStories({ data }: FeaturedStoriesProps) {
                 alt={story?.title}
                 width={327}
                 height={184}
-                className="h-full w-[207px] object-cover lg:w-[327px]"
+                className="h-full w-[207px] object-cover lg:max-h-[184px] lg:w-[327px]"
               />
             )}
             <div className="flex w-full flex-row justify-between lg:flex-col">

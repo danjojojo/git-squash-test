@@ -2,14 +2,18 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronDown, ChevronUp, Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { resolveMediaUrl } from "@/lib/url.util";
-import { CTA } from "@/components/shared/CTA";
-import { GSAPFade } from "@/components/shared/GSAPFade";
 import { MegaMenu } from "./MegaMenu";
 import { MobileMenu } from "./MobileMenu";
 import { useHeader } from "@/hooks/useHeader";
+import { CTA } from "@/components/shared/CTA";
+import { usePathname } from "next/navigation";
+import { View } from "@/components/layout/View";
+import { resolveMediaUrl } from "@/lib/url.util";
+import { useLockScroll } from "@/hooks/useLockScroll";
+import { useGlobal } from "@/contexts/global.context";
+import { GSAPFade } from "@/components/shared/GSAPFade";
+import { CaretDownIcon, CaretUpIcon, ListIcon } from "@phosphor-icons/react";
 import type {
   HeaderClientProps,
   NavPage,
@@ -17,9 +21,6 @@ import type {
   NavServiceItem,
   NavIndustryItem,
 } from "@/types/layout/header.types";
-import { useGlobal } from "@/contexts/global.context";
-import { usePathname } from "next/navigation";
-import { useLockScroll } from "@/hooks/useLockScroll";
 
 export function HeaderClient({
   header,
@@ -93,7 +94,7 @@ export function HeaderClient({
             isFilled && "bg-ac-white shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
           )}
         >
-          <div className="flex items-center justify-between px-10 py-4 max-lg:h-16 max-lg:px-5 max-lg:py-0">
+          <View className="mx-auto flex w-full items-center justify-between px-10 py-4 max-lg:h-16 max-lg:px-5 max-lg:py-0">
             <Link
               href="/"
               aria-label="AC Logistics home"
@@ -159,9 +160,9 @@ export function HeaderClient({
                         >
                           <span className="line-clamp-1">{page.title}</span>
                           {openMenu === menuType ? (
-                            <ChevronUp className="size-6 shrink-0" />
+                            <CaretUpIcon className="size-6 shrink-0" />
                           ) : (
-                            <ChevronDown className="size-6 shrink-0" />
+                            <CaretDownIcon className="size-6 shrink-0" />
                           )}
                           {underline}
                         </button>
@@ -204,9 +205,9 @@ export function HeaderClient({
                 setMobileSub(null);
               }}
             >
-              <Menu className="size-6" />
+              <ListIcon className="size-6" />
             </button>
-          </div>
+          </View>
 
           {openMenu && (
             <MegaMenu

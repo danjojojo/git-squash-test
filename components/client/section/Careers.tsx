@@ -1,20 +1,22 @@
 import Image from "next/image";
 import { CTA } from "@/components/shared/CTA";
 import { getCtaHref } from "@/lib/route.util";
+import { View } from "@/components/layout/View";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { Overline } from "@/components/shared/Overline";
-import { CareersProps } from "@/types/sections/careers.types";
 import { GSAPFade } from "@/components/shared/GSAPFade";
-import { View } from "@/components/layout/View";
+import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
+import type { CareersProps } from "@/types/sections/careers.types";
 
 export function Careers({ data }: CareersProps) {
   const { text, cta, cutoutImage, largeImageLeft, largeImageRight } = data;
   const ctaHref = getCtaHref(cta);
 
   return (
-    <View className="mx-auto flex max-w-[1440px] flex-col items-center gap-10 lg:gap-16">
+    <View className="relative mx-auto flex flex-col items-center gap-10 px-4 pt-10 lg:gap-16 lg:px-10 lg:pt-20">
+      <LeftCurvedLine variant="dark" />
       <GSAPFade flow="fade-to-top">
-        <div className="fade-to-top flex flex-col items-center gap-6 text-center lg:gap-8">
+        <div className="fade-to-top flex flex-col items-center gap-6 text-center lg:gap-8 z-3">
           <Overline text={text?.overline} variant="dark" />
           <h2 className="mobile-heading-m lg:desktop-heading-m text-deep-blue">
             {text?.title}
@@ -35,7 +37,7 @@ export function Careers({ data }: CareersProps) {
         </div>
       </GSAPFade>
       <GSAPFade flow="fade-to-top" delay={0.3} className="w-full" stagger={0.1}>
-        <div className="relative flex w-full flex-row gap-6 pb-10 lg:justify-end lg:gap-6 lg:pb-20">
+        <div className="relative flex w-full flex-row gap-6 pb-10 lg:justify-end lg:gap-6 lg:pb-20 z-3">
           <div className="fade-to-top absolute bottom-0 left-10 hidden h-[300px] w-[255px] lg:h-[535px] lg:w-[555px] xl:block">
             <Image
               src={resolveMediaUrl(cutoutImage.url)}

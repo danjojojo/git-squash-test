@@ -14,7 +14,7 @@ export function FeaturedStory({ data }: FeaturedStoryProps) {
 
   return (
     <section className="bg-ac-white relative w-full">
-      <View className="relative mx-auto flex max-w-[1440px] flex-col lg:flex-row lg:items-center lg:justify-center lg:px-0">
+      <View className="relative mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-center lg:px-0">
         {/* Image */}
         {story?.featuredImage?.url && (
           <GSAPFade

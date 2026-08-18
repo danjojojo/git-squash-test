@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { CTA } from "@/components/shared/CTA";
+import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { resolveMediaUrl, resolveLinkUrl } from "@/lib/url.util";
@@ -42,9 +43,9 @@ export function ImageTextFullImage({ data }: ImageTextSectionProps) {
 
       {/* Content */}
       <GSAPFade flow="fade-to-top" stagger={0.3}>
-        <div
+        <View
           className={cn(
-            "relative mx-auto flex min-h-[480px] w-full max-w-[1440px] items-end px-4 py-16 lg:min-h-[600px] lg:items-center lg:px-10 lg:py-20",
+            "relative mx-auto flex min-h-[480px] w-full items-end px-4 py-16 lg:min-h-[600px] lg:items-center lg:px-10 lg:py-20",
             !isTextRight
               ? "items-start justify-start lg:justify-end"
               : "justify-start"
@@ -86,7 +87,7 @@ export function ImageTextFullImage({ data }: ImageTextSectionProps) {
               </div>
             )}
           </div>
-        </div>
+        </View>
       </GSAPFade>
     </section>
   );

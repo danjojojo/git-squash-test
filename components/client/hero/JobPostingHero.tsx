@@ -17,7 +17,7 @@ export function JobPostingHero(props: JobPostingHeroProps) {
 
   return (
     <section className="bg-ayala-blue border-ac-white w-full border-b pt-[64px] lg:pt-[95px]">
-      <View className="border-ac-white relative mx-auto w-full border-r">
+      <View className="border-ac-white relative mx-auto w-full">
         <VerticalLine />
 
         {breadcrumbs && breadcrumbs.length > 0 && (

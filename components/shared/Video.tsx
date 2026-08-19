@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import { Play, X } from "lucide-react";
-import { Dialog } from "@base-ui/react/dialog";
+import { useModal } from "@/hooks/useModal";
 import { resolveMediaUrl } from "@/lib/url.util";
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import { Dialog, DialogPortal, DialogOverlay } from "@/components/ui/dialog";
 
 export function Video({ url }: { url: string }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const { isOpen, setIsOpen } = useModal();
   const videoUrl = resolveMediaUrl(url);
 
   return (
@@ -38,32 +39,38 @@ export function Video({ url }: { url: string }) {
       </div>
 
       {/* Video modal */}
-      <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
-        <Dialog.Portal>
-          <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/80 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
-          <Dialog.Popup
-            className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-4xl -translate-x-1/2 -translate-y-1/2 outline-none transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0"
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        <DialogPortal>
+          <DialogOverlay className="!z-[99] bg-black/80" />
+          <DialogPrimitive.Popup
+            className="fixed top-1/2 left-1/2 !z-[99] w-[calc(100%-32px)] max-w-4xl -translate-x-1/2 -translate-y-1/2 transition-all outline-none data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0"
             data-lenis-prevent
           >
-            <Dialog.Close className="absolute -top-10 right-0 flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/40">
-              <X size={18} />
-              <span className="sr-only">Close video</span>
-            </Dialog.Close>
-            <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
-              {isOpen && (
-                <video
-                  key={videoUrl}
-                  src={videoUrl}
-                  className="size-full"
-                  autoPlay
-                  controls
-                  playsInline
-                />
-              )}
+            <div className="relative">
+              <DialogPrimitive.Close
+                onClick={() => setIsOpen(false)}
+                className="absolute -top-10 right-0 flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/40"
+                aria-label="Close video"
+              >
+                <X size={18} />
+                <span className="sr-only">Close video</span>
+              </DialogPrimitive.Close>
+              <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
+                {isOpen && (
+                  <video
+                    key={videoUrl}
+                    src={videoUrl}
+                    className="size-full"
+                    autoPlay
+                    controls
+                    playsInline
+                  />
+                )}
+              </div>
             </div>
-          </Dialog.Popup>
-        </Dialog.Portal>
-      </Dialog.Root>
+          </DialogPrimitive.Popup>
+        </DialogPortal>
+      </Dialog>
     </>
   );
 }

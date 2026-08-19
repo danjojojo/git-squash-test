@@ -15,7 +15,7 @@ export function MoreStoriesClient({
 }: MoreStoriesClientProps) {
   const { siteSettings } = useGlobal();
   return (
-    <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-16 px-4 py-10 lg:px-10 lg:py-20 ">
+    <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-16 px-4 py-10 lg:px-10 lg:py-20">
       <LeftCurvedLine variant="dark" />
       <GSAPFade flow="fade-to-top">
         <div className="fade-to-top relative z-3 flex flex-col items-center justify-center gap-6">

@@ -25,6 +25,7 @@ export function ServiceCard({
     <Link
       href={href}
       target={openLinkInNewTab ? "_blank" : undefined}
+      rel={openLinkInNewTab ? "noopener noreferrer" : undefined}
       className={cn(
         className,
         "bg-ac-white group relative flex h-auto w-full flex-col lg:h-[438px] lg:w-1/4 lg:max-w-[325px]"

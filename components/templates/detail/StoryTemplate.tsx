@@ -9,6 +9,10 @@ import type { StoryTemplateProps } from "@/types/pages/detail.types";
 export function StoryTemplate({ data, title, landing }: StoryTemplateProps) {
   if (!data) return null;
 
+  const moreStories = data.content?.find(
+    (section) => section?.__typename === "ComponentStoriesMoreStories"
+  );
+
   return (
     <>
       <StoryHero
@@ -50,10 +54,6 @@ export function StoryTemplate({ data, title, landing }: StoryTemplateProps) {
                       <ArticleVideo data={section} />
                     </div>
                   );
-                case "ComponentStoriesMoreStories":
-                  return (
-                    <MoreStories key={index} data={section} slug={data.slug} />
-                  );
                 default:
                   return null;
               }
@@ -61,6 +61,7 @@ export function StoryTemplate({ data, title, landing }: StoryTemplateProps) {
           </div>
         </div>
       )}
+      {moreStories && <MoreStories data={moreStories} slug={data.slug} />}
     </>
   );
 }

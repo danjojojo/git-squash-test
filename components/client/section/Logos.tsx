@@ -35,6 +35,7 @@ export function Logos({ data }: LogosProps) {
                 <Link
                   href={brand?.url || "#"}
                   target="_blank"
+                  rel="noopener noreferrer"
                   key={brand?.logo?.url ?? index}
                   className="fade-to-top relative mb-14 flex h-[123px] w-[calc(50%-10px)] items-center justify-center lg:w-[calc(24%-14px)]"
                 >

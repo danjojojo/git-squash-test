@@ -35,7 +35,6 @@ export function Reels({ text, reels }: ReelsClientProps) {
   return (
     <>
       <section className="bg-ayala-blue relative w-full overflow-hidden">
-        {/* Max width is 1440px intentionally to show 4 slides */}
         <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-10 py-16 pl-4 lg:gap-16 lg:px-0 lg:py-24">
           <LeftCurvedLine />
           {/* Header */}
@@ -54,7 +53,7 @@ export function Reels({ text, reels }: ReelsClientProps) {
           </GSAPFade>
 
           {/* Swiper carousel */}
-          <GSAPFade flow="fade-to-top" className="w-full" stagger={0.1}>
+          <GSAPFade flow="fade-to-top" className="w-full relative z-3" stagger={0.1}>
             {activeReels.length > 0 ? (
               <Swiper
                 modules={[A11y]}

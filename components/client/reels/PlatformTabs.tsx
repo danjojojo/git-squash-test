@@ -24,6 +24,7 @@ export function PlatformTabs() {
             key={key}
             href={getSocialUrl()}
             target="_blank"
+            rel="noopener noreferrer"
             className="flex cursor-pointer items-center justify-center rounded-full transition-colors"
           >
             <Image

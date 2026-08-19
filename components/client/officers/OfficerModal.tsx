@@ -1,12 +1,19 @@
 "use client";
 
-import { Dialog } from "@base-ui/react/dialog";
 import Image from "next/image";
 import { X } from "lucide-react";
 import sanitizeHtml from "sanitize-html";
-import { resolveMediaUrl } from "@/lib/url.util";
-import type { OfficerFragmentFragment } from "@/lib/graphql/generated/graphql";
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { useModal } from "@/hooks/useModal";
+import {
+  Dialog,
+  DialogPortal,
+  DialogOverlay,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { resolveMediaUrl } from "@/lib/url.util";
+import { useLockScroll } from "@/hooks/useLockScroll";
+import type { OfficerFragmentFragment } from "@/lib/graphql/generated/graphql";
 
 interface OfficerModalProps {
   officer: OfficerFragmentFragment;
@@ -15,31 +22,32 @@ interface OfficerModalProps {
 
 export function OfficerModal({ officer, trigger }: OfficerModalProps) {
   const { isOpen, setIsOpen } = useModal();
+  useLockScroll(isOpen);
   if (!officer) return null;
   const { name, position, dateAppointed, content, profilePicture } = officer;
   const sanitizedContent = content ? sanitizeHtml(content) : null;
 
   return (
-    <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
-      <Dialog.Trigger
-        render={<span />}
-        className="contents"
-        nativeButton={false}
-      >
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <div onClick={() => setIsOpen(true)} className="contents">
         {trigger}
-      </Dialog.Trigger>
+      </div>
 
-      <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/60 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
-        <Dialog.Popup
-          className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-[1130px] -translate-x-1/2 -translate-y-1/2 bg-white shadow-xl transition-all outline-none data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 lg:w-full"
+      <DialogPortal>
+        <DialogOverlay className="!z-[99] bg-black/60" />
+        <DialogPrimitive.Popup
+          className="fixed top-1/2 left-1/2 !z-[99] w-[calc(100%-32px)] max-w-[1130px] -translate-x-1/2 -translate-y-1/2 bg-white shadow-xl transition-all outline-none data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 lg:w-full"
           data-lenis-prevent
         >
           {/* Close button */}
-          <Dialog.Close className="text-deep-blue absolute top-4 right-4 z-10 flex size-8 cursor-pointer items-center justify-center transition-opacity hover:opacity-70">
+          <DialogPrimitive.Close
+            onClick={() => setIsOpen(false)}
+            className="text-deep-blue absolute top-4 right-4 z-10 flex size-8 cursor-pointer items-center justify-center transition-opacity hover:opacity-70"
+            aria-label="Close"
+          >
             <X className="size-5" />
             <span className="sr-only">Close</span>
-          </Dialog.Close>
+          </DialogPrimitive.Close>
 
           <div className="flex h-[85vh] flex-col overflow-hidden lg:h-[80vh] lg:flex-row">
             {/* Left panel – photo + date */}
@@ -67,9 +75,9 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
             {/* Right panel – name, position, content */}
             <div className="custom-scrollbar flex flex-col gap-4 overflow-y-auto px-6 pt-4 pb-8 lg:flex-1 lg:pt-10">
               <div className="flex flex-col gap-1">
-                <Dialog.Title className="mobile-label-m lg:desktop-label-m text-deep-blue">
+                <DialogTitle className="mobile-label-m lg:desktop-label-m text-deep-blue">
                   {name}
-                </Dialog.Title>
+                </DialogTitle>
                 <p className="lg:desktop-label-xs text-ac-orange">{position}</p>
               </div>
 
@@ -81,8 +89,8 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
               )}
             </div>
           </div>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+        </DialogPrimitive.Popup>
+      </DialogPortal>
+    </Dialog>
   );
 }

@@ -47,9 +47,9 @@ export function CaseStudyFeatures({ data, variant }: CaseStudyFeaturesProps) {
           <GSAPFade
             flow="fade-to-top"
             delay={0.3}
-            className="border-light-gray w-full border lg:max-w-[670px]"
+            className="w-full lg:max-w-[670px]"
           >
-            <div className="fade-to-top relative flex h-full flex-col">
+            <div className="fade-to-top border border-light-gray relative flex h-full flex-col">
               {bigCard?.featuredImage?.url && (
                 <Image
                   src={resolveMediaUrl(bigCard?.featuredImage?.url)}

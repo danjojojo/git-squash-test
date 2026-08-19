@@ -16,7 +16,7 @@ export function Services({ data, showOverline, bgVariant }: ServicesProps) {
 
   return (
     <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-16 overflow-x-visible px-4 py-10 lg:px-0 lg:py-20">
-      <ZigzagLine className="z-1" />
+      <ZigzagLine className="z-1" variant={bgVariant === "blue" ? "light" : "dark"} />
       <GSAPFade flow="fade-to-top">
         <div className="fade-to-top relative z-3 flex w-full max-w-[900px] flex-col items-center justify-center gap-6">
           <Overline

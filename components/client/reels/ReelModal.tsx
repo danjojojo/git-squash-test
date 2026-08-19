@@ -2,11 +2,7 @@
 
 import { X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-import {
-  Dialog,
-  DialogPortal,
-  DialogOverlay,
-} from "@/components/ui/dialog";
+import { Dialog, DialogPortal, DialogOverlay } from "@/components/ui/dialog";
 import { useLockScroll } from "@/hooks/useLockScroll";
 import { getEmbedContent } from "@/lib/embeds/embeds.util";
 import type { ReelModalProps } from "@/types/reels/reel-modal.types";
@@ -26,8 +22,9 @@ export function ReelModal({
       <DialogPortal>
         <DialogOverlay className="!z-[99] bg-black/80" />
         <DialogPrimitive.Popup
-          className="fixed top-1/2 left-1/2 !z-[99] w-[calc(100%-32px)] max-h-[90dvh] max-w-[400px] -translate-x-1/2 -translate-y-1/2 outline-none transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0"
+          className="fixed top-1/2 left-1/2 !z-[99] max-h-[90dvh] w-[calc(100%-32px)] max-w-[400px] -translate-x-1/2 -translate-y-1/2 transition-all outline-none data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0"
           data-lenis-prevent
+          aria-label={title}
         >
           <div className="relative">
             <DialogPrimitive.Close

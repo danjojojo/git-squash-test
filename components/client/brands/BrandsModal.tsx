@@ -3,16 +3,10 @@
 import Image from "next/image";
 import { X } from "lucide-react";
 import sanitizeHtml from "sanitize-html";
-import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { useModal } from "@/hooks/useModal";
-import {
-  Dialog,
-  DialogPortal,
-  DialogOverlay,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { resolveMediaUrl } from "@/lib/url.util";
-import { useLockScroll } from "@/hooks/useLockScroll";
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import { Dialog, DialogPortal, DialogOverlay } from "@/components/ui/dialog";
 import type { BrandsFragmentFragment } from "@/lib/graphql/generated/graphql";
 
 interface BrandsModalProps {
@@ -22,7 +16,6 @@ interface BrandsModalProps {
 
 export function BrandsModal({ brand, trigger }: BrandsModalProps) {
   const { isOpen, setIsOpen } = useModal();
-  useLockScroll(isOpen);
 
   if (!brand) return null;
   const { title, logo, content, dateIntegrated, coreServices } = brand;

@@ -1,20 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import { Play, X } from "lucide-react";
-import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-import {
-  Dialog,
-  DialogPortal,
-  DialogOverlay,
-} from "@/components/ui/dialog";
+import { useModal } from "@/hooks/useModal";
 import { resolveMediaUrl } from "@/lib/url.util";
-import { useLockScroll } from "@/hooks/useLockScroll";
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import { Dialog, DialogPortal, DialogOverlay } from "@/components/ui/dialog";
 
 export function Video({ url }: { url: string }) {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const { isOpen, setIsOpen } = useModal();
   const videoUrl = resolveMediaUrl(url);
-  useLockScroll(isOpen);
 
   return (
     <>
@@ -49,7 +43,7 @@ export function Video({ url }: { url: string }) {
         <DialogPortal>
           <DialogOverlay className="!z-[99] bg-black/80" />
           <DialogPrimitive.Popup
-            className="fixed top-1/2 left-1/2 !z-[99] w-[calc(100%-32px)] max-w-4xl -translate-x-1/2 -translate-y-1/2 outline-none transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0"
+            className="fixed top-1/2 left-1/2 !z-[99] w-[calc(100%-32px)] max-w-4xl -translate-x-1/2 -translate-y-1/2 transition-all outline-none data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0"
             data-lenis-prevent
           >
             <div className="relative">

@@ -11,11 +11,15 @@ import { MapPinsProps } from "@/types/sections/map.types";
 
 export function MapPins({ type = "domestic" }: MapPinsProps) {
   const { map } = useGlobal();
-  const { filteredDomesticLocations } = useMapPinContext();
+  const { filteredDomesticLocations, selectedServices } = useMapPinContext();
 
   switch (type) {
     case "domestic":
-      if (filteredDomesticLocations?.length === 0) return null;
+      if (
+        filteredDomesticLocations?.length === 0 ||
+        selectedServices.length === 0
+      )
+        return null;
       return filteredDomesticLocations?.map((domesticLocation, index) => {
         if (
           !domesticLocation?.location ||

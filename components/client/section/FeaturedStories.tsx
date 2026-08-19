@@ -23,7 +23,7 @@ export function FeaturedStories({ data }: FeaturedStoriesProps) {
         {stories.map((story, index) => (
           <Link
             href={`/${siteSettings?.storiesRoute?.slug}/${story?.slug}`}
-            className="fade-to-top group border-ac-white hover:bg-ac-white lg:border-y-none mr-2 flex h-auto w-full flex-col gap-4 p-4 transition-colors duration-450 lg:mr-0 lg:max-w-1/2 lg:flex-col lg:gap-[18px] lg:border-x lg:p-10 lg:first:border-l-0 lg:last:border-r-0 xl:flex-row"
+            className="fade-to-top group border-ac-white hover:bg-ac-white lg:border-y-none mr-2 flex h-auto w-full flex-col gap-4 p-4 transition-colors duration-450 lg:mr-0 lg:max-w-1/2 lg:flex-col lg:gap-[18px] lg:border-x lg:p-10 xl:flex-row"
             target={openLinkInNewTab ? "_blank" : undefined}
             rel={openLinkInNewTab ? "noopener noreferrer" : undefined}
             key={index}

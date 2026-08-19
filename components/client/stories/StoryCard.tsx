@@ -15,6 +15,7 @@ export function StoryCard({
     <Link
       href={href}
       target={openLinkInNewTab ? "_blank" : undefined}
+      rel={openLinkInNewTab ? "noopener noreferrer" : undefined}
       className={cn(
         className,
         "group border-card-stroke bg-ac-white hover:bg-ayala-blue focus:bg-ayala-blue flex flex-col border transition-colors duration-300"

@@ -4,10 +4,12 @@ import { useState } from "react";
 import { Play, X } from "lucide-react";
 import { Dialog } from "@base-ui/react/dialog";
 import { resolveMediaUrl } from "@/lib/url.util";
+import { useLockScroll } from "@/hooks/useLockScroll";
 
 export function Video({ url }: { url: string }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
   const videoUrl = resolveMediaUrl(url);
+  useLockScroll(isOpen);
 
   return (
     <>
@@ -40,9 +42,9 @@ export function Video({ url }: { url: string }) {
       {/* Video modal */}
       <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
         <Dialog.Portal>
-          <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/80 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+          <Dialog.Backdrop className="fixed inset-0 z-99 bg-black/80 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
           <Dialog.Popup
-            className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-4xl -translate-x-1/2 -translate-y-1/2 outline-none transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0"
+            className="fixed top-1/2 left-1/2 z-99 w-[calc(100%-32px)] max-w-4xl -translate-x-1/2 -translate-y-1/2 outline-none transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0"
             data-lenis-prevent
           >
             <Dialog.Close className="absolute -top-10 right-0 flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/40">

@@ -32,7 +32,7 @@ export function SecondaryHero(props: SecondaryHeroProps) {
         "border-ac-white w-full border-b pt-[64px] lg:pt-[95px]"
       )}
     >
-      <View className="border-ac-white relative mx-auto w-full">
+      <View className="border-ac-white relative mx-auto w-full lg:border-r">
         <VerticalLine />
 
         {breadcrumbs && breadcrumbs.length > 0 && (

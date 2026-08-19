@@ -1,9 +1,9 @@
 "use client";
 
 import { X } from "lucide-react";
-import type { ReelModalProps } from "@/types/reels/reel-modal.types";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import { getEmbedContent } from "@/lib/embeds/embeds.util";
+import type { ReelModalProps } from "@/types/reels/reel-modal.types";
 
 export function ReelModal({
   url,
@@ -17,7 +17,7 @@ export function ReelModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+      className="fixed inset-0 z-99 flex items-center justify-center bg-black/80 p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title}

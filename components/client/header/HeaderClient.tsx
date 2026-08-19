@@ -90,7 +90,7 @@ export function HeaderClient({
       >
         <header
           className={cn(
-            "fade-to-bottom fixed top-0 right-0 left-0 z-40 flex flex-col transition-[background-color,box-shadow] duration-300",
+            "fade-to-bottom fixed top-0 right-0 left-0 z-60 flex flex-col transition-[background-color,box-shadow] duration-300",
             isFilled && "bg-ac-white shadow-[0px_2px_4px_rgba(0,0,0,0.08)]"
           )}
         >

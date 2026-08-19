@@ -94,6 +94,7 @@ export function CaseStudyFeatures({ data, variant }: CaseStudyFeaturesProps) {
                   key={index}
                   href={`/${siteSettings?.storiesRoute?.slug}/${story?.slug}`}
                   target={openLinkInNewTab ? "_blank" : undefined}
+                  rel={openLinkInNewTab ? "noopener noreferrer" : undefined}
                   className={cn(
                     "group border-b-light-gray fade-to-top flex flex-row items-center gap-5 border-b py-6 last:hidden lg:last:flex",
                     index === 0 && "pt-0",

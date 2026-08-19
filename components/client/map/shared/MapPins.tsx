@@ -1,21 +1,26 @@
 "use client";
 
-import { useGlobal } from "@/contexts/global.context";
-import { useMapPinContext } from "@/contexts/map-pin.context";
 import { MapPin } from "./MapPin";
 import {
   MAP_DOMESTIC_LOCATIONS,
   MAP_INTERNATIONAL_LOCATIONS,
 } from "@/lib/constants/map.constants";
-import { MapPinsProps } from "@/types/sections/map.types";
+import { useGlobal } from "@/contexts/global.context";
+import { useMapPinContext } from "@/contexts/map-pin.context";
+import type { MapPinsProps } from "@/types/sections/map.types";
 
 export function MapPins({ type = "domestic" }: MapPinsProps) {
   const { map } = useGlobal();
-  const { filteredDomesticLocations } = useMapPinContext();
+  const { filteredDomesticLocations, selectedServices } = useMapPinContext();
 
   switch (type) {
     case "domestic":
-      if (filteredDomesticLocations?.length === 0) return null;
+      if (
+        map?.mapDomesticServices?.length === 0 ||
+        filteredDomesticLocations?.length === 0 ||
+        selectedServices.length === 0
+      )
+        return null;
       return filteredDomesticLocations?.map((domesticLocation, index) => {
         if (
           !domesticLocation?.location ||

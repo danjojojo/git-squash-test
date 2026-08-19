@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { MapSection } from "@/components/server/sections/MapSection";
 import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
 import { ImageTextBlock } from "@/components/server/blocks/ImageTextBlock";
 import { VideosSection } from "@/components/server/sections/VideosSection";
@@ -46,6 +47,8 @@ export function ServicesTemplate({ data }: LandingPageDataProps) {
             return <VideosSection key={index} data={section} />;
           case "ComponentSectionResources":
             return <ResourcesSection key={index} data={section} />;
+          case "ComponentSectionMap":
+            return <MapSection key={index} data={section} />;
           default:
             return null;
         }

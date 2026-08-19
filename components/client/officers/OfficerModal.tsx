@@ -12,7 +12,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { resolveMediaUrl } from "@/lib/url.util";
-import { useLockScroll } from "@/hooks/useLockScroll";
 import type { OfficerFragmentFragment } from "@/lib/graphql/generated/graphql";
 
 interface OfficerModalProps {
@@ -22,7 +21,6 @@ interface OfficerModalProps {
 
 export function OfficerModal({ officer, trigger }: OfficerModalProps) {
   const { isOpen, setIsOpen } = useModal();
-  useLockScroll(isOpen);
   if (!officer) return null;
   const { name, position, dateAppointed, content, profilePicture } = officer;
   const sanitizedContent = content ? sanitizeHtml(content) : null;

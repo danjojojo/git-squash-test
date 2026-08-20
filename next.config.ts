@@ -21,13 +21,18 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
+    const isDevelopment = process.env.NEXT_PUBLIC_APP_ENV === "development";
+    const cacheValue = isDevelopment
+      ? "no-cache, no-store, must-revalidate"
+      : "public, s-maxage=60, stale-while-revalidate=600";
+
     return [
       {
         source: "/((?!api|_next/).*)",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, s-maxage=60, stale-while-revalidate=600",
+            value: cacheValue,
           },
         ],
       },

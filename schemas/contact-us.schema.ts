@@ -1,15 +1,10 @@
 import { z } from "zod";
 import { Enum_Contactussubmission_Inquirytype } from "@/lib/graphql/generated/graphql";
+import { inquiryTypeOptions } from "@/lib/constants/contact-us.constants";
 
-const inquiryTypeValues: [
+const inquiryTypeValues = inquiryTypeOptions.map((o) => o.value) as [
   Enum_Contactussubmission_Inquirytype,
   ...Enum_Contactussubmission_Inquirytype[],
-] = [
-  "Corporate_Communications_and_Media_Inquiry",
-  "Customer_Service_and_Feedback",
-  "Human_Resources_Inquiry",
-  "Logistics_Solutions_Inquiry",
-  "Vendor_and_Trucker_Accreditation",
 ];
 
 export const contactUsSchema = z.object({
@@ -20,9 +15,12 @@ export const contactUsSchema = z.object({
     .email("Invalid email address"),
   mobileNumber: z.string().min(1, "Mobile number is required"),
   linkedInProfile: z.string().optional(),
-  inquiryType: z.enum(inquiryTypeValues, {
-    required_error: "Inquiry type is required",
-  }),
+  inquiryType: z.preprocess(
+    (val) => (val === "" ? undefined : val),
+    z.enum(inquiryTypeValues, {
+      required_error: "Inquiry type is required",
+    })
+  ),
   message: z.string().min(1, "Message is required"),
   consent: z
     .boolean()

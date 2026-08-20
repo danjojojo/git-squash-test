@@ -11,6 +11,7 @@ import {
   contactUsSchema,
   type ContactUsFormValues,
 } from "@/schemas/contact-us.schema";
+import { inquiryTypeOptions } from "@/lib/constants/contact-us.constants";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { DropdownFilter } from "@/components/ui/dropdown-filter";
 import { Enum_Contactussubmission_Inquirytype } from "@/lib/graphql/generated/graphql";
@@ -202,13 +203,7 @@ export function ContactForm({
                       </span>
                     </>
                   }
-                  options={[
-                    { value: "Logistics_Solutions_Inquiry", label: "Logistics Solutions Inquiry" },
-                    { value: "Vendor_and_Trucker_Accreditation", label: "Vendor & Trucker Accreditation" },
-                    { value: "Corporate_Communications_and_Media_Inquiry", label: "Corporate Communications & Media Inquiry" },
-                    { value: "Human_Resources_Inquiry", label: "Human Resources Inquiry" },
-                    { value: "Customer_Service_and_Feedback", label: "Customer Service & Feedback" },
-                  ]}
+                  options={inquiryTypeOptions}
                   value={field.value ?? ""}
                   onChange={(val) => field.onChange(val as Enum_Contactussubmission_Inquirytype)}
                   placeholder="Select your inquiry type"

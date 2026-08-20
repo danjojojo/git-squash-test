@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLockScroll } from "./useLockScroll";
 
-export function useLockSection({ delay = 1.5 }: { delay: number }) {
+export function useLockScrollSection({ delay = 1.5 }: { delay: number }) {
   const [isSectionLocked, setSectionLocked] = useState<boolean>(true);
 
   useEffect(() => {

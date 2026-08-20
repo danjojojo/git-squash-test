@@ -1,11 +1,11 @@
 "use client";
 
 import { X } from "lucide-react";
-import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-import { Dialog, DialogPortal, DialogOverlay } from "@/components/ui/dialog";
 import { useLockScroll } from "@/hooks/useLockScroll";
 import { getEmbedContent } from "@/lib/embeds/embeds.util";
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import type { ReelModalProps } from "@/types/reels/reel-modal.types";
+import { Dialog, DialogPortal, DialogOverlay } from "@/components/ui/dialog";
 
 export function ReelModal({
   url,
@@ -22,7 +22,7 @@ export function ReelModal({
       <DialogPortal>
         <DialogOverlay className="!z-[99] bg-black/80" />
         <DialogPrimitive.Popup
-          className="fixed top-1/2 left-1/2 !z-[99] max-h-[90dvh] w-[calc(100%-32px)] max-w-[400px] -translate-x-1/2 -translate-y-1/2 transition-all outline-none data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0"
+          className="fixed top-1/2 left-1/2 !z-[99] w-[calc(100%-32px)] max-h-[90dvh] max-w-[400px] -translate-x-1/2 -translate-y-1/2 outline-none transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 bg-black"
           data-lenis-prevent
           aria-label={title}
         >
@@ -36,7 +36,7 @@ export function ReelModal({
               <span className="sr-only">Close video</span>
             </DialogPrimitive.Close>
             {isLoading && (
-              <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-black/40">
+              <div className="absolute inset-0 z-10 flex items-center justify-center">
                 <div className="flex flex-col items-center gap-4">
                   <div className="h-12 w-12 animate-spin rounded-full border-4 border-white/20 border-t-white" />
                   <p className="text-sm text-white/60">Loading video...</p>

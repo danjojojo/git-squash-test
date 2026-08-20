@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { PLATFORM_TABS } from "@/lib/constants/reels.constants";
 import Link from "next/link";
 import { useGlobal } from "@/contexts/global.context";
+import { PLATFORM_TABS } from "@/lib/constants/reels.constants";
 
 export function PlatformTabs() {
   const { socials } = useGlobal();

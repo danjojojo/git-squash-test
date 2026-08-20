@@ -36,15 +36,15 @@ export function TikTokEmbed({ html, title, onLoadEnd }: TikTokEmbedProps) {
   const embedSrc = `https://www.tiktok.com/embed/v2/${videoId}`;
 
   return (
-    <div className="flex w-full justify-center rounded-lg">
+    <div className="flex w-full justify-center">
       <iframe
         src={embedSrc}
         title={title}
         width="100%"
         style={{
-          maxHeight: "85dvh",
-          minHeight: "85vh",
-          border: "none",
+          maxHeight: "578px",
+          minHeight: "578px",
+          aspectRatio: "9/16",
         }}
         allow="autoplay; encrypted-media; picture-in-picture; accelerometer; gyroscope; magnetometer"
         allowFullScreen

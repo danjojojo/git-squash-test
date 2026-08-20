@@ -22,7 +22,11 @@ export function YouTubeEmbed({ url, title, onLoadEnd }: YouTubeEmbedProps) {
       src={embedSrc}
       title={title}
       className="w-full rounded-lg"
-      style={{ maxHeight: "85dvh", minHeight: "85dvh", aspectRatio: "16/9" }}
+      style={{
+        maxHeight: "578px",
+        minHeight: "578px",
+        aspectRatio: "9/16",
+      }}
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowFullScreen
       loading="lazy"

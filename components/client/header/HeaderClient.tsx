@@ -85,8 +85,9 @@ export function HeaderClient({
 
       <GSAPFade
         flow="fade-to-bottom"
-        delay={mustBeTransparent ? 1 : 0}
+        delay={mustBeTransparent ? 0.8 : 0}
         stagger={0.05}
+        className="opacity-0"
       >
         <header
           className={cn(

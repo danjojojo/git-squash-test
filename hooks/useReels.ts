@@ -38,7 +38,6 @@ export function useReels({ reels }: UseReelsProps) {
 
   const handlePlayClick = useCallback((reel: ReelItem) => {
     const now = Date.now();
-    // Prevent opening modal if less than 300ms since last click
     if (now - lastModalTimeRef.current < 300) {
       return;
     }
@@ -47,9 +46,20 @@ export function useReels({ reels }: UseReelsProps) {
     setModalReel(reel);
   }, []);
 
+  const restartSwiper = () => {
+    const swiper = swiperRef.current;
+    if (!swiper) return;
+
+    swiper.disable();
+    setTimeout(() => {
+      swiper.enable();
+    }, 300);
+  };
+
   const handleCloseModal = () => {
     setModalReel(null);
     setIsModalLoading(false);
+    restartSwiper();
   };
 
   return {

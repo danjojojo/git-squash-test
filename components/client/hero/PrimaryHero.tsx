@@ -2,16 +2,16 @@
 
 import Image from "next/image";
 import { CTA } from "@/components/shared/CTA";
-import { resolveMediaUrl } from "@/lib/url.util";
-import { PrimaryHeroLine } from "@/lib/lines/primary-hero-line.util";
-import { GSAPFade } from "@/components/shared/GSAPFade";
-import { useLockSection } from "@/hooks/usePrimaryHero";
 import { getCtaHref } from "@/lib/route.util";
+import { resolveMediaUrl } from "@/lib/url.util";
+import { GSAPFade } from "@/components/shared/GSAPFade";
+import { useLockScrollSection } from "@/hooks/useLockScrollSection";
+import { PrimaryHeroLine } from "@/lib/lines/primary-hero-line.util";
 import type { PrimaryHeroProps } from "@/types/hero/primary-hero.types";
 
 export function PrimaryHero({ data }: PrimaryHeroProps) {
   if (!data) return null;
-  useLockSection({ delay: 2 });
+  useLockScrollSection({ delay: 2 });
 
   const { text, cta, certifications, backgroundMedia } = data;
 
@@ -40,9 +40,9 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
       )}
       <GSAPFade
         flow="fade-to-top"
-        delay={1}
+        delay={0.8}
         stagger={0.1}
-        className="fade-to-top relative mx-auto flex max-h-[811px] min-h-screen w-full max-w-[1440px] flex-col justify-between gap-10 pt-[80px] lg:h-full lg:gap-[45px] lg:pt-[140px]"
+        className="fade-to-top relative mx-auto flex max-h-[811px] min-h-screen w-full max-w-[1440px] flex-col justify-between gap-10 pt-[80px] lg:h-full lg:gap-[45px] lg:pt-[140px] opacity-0"
       >
         <div className="flex flex-col gap-10 px-4 lg:px-10">
           <h1 className="text-ac-white lg:desktop-heading-l mobile-heading-l fade-to-top">

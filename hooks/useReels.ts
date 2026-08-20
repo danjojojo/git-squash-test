@@ -47,8 +47,13 @@ export function useReels({ reels }: UseReelsProps) {
   }, []);
 
   const restartSwiper = () => {
-    swiperRef.current.disable();
-    setTimeout(() => swiperRef.current.enable(), 300);
+    const swiper = swiperRef.current;
+    if (!swiper) return;
+
+    swiper.disable();
+    setTimeout(() => {
+      swiper.enable();
+    }, 300);
   };
 
   const handleCloseModal = () => {

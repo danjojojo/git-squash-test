@@ -6,8 +6,8 @@ export function InstagramEmbed({ url, title, onLoadEnd }: InstagramEmbedProps) {
     <iframe
       src={embedSrc}
       title={title}
-      className="w-full rounded-lg"
-      style={{ maxHeight: "85dvh", minHeight: "85vh", aspectRatio: "9/16" }}
+      className="w-full"
+      style={{ maxHeight: "578px", minHeight: "578px", aspectRatio: "9/16" }}
       allow="autoplay; encrypted-media; picture-in-picture"
       allowFullScreen
       loading="lazy"

@@ -57,6 +57,11 @@ export function GSAPFade(props: GSAPFadeProps) {
       const elements = container.current.querySelectorAll(`.${flow}`);
       if (elements.length === 0) return;
 
+      // Remove opacity-0 class from container when animation starts
+      const removeOpacityClass = () => {
+        container.current?.classList.remove("opacity-0");
+      };
+
       gsap.from(elements, {
         ...animationProps,
         opacity: disableFade ? undefined : 0,
@@ -64,6 +69,7 @@ export function GSAPFade(props: GSAPFadeProps) {
         ease: "power2.out",
         stagger,
         delay,
+        onStart: removeOpacityClass,
         scrollTrigger: triggerOnMount
           ? undefined
           : {

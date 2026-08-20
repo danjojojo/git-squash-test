@@ -48,7 +48,7 @@ export function ReelSlide({
             playsInline
           />
         ) : (
-          <div className="bg-deep-blue/80 size-full" />
+          <div className="bg-deep-blue size-full" />
         )}
         {/* Overlay */}
         <div className="absolute inset-0 bg-black/20" />

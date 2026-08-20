@@ -36,7 +36,7 @@ export function ZigzagLine({
 
       gsap.to([path, glowPath], {
         strokeDashoffset: 0,
-        duration: 8.6,
+        duration: 5.6,
         ease: "power1.in",
         scrollTrigger: {
           trigger,

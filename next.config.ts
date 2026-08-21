@@ -5,7 +5,7 @@ const isLocalStrapi = process.env.STRAPI_API_URL?.includes("localhost");
 const nextConfig: NextConfig = {
   experimental: {
     serverActions: {
-      bodySizeLimit: "5mb",
+      bodySizeLimit: "12mb",
     },
   },
   images: {

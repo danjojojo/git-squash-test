@@ -1,18 +1,23 @@
+import { useLenis } from "@/contexts/lenis.context";
+
 interface UseAnchorScrollOptions {
   offset?: number;
-  behavior?: ScrollBehavior;
 }
 
 export function useAnchorScroll(options: UseAnchorScrollOptions = {}) {
-  const { behavior = "smooth" } = options;
+  const { offset = 0 } = options;
+  const { lenis } = useLenis();
+
   const scrollToSection = (sectionId: string) => {
-    setTimeout(() => {
-      const section = document.getElementById(sectionId);
-      if (section) {
-        const y = section.getBoundingClientRect().top + window.pageYOffset;
-        window.scrollTo({ top: y, behavior });
-      }
-    }, 100);
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+
+    if (lenis) {
+      lenis.scrollTo(section, { offset });
+    } else {
+      const y = section.getBoundingClientRect().top + window.pageYOffset + offset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
   };
 
   return {

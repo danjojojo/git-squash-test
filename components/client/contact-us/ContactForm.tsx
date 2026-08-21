@@ -22,7 +22,7 @@ interface ContactFormProps {
 }
 
 const inputClass =
-  "w-full border border-light-gray bg-white px-[17px] py-[13px] universal-body-m text-deep-blue placeholder:text-deep-blue/50 outline-none focus:border-deep-blue transition-colors [&:-webkit-autofill]:shadow-[0_0_0_1000px_white_inset] [&:-webkit-autofill]:[-webkit-text-fill-color:#10173b]";
+  "w-full border border-light-gray bg-white px-[17px] py-[13px] universal-body-m text-deep-blue placeholder:text-deep-blue/50 outline-none focus:border-deep-blue transition-colors [&:-webkit-autofill]:shadow-[0_0_0_1000px_white_inset] [&:-webkit-autofill]:[-webkit-text-fill-color:#10173b] disabled:cursor-not-allowed disabled:opacity-50";
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
@@ -131,6 +131,7 @@ export function ContactForm({
               placeholder="Juan dela Cruz"
               className={inputClass}
               aria-invalid={!!errors.completeName}
+              disabled={isSubmitting}
             />
             <FieldError message={errors.completeName?.message} />
           </div>
@@ -149,6 +150,7 @@ export function ContactForm({
               placeholder="juan@email.com"
               className={inputClass}
               aria-invalid={!!errors.emailAddress}
+              disabled={isSubmitting}
             />
             <FieldError message={errors.emailAddress?.message} />
           </div>
@@ -167,6 +169,7 @@ export function ContactForm({
               placeholder="+63 9XX XXX XXXX"
               className={inputClass}
               aria-invalid={!!errors.mobileNumber}
+              disabled={isSubmitting}
             />
             <FieldError message={errors.mobileNumber?.message} />
           </div>
@@ -181,6 +184,7 @@ export function ContactForm({
               type="text"
               placeholder="linkedin.com/in/yourprofile"
               className={inputClass}
+              disabled={isSubmitting}
             />
           </div>
 
@@ -194,6 +198,7 @@ export function ContactForm({
               type="text"
               placeholder="Freight, cargo, etc."
               className={inputClass}
+              disabled={isSubmitting}
             />
           </div>
 
@@ -214,6 +219,7 @@ export function ContactForm({
               placeholder="Tell us about your logistics needs..."
               className={`${inputClass} resize-none`}
               aria-invalid={!!errors.message}
+              disabled={isSubmitting}
             />
             <FieldError message={errors.message?.message} />
           </div>
@@ -225,8 +231,9 @@ export function ContactForm({
                 <input
                   {...register("consent")}
                   type="checkbox"
-                  className="peer absolute inset-0 size-full cursor-pointer opacity-0"
+                  className="peer absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
                   aria-invalid={!!errors.consent}
+                  disabled={isSubmitting}
                 />
                 <div className="border-light-gray peer-checked:border-ayala-blue peer-checked:bg-ayala-blue pointer-events-none size-4 rounded-[2px] border bg-white transition-colors" />
                 <svg

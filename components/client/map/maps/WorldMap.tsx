@@ -16,10 +16,10 @@ export function WorldMap() {
           minScale={1}
           maxScale={3}
           wheel={{ disabled: true }}
-          pinch={{ step: 0.2 }}
+          pinch={{ disabled: true }}
           centerZoomedOut
           panning={{ velocityDisabled: true }}
-          doubleClick={{ disabled: false }}
+          doubleClick={{ disabled: true }}
         >
           <MapContent />
         </TransformWrapper>

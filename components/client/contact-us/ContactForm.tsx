@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle } from "lucide-react";
 import { CTA } from "@/components/shared/CTA";
@@ -11,7 +11,10 @@ import {
   contactUsSchema,
   type ContactUsFormValues,
 } from "@/schemas/contact-us.schema";
+import { inquiryTypeOptions } from "@/lib/constants/contact-us.constants";
 import { GSAPFade } from "@/components/shared/GSAPFade";
+import { DropdownFilter } from "@/components/ui/dropdown-filter";
+import { Enum_Contactussubmission_Inquirytype } from "@/lib/graphql/generated/graphql";
 
 interface ContactFormProps {
   title: string;
@@ -47,6 +50,7 @@ export function ContactForm({
     register,
     handleSubmit,
     reset,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<ContactUsFormValues>({
     resolver: zodResolver(contactUsSchema),
@@ -184,21 +188,32 @@ export function ContactForm({
             />
           </div>
 
-          {/* Service of Interest */}
-          <div className="flex flex-col gap-2">
-            <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
-              Service of Interest
-            </label>
-            <input
-              {...register("serviceOfInterest")}
-              type="text"
-              placeholder="Freight, cargo, etc."
-              className={inputClass}
+          {/* Inquiry Type */}
+          <div className="lg:col-span-2">
+            <Controller
+              control={control}
+              name="inquiryType"
+              render={({ field }) => (
+                <DropdownFilter
+                  label={
+                    <>
+                      Inquiry Type{" "}
+                      <span className="text-ac-orange" aria-hidden>
+                        *
+                      </span>
+                    </>
+                  }
+                  options={inquiryTypeOptions}
+                  value={field.value ?? ""}
+                  onChange={(val) => field.onChange(val as Enum_Contactussubmission_Inquirytype)}
+                  placeholder="Select your inquiry type"
+                  className="w-full"
+                  error={!!errors.inquiryType}
+                  helperText={errors.inquiryType?.message}
+                />
+              )}
             />
           </div>
-
-          {/* Spacer — desktop only: keeps service of interest in col 1 */}
-          <div className="hidden lg:block" aria-hidden />
 
           {/* Message */}
           <div className="flex flex-col gap-2 lg:col-span-2">

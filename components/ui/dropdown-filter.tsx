@@ -12,7 +12,7 @@ export interface DropdownFilterOption {
 
 export interface DropdownFilterProps {
   /** The label displayed above the dropdown */
-  label: string;
+  label: ReactNode;
   /** Array of options for the dropdown */
   options: DropdownFilterOption[];
   /** Currently selected value */

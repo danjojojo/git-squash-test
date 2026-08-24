@@ -10,7 +10,7 @@ import { useJobApplication } from "@/hooks/useJobApplication";
 import type { JobApplicationFormProps } from "@/types/careers/job-application-form.types";
 
 const inputClass =
-  "w-full border border-light-gray bg-white px-[17px] py-[13px] universal-body-m text-deep-blue placeholder:text-deep-blue/50 outline-none focus:border-deep-blue transition-colors [&:-webkit-autofill]:shadow-[0_0_0_1000px_white_inset] [&:-webkit-autofill]:[-webkit-text-fill-color:#10173b]";
+  "w-full border border-light-gray bg-white px-[17px] py-[13px] universal-body-m text-deep-blue placeholder:text-deep-blue/50 outline-none focus:border-deep-blue transition-colors [&:-webkit-autofill]:shadow-[0_0_0_1000px_white_inset] [&:-webkit-autofill]:[-webkit-text-fill-color:#10173b] disabled:cursor-not-allowed disabled:opacity-50";
 
 export function JobApplicationForm({
   jobPostingId,
@@ -62,6 +62,7 @@ export function JobApplicationForm({
             placeholder="Juan dela Cruz"
             className={inputClass}
             aria-invalid={!!errors.completeName}
+            disabled={isSubmitting}
           />
           <Error message={errors.completeName?.message} />
         </div>
@@ -80,6 +81,7 @@ export function JobApplicationForm({
             placeholder="juan@email.com"
             className={inputClass}
             aria-invalid={!!errors.emailAddress}
+            disabled={isSubmitting}
           />
           <Error message={errors.emailAddress?.message} />
         </div>
@@ -98,6 +100,7 @@ export function JobApplicationForm({
             placeholder="+63 9XX XXX XXXX"
             className={inputClass}
             aria-invalid={!!errors.mobileNumber}
+            disabled={isSubmitting}
           />
           <Error message={errors.mobileNumber?.message} />
         </div>
@@ -112,6 +115,7 @@ export function JobApplicationForm({
             type="url"
             placeholder="linkedin.com/in/yourprofile"
             className={inputClass}
+            disabled={isSubmitting}
           />
           <Error message={errors.linkedInProfile?.message} />
         </div>
@@ -127,6 +131,7 @@ export function JobApplicationForm({
               error={errors.resume?.message}
               value={field.value as File | undefined}
               onChange={field.onChange}
+              disabled={isSubmitting}
             />
           )}
         />
@@ -141,6 +146,7 @@ export function JobApplicationForm({
               error={errors.coverLetter?.message}
               value={field.value as File | undefined}
               onChange={field.onChange}
+              disabled={isSubmitting}
             />
           )}
         />
@@ -152,8 +158,9 @@ export function JobApplicationForm({
               <input
                 {...register("consentPrivacy")}
                 type="checkbox"
-                className="peer absolute inset-0 size-full cursor-pointer opacity-0"
+                className="peer absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
                 aria-invalid={!!errors.consentPrivacy}
+                disabled={isSubmitting}
               />
               <div className="border-light-gray peer-checked:border-ayala-blue peer-checked:bg-ayala-blue pointer-events-none size-4 rounded-[2px] border bg-white transition-colors" />
               <svg
@@ -202,8 +209,9 @@ export function JobApplicationForm({
               <input
                 {...register("consentAccuracy")}
                 type="checkbox"
-                className="peer absolute inset-0 size-full cursor-pointer opacity-0"
+                className="peer absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
                 aria-invalid={!!errors.consentAccuracy}
+                disabled={isSubmitting}
               />
               <div className="border-light-gray peer-checked:border-ayala-blue peer-checked:bg-ayala-blue pointer-events-none size-4 rounded-[2px] border bg-white transition-colors" />
               <svg

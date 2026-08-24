@@ -12,6 +12,7 @@ export function FileUpload({
   error,
   value,
   onChange,
+  disabled,
 }: FileUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -66,7 +67,8 @@ export function FileUpload({
           <button
             type="button"
             onClick={() => handleFile(undefined)}
-            className="text-ac-gray hover:text-dark-orange shrink-0 transition-colors"
+            disabled={disabled}
+            className="text-ac-gray hover:text-dark-orange shrink-0 transition-colors disabled:pointer-events-none disabled:opacity-40"
             aria-label={`Remove ${label}`}
           >
             <X className="size-5" />
@@ -75,17 +77,20 @@ export function FileUpload({
       ) : (
         <div
           role="button"
-          tabIndex={0}
-          onDrop={handleDrop}
-          onDragOver={handleDragOver}
-          onDragLeave={handleDragLeave}
-          onClick={() => inputRef.current?.click()}
+          tabIndex={disabled ? -1 : 0}
+          onDrop={disabled ? undefined : handleDrop}
+          onDragOver={disabled ? undefined : handleDragOver}
+          onDragLeave={disabled ? undefined : handleDragLeave}
+          onClick={disabled ? undefined : () => inputRef.current?.click()}
           onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") inputRef.current?.click();
+            if (!disabled && (e.key === "Enter" || e.key === " "))
+              inputRef.current?.click();
           }}
+          aria-disabled={disabled}
           className={[
-            "focus-visible:ring-ayala-blue flex cursor-pointer flex-col items-center justify-center gap-4 border border-dashed bg-white px-6 py-10 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-            isDragging
+            "focus-visible:ring-ayala-blue flex flex-col items-center justify-center gap-4 border border-dashed bg-white px-6 py-10 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+            disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
+            !disabled && isDragging
               ? "border-ayala-blue bg-light-blue"
               : "border-light-gray hover:border-deep-blue",
             error ? "border-dark-orange" : "",
@@ -110,6 +115,7 @@ export function FileUpload({
             variant="secondary"
             size="small"
             label="Browse File"
+            disabled={disabled}
             onClick={() => inputRef.current?.click()}
           />
         </div>
@@ -121,6 +127,7 @@ export function FileUpload({
         accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         className="sr-only"
         onChange={handleInputChange}
+        disabled={disabled}
         aria-hidden
         tabIndex={-1}
       />

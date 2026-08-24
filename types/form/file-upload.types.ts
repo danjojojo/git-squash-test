@@ -4,4 +4,5 @@ export interface FileUploadProps {
   error?: string;
   value?: File;
   onChange: (file: File | undefined) => void;
+  disabled?: boolean;
 }

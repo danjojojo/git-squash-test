@@ -26,7 +26,7 @@ export const MORE_STORIES_FRAGMENT = gql`
   fragment MoreStoriesFragment on ComponentStoriesMoreStories {
     __typename
     pullType
-    stories {
+    stories(pagination: { limit: 3 }) {
       ...StoryFragment
     }
     openLinkInNewTab

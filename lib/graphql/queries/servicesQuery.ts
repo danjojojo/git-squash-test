@@ -2,6 +2,7 @@ import { gql } from "graphql-tag";
 import { MEDIA_FRAGMENT } from "../fragments/globalFragments";
 import * as BLOCK from "@/lib/graphql/fragments/blockFragments";
 import * as SECTION from "@/lib/graphql/fragments/sectionFragments";
+import { MORE_STORIES_FRAGMENT } from "../fragments/storiesFragments";
 
 export const SERVICES_LISTING_QUERY = gql`
   query ServicesListing(
@@ -76,6 +77,9 @@ export const SERVICE_QUERY = gql`
         ... on ComponentSectionMap {
           ...MapFragment
         }
+        ... on ComponentStoriesMoreStories {
+          ...MoreStoriesFragment
+        }
       }
     }
   }
@@ -92,4 +96,5 @@ export const SERVICE_QUERY = gql`
   ${SECTION.RECIRCULATION_FRAGMENT}
   ${BLOCK.GALLERY_MARQUEE_FRAGMENT}
   ${SECTION.MAP_FRAGMENT}
+  ${MORE_STORIES_FRAGMENT}
 `;

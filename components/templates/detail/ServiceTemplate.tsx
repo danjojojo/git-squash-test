@@ -1,4 +1,5 @@
 import { MapSection } from "@/components/server/sections/MapSection";
+import { MoreStories } from "@/components/server/stories/MoreStories";
 import { BrandsSection } from "@/components/server/sections/BrandsSection";
 import { ImageTextBlock } from "@/components/server/blocks/ImageTextBlock";
 import { ProcessSection } from "@/components/server/sections/ProcessSection";
@@ -73,6 +74,8 @@ export function ServiceTemplate({
                 return <GalleryMarqueeBlock key={index} data={section} />;
               case "ComponentSectionMap":
                 return <MapSection key={index} data={section} />;
+              case "ComponentStoriesMoreStories":
+                return <MoreStories key={index} data={section} />;
               default:
                 return null;
             }

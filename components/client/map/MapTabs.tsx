@@ -25,19 +25,18 @@ export function MapTabs({ domesticMap, internationalMap }: MapTabsProps) {
             : MAP_TAB.INTERNATIONAL
       }
       className="flex h-full w-full flex-col gap-6"
+      onValueChange={switchTab}
     >
       <TabsList className="mx-auto">
         <TabsTrigger
           value={MAP_TAB.DOMESTIC}
           disabled={hasNoDomesticMap}
-          onClick={switchTab}
         >
           Domestic Map
         </TabsTrigger>
         <TabsTrigger
           value={MAP_TAB.INTERNATIONAL}
           disabled={hasNoInternationalMap}
-          onClick={switchTab}
         >
           International Map
         </TabsTrigger>

@@ -8,6 +8,7 @@ import {
   type JobApplicationFormValues,
 } from "@/schemas/job-application.schema";
 import { submitJobApplication } from "@/app/actions/job-application.action";
+import { uploadJobApplication } from "@/services/upload.service";
 
 export function useJobApplication(jobPostingId: string) {
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -28,13 +29,28 @@ export function useJobApplication(jobPostingId: string) {
 
   async function onSubmit(data: JobApplicationFormValues) {
     setSubmitError(null);
+
+    let resumeId: number;
+    let coverLetterId: number | undefined;
+    try {
+      [resumeId, coverLetterId] = await Promise.all([
+        uploadJobApplication(data.resume),
+        data.coverLetter
+          ? uploadJobApplication(data.coverLetter)
+          : Promise.resolve(undefined),
+      ]);
+    } catch {
+      setSubmitError("Failed to upload files. Please try again.");
+      return;
+    }
+
     const result = await submitJobApplication({
       completeName: data.completeName,
       emailAddress: data.emailAddress,
       mobileNumber: data.mobileNumber,
       linkedInProfile: data.linkedInProfile,
-      resume: data.resume,
-      coverLetter: data.coverLetter,
+      resumeId,
+      coverLetterId,
       jobPostingId,
     });
     if (result.success) {

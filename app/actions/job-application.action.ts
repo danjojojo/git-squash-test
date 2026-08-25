@@ -1,32 +1,21 @@
 "use server";
 
 import { graphql } from "@/lib/graphql/client";
-import { uploadJobApplication } from "@/services/upload.service";
 import { isJobPostingOpen } from "@/services/careers.service";
 import { CREATE_JOB_APPLICATION } from "@/lib/graphql/mutations/jobApplicationMutation";
 import type {
   ApplicationFormMutation,
   ApplicationFormMutationVariables,
 } from "@/lib/graphql/generated/graphql";
-
-interface SubmitJobApplicationPayload {
-  completeName: string;
-  emailAddress: string;
-  mobileNumber: string;
-  linkedInProfile?: string;
-  resume: File;
-  coverLetter?: File;
-  jobPostingId: string;
-}
-
-type SubmitJobApplicationResult =
-  { success: true } | { success: false; error: string };
+import type {
+  SubmitJobApplicationPayload,
+  SubmitJobApplicationResult,
+} from "@/types/form/job-application.types";
 
 export async function submitJobApplication(
   payload: SubmitJobApplicationPayload
 ): Promise<SubmitJobApplicationResult> {
   try {
-    // Check if job posting is open first, before uploading files
     const open = await isJobPostingOpen(payload.jobPostingId);
 
     if (!open) {
@@ -36,14 +25,6 @@ export async function submitJobApplication(
           "Applications for this position are now closed. Please check back for future openings.",
       };
     }
-
-    // Upload files only after confirming the job posting is open
-    const [resumeId, coverLetterId] = await Promise.all([
-      uploadJobApplication(payload.resume),
-      payload.coverLetter
-        ? uploadJobApplication(payload.coverLetter)
-        : Promise.resolve(undefined),
-    ]);
 
     await graphql.mutate<
       ApplicationFormMutation,
@@ -56,8 +37,8 @@ export async function submitJobApplication(
           emailAddress: payload.emailAddress,
           linkedInProfile: payload.linkedInProfile ?? null,
           mobileNumber: payload.mobileNumber,
-          resume: resumeId,
-          coverLetter: coverLetterId ?? null,
+          resume: payload.resumeId,
+          coverLetter: payload.coverLetterId ?? null,
           jobPosting: payload.jobPostingId,
         },
       },

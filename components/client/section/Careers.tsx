@@ -38,7 +38,7 @@ export function Careers({ data }: CareersProps) {
       </GSAPFade>
       <GSAPFade flow="fade-to-top" delay={0.3} className="w-full" stagger={0.1}>
         <div className="relative z-3 flex w-full flex-row gap-6 lg:justify-end lg:gap-6 lg:pb-20 pb-10 xl:pb-0">
-          <div className="fade-to-top relative bottom-0 left-10 hidden h-[300px] w-[255px] lg:h-[535px] lg:w-[555px] xl:block">
+          <div className="fade-to-top relative left-10 hidden h-[300px] w-[255px] lg:h-[535px] lg:w-[555px] xl:block">
             <Image
               src={resolveMediaUrl(cutoutImage.url)}
               alt={cutoutImage.alternativeText ?? "Careers cutout"}

@@ -18,7 +18,7 @@ export function WorldMap() {
           wheel={{ disabled: true }}
           pinch={{ disabled: true }}
           centerZoomedOut
-          panning={{ velocityDisabled: true }}
+          panning={{ disabled: true }}
           doubleClick={{ disabled: true }}
         >
           <MapContent />

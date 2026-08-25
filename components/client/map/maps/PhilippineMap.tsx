@@ -7,9 +7,11 @@ import { MapButtons } from "../shared/MapButtons";
 import { Filter } from "../filters/Filter";
 import { MapPins } from "../shared/MapPins";
 import { GSAPFade } from "@/components/shared/GSAPFade";
+import { useMapPinContext } from "@/contexts/map-pin.context";
 
 export function PhilippineMap() {
   const { map } = useGlobal();
+  const { scale } = useMapPinContext();
 
   return (
     <div className="relative h-full max-h-[600px] w-full lg:w-[670px]">
@@ -24,7 +26,7 @@ export function PhilippineMap() {
           wheel={{ disabled: true }}
           pinch={{ step: 3 }}
           centerZoomedOut
-          panning={{ velocityDisabled: true }}
+          panning={{ velocityDisabled: true, disabled: scale === 1 }}
           doubleClick={{ disabled: true }}
         >
           <MapContent />

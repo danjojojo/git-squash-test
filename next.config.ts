@@ -3,11 +3,6 @@ import type { NextConfig } from "next";
 const isLocalStrapi = process.env.STRAPI_API_URL?.includes("localhost");
 
 const nextConfig: NextConfig = {
-  experimental: {
-    serverActions: {
-      bodySizeLimit: "12mb",
-    },
-  },
   images: {
     unoptimized: true,
     dangerouslyAllowLocalIP: isLocalStrapi,

@@ -1,49 +1,40 @@
 "use server";
 
 import { graphql } from "@/lib/graphql/client";
-import { uploadJobApplication } from "@/services/upload.service";
 import { isJobPostingOpen } from "@/services/careers.service";
 import { CREATE_JOB_APPLICATION } from "@/lib/graphql/mutations/jobApplicationMutation";
 import type {
   ApplicationFormMutation,
   ApplicationFormMutationVariables,
 } from "@/lib/graphql/generated/graphql";
+import type {
+  SubmitJobApplicationPayload,
+  SubmitJobApplicationResult,
+} from "@/types/form/job-application.types";
 
-interface SubmitJobApplicationPayload {
-  completeName: string;
-  emailAddress: string;
-  mobileNumber: string;
-  linkedInProfile?: string;
-  resume: File;
-  coverLetter?: File;
-  jobPostingId: string;
+export async function checkJobPostingOpen(
+  jobPostingId: string
+): Promise<SubmitJobApplicationResult> {
+  const open = await isJobPostingOpen(jobPostingId);
+  if (!open) {
+    return {
+      success: false,
+      error:
+        "Applications for this position are now closed. Please check back for future openings.",
+    };
+  }
+  return { success: true };
 }
-
-type SubmitJobApplicationResult =
-  { success: true } | { success: false; error: string };
 
 export async function submitJobApplication(
   payload: SubmitJobApplicationPayload
 ): Promise<SubmitJobApplicationResult> {
   try {
-    // Check if job posting is open first, before uploading files
-    const open = await isJobPostingOpen(payload.jobPostingId);
+    const check = await checkJobPostingOpen(payload.jobPostingId);
 
-    if (!open) {
-      return {
-        success: false,
-        error:
-          "Applications for this position are now closed. Please check back for future openings.",
-      };
+    if (!check.success) {
+      return check;
     }
-
-    // Upload files only after confirming the job posting is open
-    const [resumeId, coverLetterId] = await Promise.all([
-      uploadJobApplication(payload.resume),
-      payload.coverLetter
-        ? uploadJobApplication(payload.coverLetter)
-        : Promise.resolve(undefined),
-    ]);
 
     await graphql.mutate<
       ApplicationFormMutation,
@@ -56,8 +47,8 @@ export async function submitJobApplication(
           emailAddress: payload.emailAddress,
           linkedInProfile: payload.linkedInProfile ?? null,
           mobileNumber: payload.mobileNumber,
-          resume: resumeId,
-          coverLetter: coverLetterId ?? null,
+          resume: payload.resumeId,
+          coverLetter: payload.coverLetterId ?? null,
           jobPosting: payload.jobPostingId,
         },
       },

@@ -139,8 +139,12 @@ export function useMapPin(actionsRef?: RefObject<PopoverRootActions | null>) {
   const reset = () => {
     setCurrentLocation(null);
     setCurrentServices(null);
-    setScale(1);
     activeActionsRef?.close();
+  };
+
+  const switchTab = () => {
+    reset();
+    setScale(1);
   };
 
   const handlePopoverOpenChange = ({
@@ -202,6 +206,7 @@ export function useMapPin(actionsRef?: RefObject<PopoverRootActions | null>) {
     setHasInternationalAgents,
     setActiveActionsRef,
     reset,
+    switchTab,
     locationServicesDrawerOpen,
     setLocationServicesDrawerOpen,
     handleDrawerOpenChange,

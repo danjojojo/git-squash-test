@@ -8,7 +8,7 @@ import { useMapPinContext } from "@/contexts/map-pin.context";
 
 export function MapTabs({ domesticMap, internationalMap }: MapTabsProps) {
   const { map } = useGlobal();
-  const { reset } = useMapPinContext();
+  const { switchTab } = useMapPinContext();
 
   const hasNoDomesticMap = map?.mapInfo?.domesticLocations?.length === 0;
   const hasNoInternationalMap =
@@ -25,19 +25,18 @@ export function MapTabs({ domesticMap, internationalMap }: MapTabsProps) {
             : MAP_TAB.INTERNATIONAL
       }
       className="flex h-full w-full flex-col gap-6"
+      onValueChange={switchTab}
     >
       <TabsList className="mx-auto">
         <TabsTrigger
           value={MAP_TAB.DOMESTIC}
           disabled={hasNoDomesticMap}
-          onClick={reset}
         >
           Domestic Map
         </TabsTrigger>
         <TabsTrigger
           value={MAP_TAB.INTERNATIONAL}
           disabled={hasNoInternationalMap}
-          onClick={reset}
         >
           International Map
         </TabsTrigger>

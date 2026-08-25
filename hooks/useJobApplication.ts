@@ -7,7 +7,10 @@ import {
   jobApplicationSchema,
   type JobApplicationFormValues,
 } from "@/schemas/job-application.schema";
-import { submitJobApplication } from "@/app/actions/job-application.action";
+import {
+  submitJobApplication,
+  checkJobPostingOpen,
+} from "@/app/actions/job-application.action";
 import { uploadJobApplication } from "@/services/upload.service";
 
 export function useJobApplication(jobPostingId: string) {
@@ -29,6 +32,12 @@ export function useJobApplication(jobPostingId: string) {
 
   async function onSubmit(data: JobApplicationFormValues) {
     setSubmitError(null);
+
+    const check = await checkJobPostingOpen(jobPostingId);
+    if (!check.success) {
+      setSubmitError(check.error);
+      return;
+    }
 
     let resumeId: number;
     let coverLetterId: number | undefined;

@@ -12,18 +12,28 @@ import type {
   SubmitJobApplicationResult,
 } from "@/types/form/job-application.types";
 
+export async function checkJobPostingOpen(
+  jobPostingId: string
+): Promise<SubmitJobApplicationResult> {
+  const open = await isJobPostingOpen(jobPostingId);
+  if (!open) {
+    return {
+      success: false,
+      error:
+        "Applications for this position are now closed. Please check back for future openings.",
+    };
+  }
+  return { success: true };
+}
+
 export async function submitJobApplication(
   payload: SubmitJobApplicationPayload
 ): Promise<SubmitJobApplicationResult> {
   try {
-    const open = await isJobPostingOpen(payload.jobPostingId);
+    const check = await checkJobPostingOpen(payload.jobPostingId);
 
-    if (!open) {
-      return {
-        success: false,
-        error:
-          "Applications for this position are now closed. Please check back for future openings.",
-      };
+    if (!check.success) {
+      return check;
     }
 
     await graphql.mutate<

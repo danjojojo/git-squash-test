@@ -11,23 +11,23 @@ import type { ImageTextItemsSectionProps } from "@/types/blocks/image-text-items
 export function ImageTextItems({ data }: ImageTextItemsSectionProps) {
   const { text, featuredImage, items } = data;
   return (
-    <View className="mx-auto flex flex-col lg:flex-row">
+    <View className="mx-auto flex flex-col md:flex-row lg:flex-row">
       {/* Featured image */}
       <GSAPFade
         flow="fade-to-top"
-        className="relative h-[375px] w-full lg:aspect-auto lg:h-auto lg:w-1/2 lg:shrink-0"
+        className="relative h-[375px] w-full md:h-auto md:w-1/2 lg:aspect-auto lg:h-auto lg:w-1/2 lg:shrink-0 lg:max-w-[710px]"
       >
         <Image
           src={resolveMediaUrl(featuredImage.url)}
           alt={featuredImage.alternativeText ?? ""}
           fill
-          className="fade-to-top object-cover h-full"
+          className="fade-to-top h-full object-cover"
           sizes="(max-width: 1024px) 100vw, 45vw"
         />
       </GSAPFade>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col justify-center gap-6 px-4 py-10 lg:px-10 lg:py-20">
+      <div className="flex flex-1 flex-col justify-center gap-6 px-4 py-10 md:px-10 lg:px-10 lg:py-20">
         {text && (
           <GSAPFade
             flow="fade-to-top"

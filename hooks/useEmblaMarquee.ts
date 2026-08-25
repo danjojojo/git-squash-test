@@ -43,14 +43,5 @@ export function useEmblaMarquee() {
     };
   }, [emblaApi]);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      emblaApi?.plugins()?.autoScroll?.play();
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [emblaApi]);
-
   return { emblaRef, emblaApi };
 }

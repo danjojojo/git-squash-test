@@ -3,13 +3,11 @@ import type {
   SiteverifyResponse,
   VerifyRecaptchaRequestBody,
 } from "@/types/recaptcha/recaptcha.types";
-import {
-  RECAPTCHA_SECRET_KEY,
-  RECAPTCHA_SITEVERIFY_URL,
-} from "@/lib/constants/recaptcha.constants";
+import { RECAPTCHA_SITEVERIFY_URL } from "@/lib/constants/recaptcha.constants";
 
 export async function POST(request: NextRequest) {
   try {
+    const secretKey = process.env.RECAPTCHA_V3_SECRET_KEY;
     const body: VerifyRecaptchaRequestBody = await request.json();
     const { token, action } = body;
 
@@ -27,7 +25,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!RECAPTCHA_SECRET_KEY) {
+    if (!secretKey) {
       console.error("Missing reCAPTCHA secret key");
       return NextResponse.json(
         { success: false, error: "Server configuration error" },
@@ -41,8 +39,8 @@ export async function POST(request: NextRequest) {
         "Content-Type": "application/x-www-form-urlencoded",
       },
       body: new URLSearchParams({
-        secret: RECAPTCHA_SECRET_KEY,
-        response: body.token,
+        secret: secretKey,
+        response: token,
       }).toString(),
     });
 

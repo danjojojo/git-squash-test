@@ -16,7 +16,7 @@ export const RecaptchaV3Context = createContext<RecaptchaV3ContextType | null>(n
 export function useRecaptchaV3() {
   const context = useContext(RecaptchaV3Context);
   if (context === null) {
-    console.warn("useRecaptcha must be used within a RecaptchaProvider");
+    console.warn("useRecaptchaV3 must be used within a RecaptchaV3Provider");
     return {
       executeRecaptcha: async () => "",
       verifyRecaptcha: async () => ({ success: false }),

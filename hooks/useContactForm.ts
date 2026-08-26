@@ -27,23 +27,26 @@ export function useContactForm() {
     defaultValues: { consent: false },
   });
 
-  async function validateRecaptcha() {
+  async function validateRecaptcha(): Promise<boolean> {
     const token = await executeRecaptcha(CONTACT_US_ACTION);
     if (!token) {
       setSubmitError("Failed to get reCAPTCHA token");
-      return;
+      return false;
     }
 
     const recaptchaRes = await verifyRecaptcha(token, CONTACT_US_ACTION);
     if (!recaptchaRes.success) {
       setSubmitError("reCAPTCHA verification failed. Please try again.");
-      return;
+      return false;
     }
+    return true;
   }
 
   async function onSubmit(data: ContactUsFormValues) {
     setSubmitError(null);
-    await validateRecaptcha();
+
+    const isHuman = await validateRecaptcha();
+    if (!isHuman) return;
 
     const result = await submitContactUs(data);
     if (result.success) {

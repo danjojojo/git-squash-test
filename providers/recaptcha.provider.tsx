@@ -10,7 +10,7 @@ import { RECAPTCHA_SITE_KEY } from "@/lib/constants/recaptcha.constants";
 
 export function RecaptchaV3Provider({ children }: RecaptchaProviderProps) {
   const siteKey = RECAPTCHA_SITE_KEY;
-  
+
   const executeRecaptcha = useCallback(
     async (action: string): Promise<string> => {
       if (!siteKey) {
@@ -24,8 +24,18 @@ export function RecaptchaV3Provider({ children }: RecaptchaProviderProps) {
       }
 
       try {
-        const token = await window.grecaptcha.execute(siteKey, { action });
-        return token;
+        return await new Promise<string>((resolve, reject) => {
+          window.grecaptcha!.ready(async () => {
+            try {
+              const token = await window.grecaptcha!.execute(siteKey, {
+                action,
+              });
+              resolve(token);
+            } catch (error) {
+              reject(error);
+            }
+          });
+        });
       } catch (error) {
         console.error("Failed to execute reCAPTCHA:", error);
         return "";
@@ -76,7 +86,16 @@ export function RecaptchaV3Provider({ children }: RecaptchaProviderProps) {
       return;
     }
 
+    // Check if script is already injected in DOM
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      'script[data-recaptcha="v3"]'
+    );
+    if (existingScript) {
+      return;
+    }
+
     const script = document.createElement("script");
+    script.dataset.recaptcha = "v3";
     script.src = `https://www.google.com/recaptcha/api.js?render=${siteKey}`;
     script.async = true;
     script.defer = true;

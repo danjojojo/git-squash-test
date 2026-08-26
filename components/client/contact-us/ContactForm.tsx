@@ -1,40 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { useForm, Controller } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle } from "lucide-react";
+import { Controller } from "react-hook-form";
 import { CTA } from "@/components/shared/CTA";
-import { submitContactUs } from "@/app/actions/contact-us.action";
-import {
-  contactUsSchema,
-  type ContactUsFormValues,
-} from "@/schemas/contact-us.schema";
-import { inquiryTypeOptions } from "@/lib/constants/contact-us.constants";
 import { GSAPFade } from "@/components/shared/GSAPFade";
+import { useContactForm } from "@/hooks/useContactForm";
+import { FieldError } from "@/components/form/FieldError";
 import { DropdownFilter } from "@/components/ui/dropdown-filter";
-import { Enum_Contactussubmission_Inquirytype } from "@/lib/graphql/generated/graphql";
-
-interface ContactFormProps {
-  title: string;
-  subtitle?: string | null;
-  ctaLabel?: string | null;
-  privacyPolicyHref: string;
-  termsHref: string;
-}
+import { inquiryTypeOptions } from "@/lib/constants/contact-us.constants";
+import type { ContactFormProps } from "@/types/form/contact-us.types";
 
 const inputClass =
   "w-full border border-light-gray bg-white px-[17px] py-[13px] universal-body-m text-deep-blue placeholder:text-deep-blue/50 outline-none focus:border-deep-blue transition-colors [&:-webkit-autofill]:shadow-[0_0_0_1000px_white_inset] [&:-webkit-autofill]:[-webkit-text-fill-color:#10173b] disabled:cursor-not-allowed disabled:opacity-50";
-
-function FieldError({ message }: { message?: string }) {
-  if (!message) return null;
-  return (
-    <p className="universal-body-s text-dark-orange mt-1" role="alert">
-      {message}
-    </p>
-  );
-}
 
 export function ContactForm({
   title,
@@ -43,35 +21,17 @@ export function ContactForm({
   privacyPolicyHref,
   termsHref,
 }: ContactFormProps) {
-  const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-
   const {
+    errors,
+    control,
+    submitted,
+    submitError,
+    isSubmitting,
+    onSubmit,
     register,
     handleSubmit,
-    reset,
-    control,
-    formState: { errors, isSubmitting },
-  } = useForm<ContactUsFormValues>({
-    resolver: zodResolver(contactUsSchema),
-    defaultValues: { consent: false },
-  });
-
-  async function onSubmit(data: ContactUsFormValues) {
-    setSubmitError(null);
-    const result = await submitContactUs(data);
-    if (result.success) {
-      setSubmitted(true);
-    } else {
-      setSubmitError(result.error ?? "Something went wrong. Please try again.");
-    }
-  }
-
-  function handleSendAnother() {
-    reset();
-    setSubmitted(false);
-    setSubmitError(null);
-  }
+    handleSendAnother,
+  } = useContactForm();
 
   if (submitted) {
     return (
@@ -209,7 +169,7 @@ export function ContactForm({
                   }
                   options={inquiryTypeOptions}
                   value={field.value ?? ""}
-                  onChange={(val) => field.onChange(val as Enum_Contactussubmission_Inquirytype)}
+                  onChange={(val) => field.onChange(val)}
                   placeholder="Select your inquiry type"
                   className="w-full"
                   error={!!errors.inquiryType}

@@ -1,13 +1,13 @@
 "use client";
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { ThemeProvider } from "next-themes";
 import { useState } from "react";
+import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
-import { GlobalProvider } from "./global.provider";
 import { LenisProvider } from "./lenis.provider";
-import { MapPinProvider } from "./map-pin.provider";
+import { GlobalProvider } from "./global.provider";
+import { RecaptchaV3Provider } from "./recaptcha.provider";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AppProviderProps } from "@/types/provider.types";
 
 if (
@@ -41,18 +41,20 @@ export function AppProvider({ children, global }: AppProviderProps) {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-        <LenisProvider>
-          <GlobalProvider
-            value={{
-              siteSettings: global.siteSettings,
-              map: global.map,
-              socials: global.socials,
-              contactInfo: global.contactInfo,
-            }}
-          >
-            {children}
-          </GlobalProvider>
-        </LenisProvider>
+        <RecaptchaV3Provider>
+          <LenisProvider>
+            <GlobalProvider
+              value={{
+                siteSettings: global.siteSettings,
+                map: global.map,
+                socials: global.socials,
+                contactInfo: global.contactInfo,
+              }}
+            >
+              {children}
+            </GlobalProvider>
+          </LenisProvider>
+        </RecaptchaV3Provider>
         <Toaster richColors closeButton />
       </ThemeProvider>
       <ReactQueryDevtools initialIsOpen={false} />

@@ -3,7 +3,7 @@ import { ContactInfo } from "@/components/client/contact-us/ContactInfo";
 import { ContactForm } from "@/components/client/contact-us/ContactForm";
 import type { ContactSectionProps } from "@/types/sections/contact.types";
 
-export async function ContactSection({ data }: ContactSectionProps) {
+export function ContactSection({ data }: ContactSectionProps) {
   const { contactUsForm } = data;
 
   return (

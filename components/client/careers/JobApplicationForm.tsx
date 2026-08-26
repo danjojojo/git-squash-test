@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 import { Controller } from "react-hook-form";
 import { CTA } from "@/components/shared/CTA";
-import { Error } from "@/components/form/Error";
+import { FieldError } from "@/components/form/FieldError";
 import { FileUpload } from "@/components/form/FileUpload";
 import { useJobApplication } from "@/hooks/useJobApplication";
 import type { JobApplicationFormProps } from "@/types/careers/job-application-form.types";
@@ -64,7 +64,7 @@ export function JobApplicationForm({
             aria-invalid={!!errors.completeName}
             disabled={isSubmitting}
           />
-          <Error message={errors.completeName?.message} />
+          <FieldError message={errors.completeName?.message} />
         </div>
 
         {/* Email Address */}
@@ -83,7 +83,7 @@ export function JobApplicationForm({
             aria-invalid={!!errors.emailAddress}
             disabled={isSubmitting}
           />
-          <Error message={errors.emailAddress?.message} />
+          <FieldError message={errors.emailAddress?.message} />
         </div>
 
         {/* Mobile Number */}
@@ -102,7 +102,7 @@ export function JobApplicationForm({
             aria-invalid={!!errors.mobileNumber}
             disabled={isSubmitting}
           />
-          <Error message={errors.mobileNumber?.message} />
+          <FieldError message={errors.mobileNumber?.message} />
         </div>
 
         {/* LinkedIn Profile */}
@@ -117,7 +117,7 @@ export function JobApplicationForm({
             className={inputClass}
             disabled={isSubmitting}
           />
-          <Error message={errors.linkedInProfile?.message} />
+          <FieldError message={errors.linkedInProfile?.message} />
         </div>
 
         {/* Resume */}
@@ -199,7 +199,7 @@ export function JobApplicationForm({
               </span>
             </span>
           </label>
-          <Error message={errors.consentPrivacy?.message} />
+          <FieldError message={errors.consentPrivacy?.message} />
         </div>
 
         {/* Consent: Accuracy */}
@@ -236,7 +236,7 @@ export function JobApplicationForm({
               </span>
             </span>
           </label>
-          <Error message={errors.consentAccuracy?.message} />
+          <FieldError message={errors.consentAccuracy?.message} />
         </div>
 
         {/* Submit */}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Error } from "./Error";
+import { FieldError } from "./FieldError";
 import { Upload, X } from "lucide-react";
 import { CTA } from "@/components/shared/CTA";
 import { useCallback, useRef, useState } from "react";
@@ -132,7 +132,7 @@ export function FileUpload({
         tabIndex={-1}
       />
 
-      <Error message={error} />
+      <FieldError message={error} />
     </div>
   );
 }

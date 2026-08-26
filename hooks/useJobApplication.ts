@@ -12,10 +12,13 @@ import {
   checkJobPostingOpen,
 } from "@/app/actions/job-application.action";
 import { uploadJobApplication } from "@/services/upload.service";
+import { useRecaptchaV3 } from "@/contexts/recaptcha-v3.context";
+import { JOB_APPLICATION_ACTION } from "@/lib/constants/recaptcha.constants";
 
 export function useJobApplication(jobPostingId: string) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<boolean>(false);
+  const { executeRecaptcha, verifyRecaptcha } = useRecaptchaV3();
 
   const {
     register,
@@ -30,8 +33,26 @@ export function useJobApplication(jobPostingId: string) {
     },
   });
 
+  async function validateRecaptcha(): Promise<boolean> {
+    const token = await executeRecaptcha(JOB_APPLICATION_ACTION);
+    if (!token) {
+      setSubmitError("Failed to get reCAPTCHA token");
+      return false;
+    }
+
+    const recaptchaRes = await verifyRecaptcha(token, JOB_APPLICATION_ACTION);
+    if (!recaptchaRes.success) {
+      setSubmitError("reCAPTCHA verification failed. Please try again.");
+      return false;
+    }
+    return true;
+  }
+
   async function onSubmit(data: JobApplicationFormValues) {
     setSubmitError(null);
+
+    const isHuman = await validateRecaptcha();
+    if (!isHuman) return;
 
     const check = await checkJobPostingOpen(jobPostingId);
     if (!check.success) {

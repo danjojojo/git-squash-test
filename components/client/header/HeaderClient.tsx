@@ -122,9 +122,9 @@ export function HeaderClient({
             </Link>
 
             {/* Desktop: nav links + CTA grouped right */}
-            <div className="hidden items-center gap-10 lg:flex">
+            <div className="hidden items-center lg:flex lg:gap-5 xl:gap-10">
               <nav
-                className="flex items-center gap-10"
+                className="flex items-center lg:gap-5 xl:gap-10"
                 aria-label="Main navigation"
               >
                 {safePages.map((page) => {

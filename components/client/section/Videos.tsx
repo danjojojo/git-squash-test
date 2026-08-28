@@ -27,7 +27,7 @@ export function Videos({ data }: VideoCarouselSectionProps) {
         <LeftCurvedLine />
         <GSAPFade flow="fade-to-top">
           {text && (
-            <div className="fade-to-top relative z-3 flex flex-col items-center gap-6 text-center">
+            <div className="fade-to-top relative z-3 flex flex-col items-center gap-6 text-center lg:max-w-[690px] xl:max-w-[900px]">
               <Overline text={text.overline} />
               <h2 className="mobile-heading-m lg:desktop-heading-m text-ac-white">
                 {text.title}
@@ -77,7 +77,7 @@ export function Videos({ data }: VideoCarouselSectionProps) {
 
               {/* Navigation buttons */}
               {videos.length > 1 && (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-6">
                   <button
                     type="button"
                     onClick={handlePrev}

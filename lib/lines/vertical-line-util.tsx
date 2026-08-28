@@ -20,7 +20,7 @@ export function VerticalLine({
       <div
         ref={desktopLineRef}
         className={cn(
-          "absolute top-0 z-3 ml-20 hidden h-full w-0 border-r lg:left-0 lg:block",
+          "absolute top-0 z-3 xl:ml-20 lg:ml-10 hidden h-full w-0 border-r lg:left-0 lg:block",
           className
         )}
       >

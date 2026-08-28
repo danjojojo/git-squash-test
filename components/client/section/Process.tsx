@@ -15,14 +15,14 @@ export function Process({ data }: ProcessProps) {
       <GSAPFade
         flow="fade-to-top"
         stagger={0.2}
-        className="flex w-full flex-col gap-6 lg:max-w-[475px] lg:ml-20"
+        className="flex w-full flex-col gap-6 lg:ml-10 lg:max-w-[300px] xl:ml-20 xl:max-w-[475px]"
       >
         <Overline
           text={text?.overline}
           variant="dark"
           className="fade-to-top"
         />
-        <h2 className="lg:desktop-heading-m mobile-heading-m text-deep-blue fade-to-top">
+        <h2 className="xl:desktop-heading-m lg:desktop-heading-s mobile-heading-m text-deep-blue fade-to-top">
           {text?.title}
         </h2>
         <p className="lg:desktop-label-s mobile-label-s text-charcoal-gray fade-to-top">

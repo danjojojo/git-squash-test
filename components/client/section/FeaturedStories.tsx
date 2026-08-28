@@ -19,11 +19,11 @@ export function FeaturedStories({ data }: FeaturedStoriesProps) {
   return (
     <GSAPFade flow="fade-to-top" delay={0.5} stagger={0.2} className="relative">
       <MiddleLine className="h-full" />
-      <View className="mx-auto flex h-full flex-row flex-wrap justify-center">
+      <View className="xl:mx-auto flex h-full flex-row flex-wrap justify-center lg:mr-0 md:mr-2">
         {stories.map((story, index) => (
           <Link
             href={`/${siteSettings?.storiesRoute?.slug}/${story?.slug}`}
-            className="fade-to-top group border border-ac-white hover:bg-ac-white lg:border-y-none mr-2 flex h-auto w-full flex-col gap-4 p-4 transition-colors duration-450 lg:mr-0 lg:max-w-1/2 lg:flex-col lg:gap-[18px] lg:border-x lg:p-10 xl:flex-row"
+            className="fade-to-top group border border-ac-white hover:bg-ac-white lg:border-y-none mr-2 flex h-auto w-full flex-col gap-4 p-4 transition-colors duration-450 md:mr-0 lg:mr-0 md:max-w-1/2 lg:max-w-1/2 lg:flex-col lg:gap-[18px] lg:border-x lg:p-10 xl:flex-row"
             target={openLinkInNewTab ? "_blank" : undefined}
             rel={openLinkInNewTab ? "noopener noreferrer" : undefined}
             key={index}

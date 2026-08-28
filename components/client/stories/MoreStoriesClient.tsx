@@ -18,7 +18,7 @@ export function MoreStoriesClient({
     <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-16 px-4 py-10 lg:px-10 lg:py-20">
       <LeftCurvedLine variant="dark" />
       <GSAPFade flow="fade-to-top">
-        <div className="fade-to-top relative z-3 flex flex-col items-center justify-center gap-6">
+        <div className="fade-to-top relative z-3 flex flex-col items-center justify-center gap-6 lg:max-w-[690px] xl:max-w-[900px]">
           <Overline text="Stories" variant="dark" />
           <h1 className="text-deep-blue lg:desktop-heading-m mobile-heading-m">
             Insights & Updates

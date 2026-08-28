@@ -14,9 +14,9 @@ export function GalleryMarqueeBlock({ data }: GalleryMarqueeProps) {
     <section className="bg-ayala-blue relative w-full overflow-hidden">
       <View className="relative mx-auto flex w-full flex-col items-center justify-center pt-10 lg:pt-20">
         <LeftCurvedLine />
-        <div className="flex flex-col items-center justify-center gap-6 px-4 relative z-3">
+        <div className="relative z-3 flex flex-col items-center justify-center gap-6 px-4 lg:max-w-[690px] xl:max-w-[900px]">
           <Overline text={text?.overline} />
-          <h2 className="lg:desktop-heading-m mobile-heading-m text-ac-white max-w-[900px] text-center">
+          <h2 className="lg:desktop-heading-m mobile-heading-m text-ac-white text-center">
             {text?.title}
           </h2>
         </div>

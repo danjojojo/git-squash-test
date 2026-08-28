@@ -14,10 +14,10 @@ export function Industries({ data }: IndustriesProps) {
   const ctaHref = getCtaHref(cta);
 
   return (
-    <View className="mx-auto flex flex-col items-center justify-center gap-6 px-4 py-10 lg:gap-16 lg:px-0 lg:py-20 overflow-hidden relative">
+    <View className="relative mx-auto flex flex-col items-center justify-center gap-6 overflow-hidden px-4 py-10 lg:gap-16 lg:px-0 lg:py-20">
       <LeftCurvedLine />
       <GSAPFade flow="fade-to-top">
-        <div className="fade-to-top flex max-w-[900px] flex-col items-center justify-center gap-6 relative z-3">
+        <div className="fade-to-top relative z-3 flex flex-col items-center justify-center gap-6 lg:max-w-[690px] xl:max-w-[900px]">
           <Overline text={text?.overline} />
           <h2 className="lg:desktop-heading-s mobile-heading-s text-ac-white text-center">
             {text?.title}

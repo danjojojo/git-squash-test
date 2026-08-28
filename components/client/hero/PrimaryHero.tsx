@@ -17,7 +17,7 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
 
   const ctaHref = getCtaHref(cta);
   return (
-    <section className="relative flex max-h-[811px] min-h-screen w-full flex-col overflow-hidden lg:min-h-full">
+    <section className="relative flex min-h-screen w-full flex-col overflow-hidden sm:min-h-full md:min-h-full lg:min-h-full">
       {backgroundMedia?.mime.startsWith("image") && backgroundMedia?.url && (
         <Image
           src={resolveMediaUrl(backgroundMedia.url)}
@@ -42,10 +42,10 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
         flow="fade-to-top"
         delay={0.8}
         stagger={0.1}
-        className="fade-to-top relative mx-auto flex max-h-[811px] min-h-screen w-full max-w-[1440px] flex-col justify-between gap-10 pt-[80px] lg:h-full lg:gap-[45px] lg:pt-[140px] opacity-0"
+        className="fade-to-top relative mx-auto flex h-full w-full flex-1 flex-col justify-between gap-10 pt-[80px] opacity-0 lg:pt-[140px] max-w-[1440px]"
       >
         <div className="flex flex-col gap-10 px-4 lg:px-10">
-          <h1 className="text-ac-white lg:desktop-heading-l mobile-heading-l fade-to-top">
+          <h1 className="text-ac-white xl:desktop-heading-l lg:desktop-heading-m mobile-heading-l fade-to-top">
             {text?.title}
           </h1>
           <div className="flex flex-col items-center gap-[54px] lg:flex-row lg:justify-between">

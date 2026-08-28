@@ -25,13 +25,13 @@ export function SubSolutions({ data }: SubSolutionsProps) {
         alt={featuredImage?.alternativeText || "Sub Solutions"}
         width={595}
         height={599}
-        className="mt-auto h-full w-full object-cover lg:min-h-[599px] lg:max-w-[595px] relative z-3"
+        className="relative z-3 mt-auto h-full w-full object-cover lg:min-h-[599px] lg:max-w-[400px] xl:max-w-[595px]"
       />
       <div className="flex flex-col gap-10 px-4 py-10 lg:gap-[58px] lg:py-20 lg:pr-10 lg:pl-14">
         <GSAPFade
           flow="fade-to-top"
           stagger={0.2}
-          className="flex flex-col gap-6"
+          className="flex flex-col gap-6 lg:max-w-[690px] xl:max-w-[900px]"
         >
           <Overline
             text={text?.overline}

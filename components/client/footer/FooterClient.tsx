@@ -23,7 +23,7 @@ export function FooterClient({ footer }: FooterClientProps) {
 
   return (
     <footer className="bg-dark-blue text-ac-white relative h-full overflow-hidden">
-      <View className="relative mx-auto w-full px-4 py-[60px] lg:py-15 lg:pr-10 lg:pl-[155px]">
+      <View className="relative mx-auto w-full px-4 py-[60px] lg:py-15 lg:pr-10 xl:pl-[155px] lg:pl-[100px]">
         <VerticalLine />
         <GSAPFade flow="fade-to-top">
           <div className="fade-to-top mb-10 flex max-w-[900px] flex-col gap-6">
@@ -81,7 +81,7 @@ export function FooterClient({ footer }: FooterClientProps) {
             </div>
           )}
 
-          <div className="order-1 grid grid-cols-1 gap-10 lg:order-none lg:w-[785px] lg:shrink-0 lg:grid-cols-[325px_minmax(0,1fr)] lg:gap-x-5 lg:gap-y-5">
+          <div className="order-1 ml-0 grid grid-cols-1 gap-10 lg:order-none lg:mb-10 lg:ml-40 lg:w-[600px] lg:shrink-0 lg:grid-cols-[205px_minmax(0,1fr)] lg:gap-x-5 lg:gap-y-5 xl:mb-0 xl:w-[785px] xl:shrink-0 xl:grid-cols-[325px_minmax(0,1fr)] xl:gap-x-5 xl:gap-y-5">
             {footer?.pages.length > 0 && (
               <FooterColumn
                 title={footer.pagesTitle}

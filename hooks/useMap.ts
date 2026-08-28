@@ -155,7 +155,7 @@ export function useMapPin(actionsRef?: RefObject<PopoverRootActions | null>) {
     hasInternationalAgents,
   }: MapPinHandlePopoverOpenChange) => {
     if (eventDetails.reason === "trigger-press") {
-      setCurrentLocation(label);
+      setCurrentLocation(label.replace(/_/g, " "));
       setCurrentServices(services);
       setActiveActionsRef(actionsRef.current);
       setHasInternationalAgents(hasInternationalAgents);

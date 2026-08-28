@@ -71,8 +71,36 @@ export type Enum_Contactussubmission_Inquirytype =
 
 export type Enum_Mapdomesticlocation_Location =
   | 'Bacolod'
-  | 'Bohol'
-  | 'Clark';
+  | 'Binan'
+  | 'Bustos'
+  | 'Cabatuan'
+  | 'Cagayan_De_Oro'
+  | 'Calamba'
+  | 'Calbayog'
+  | 'Canaman'
+  | 'Clark'
+  | 'Dagupan'
+  | 'Davao'
+  | 'Kalibo'
+  | 'La_Paz'
+  | 'Lapu_Lapu'
+  | 'Legazpi'
+  | 'Mandaue'
+  | 'Muntinlupa'
+  | 'Naga'
+  | 'Panabo'
+  | 'Paranaque'
+  | 'Puerto_Princesa'
+  | 'Pulilan'
+  | 'Roxas'
+  | 'San_Fernando'
+  | 'Silang'
+  | 'Silay'
+  | 'Subic'
+  | 'Tacloban'
+  | 'Tagbiliran'
+  | 'Taguig'
+  | 'Zamboanga';
 
 export type Enum_Mapinternationallocation_Location =
   | 'Africa'

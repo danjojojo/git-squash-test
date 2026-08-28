@@ -45,7 +45,7 @@ export function LocationServicesDrawer() {
               <MapPinIcon weight="thin" size={32} />
             </div>
             <h4 className="mobile-label-l text-deep-blue w-full text-[24px]">
-              {currentLocation?.replace("_", " ")}
+              {currentLocation}
             </h4>
             <DrawerClose
               render={

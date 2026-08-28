@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { View } from "@/components/layout/View";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import type { MegaMenuProps } from "../../../types/layout/header.types";
@@ -15,7 +14,7 @@ export function MegaMenu({
   const parentSlug = megaMenuPage?.slug ?? "";
 
   return (
-    <div className="border-light-gray bg-ac-white border-t">
+    <div className="border-light-gray bg-ac-white hidden border-t lg:block">
       <GSAPFade
         flow="fade-to-bottom"
         stagger={0.1}

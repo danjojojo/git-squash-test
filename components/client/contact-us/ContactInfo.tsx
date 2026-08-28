@@ -12,7 +12,7 @@ export function ContactInfo({ data }: ContactSectionProps) {
   const infoItems = contactInfoData?.info?.filter(Boolean) ?? [];
 
   return (
-    <div className="bg-ayala-blue order-2 flex flex-col gap-10 px-4 py-10 lg:order-1 lg:shrink-0 lg:py-20 lg:pr-10 lg:pl-[133px]">
+    <div className="bg-ayala-blue order-2 flex flex-col gap-10 px-4 py-10 lg:order-1 lg:shrink-0 lg:py-20 lg:pr-10 xl:pl-[133px] lg:pl-[30px]">
       <GSAPFade
         flow="fade-to-top"
         stagger={0.2}

@@ -10,7 +10,7 @@ export function RecirculationTextBlock({ data }: RecirculationSectionProps) {
   return (
     <View className="relative mx-auto flex flex-col justify-center px-4 pt-10 pb-5 lg:items-center lg:gap-20 lg:px-10 lg:py-20">
       <LeftCurvedLine />
-      <div className="flex flex-col items-start gap-6 lg:items-center">
+      <div className="flex flex-col items-start gap-6 lg:max-w-[690px] lg:items-center xl:max-w-[900px]">
         <Overline text={text?.overline} variant="light" />
         <h2 className="text-ac-white lg:desktop-heading-m mobile-heading-m">
           {text?.title}

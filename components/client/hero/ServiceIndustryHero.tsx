@@ -38,7 +38,7 @@ export function ServiceIndustryHero(props: SecondaryHeroProps) {
       <View className="relative mx-auto w-full">
         <VerticalLine />
 
-        <div className="relative lg:pl-20">
+        <div className="relative xl:pl-20 lg:pl-10">
           <div className="relative mx-auto flex flex-col-reverse text-left lg:flex-row">
             <div className="flex w-full flex-1 flex-col">
               {breadcrumbs && breadcrumbs.length > 0 && (

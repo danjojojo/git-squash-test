@@ -14,12 +14,12 @@ export function CutoutTextLightTrailBlock({ data }: CutoutTextLightTrailProps) {
 
   return (
     <section className="bg-light-blue h-full w-full overflow-hidden">
-      <View className="relative mx-auto flex flex-col-reverse gap-6 pt-10 lg:flex-row lg:pt-20">
+      <View className="relative mx-auto flex flex-col-reverse gap-6 lg:flex-row">
         <VerticalLine className="border-deep-blue z-1" hideMobileLine />
         <GSAPFade
           flow="fade-to-right"
           delay={0.2}
-          className="relative z-3 w-full"
+          className="relative z-3 mt-auto w-full"
         >
           {cutoutImage?.url && (
             <Image
@@ -32,7 +32,7 @@ export function CutoutTextLightTrailBlock({ data }: CutoutTextLightTrailProps) {
           )}
         </GSAPFade>
         <GSAPFade flow="fade-to-top">
-          <div className="my-auto flex h-full flex-col justify-center gap-4 px-4 lg:px-0">
+          <div className="my-auto flex h-full flex-col justify-center gap-4 px-4 py-10 lg:px-0 lg:py-20">
             <h2 className="fade-to-top lg:desktop-heading-m mobile-heading-m text-deep-blue">
               {text?.title}
             </h2>
@@ -43,7 +43,7 @@ export function CutoutTextLightTrailBlock({ data }: CutoutTextLightTrailProps) {
         </GSAPFade>
 
         <GSAPFade flow="fade-to-bottom" delay={0.8}>
-          <div className="absolute bottom-[-50px] left-1/2 h-[207px] w-screen -translate-x-1/2 lg:bottom-[-246px] lg:h-[468px] lg:w-[1174px]">
+          <div className="absolute bottom-[-50px] left-1/2 h-[207px] w-screen -translate-x-1/2 lg:bottom-[-246px] lg:h-[468px] lg:w-[1174px] z-4">
             <Image
               src="/visuals/light_trail.png"
               alt="Light trail"

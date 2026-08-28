@@ -15,7 +15,7 @@ export function Brands({ data }: BrandsProps) {
       <View className="relative z-3 mx-auto flex flex-col items-center gap-10 px-4 py-16 lg:py-20">
         <LeftCurvedLine variant="dark" />
         <GSAPFade flow="fade-to-top">
-          <div className="fade-to-top relative z-3 flex max-w-[900px] flex-col items-center gap-6 text-center">
+          <div className="fade-to-top relative z-3 flex xl:max-w-[900px] lg:max-w-[690px] flex-col items-center gap-6 text-center">
             <Overline text={text?.overline} variant="dark" />
             <h2 className="mobile-heading-m lg:desktop-heading-m text-deep-blue">
               {text?.title}

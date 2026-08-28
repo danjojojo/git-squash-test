@@ -39,9 +39,9 @@ export function Reels({ text, reels }: ReelsClientProps) {
           <LeftCurvedLine />
           {/* Header */}
           <GSAPFade flow="fade-to-top">
-            <div className="fade-to-top flex flex-col items-center gap-6 pr-4 lg:px-0">
+            <div className="fade-to-top flex flex-col items-center gap-6 pr-4 lg:max-w-[690px] lg:px-0 xl:max-w-[900px]">
               <Overline text={text?.overline} />
-              <h2 className="mobile-heading-m lg:desktop-heading-m text-ac-white max-w-[900px] text-center">
+              <h2 className="mobile-heading-m lg:desktop-heading-m text-ac-white text-center">
                 {text?.title}
               </h2>
             </div>
@@ -53,13 +53,22 @@ export function Reels({ text, reels }: ReelsClientProps) {
           </GSAPFade>
 
           {/* Swiper carousel */}
-          <GSAPFade flow="fade-to-top" className="w-full relative z-3 pl-4 lg:px-0 " stagger={0.1}>
+          <GSAPFade
+            flow="fade-to-top"
+            className="relative z-3 w-full pl-4 xl:pl-0"
+            stagger={0.1}
+          >
             {activeReels.length > 0 ? (
               <Swiper
                 modules={[A11y]}
                 slidesPerView="auto"
-                spaceBetween="20px"
-                className="!w-full max-w-[1360px]"
+                spaceBetween="24px"
+                breakpoints={{
+                  1024: {
+                    spaceBetween: "20px",
+                  },
+                }}
+                className="!w-full lg:max-w-[1024px] xl:max-w-[1360px]"
                 onSwiper={handleSwiper}
                 onSlideChange={handleSlideChange}
                 rewind
@@ -69,7 +78,7 @@ export function Reels({ text, reels }: ReelsClientProps) {
                   return (
                     <SwiperSlide
                       key={`${reel.platform}-${index}`}
-                      style={{ width: 325 }}
+                      className="!w-auto last:pr-4 xl:last:pr-0"
                     >
                       <ReelSlide
                         reel={reel}

@@ -17,10 +17,10 @@ export function Accreditation({ data }: AccreditationProps) {
       <GSAPFade
         flow="fade-to-top"
         stagger={0.2}
-        className="relative z-3 flex w-full flex-col items-center justify-center gap-6"
+        className="relative z-3 flex w-full flex-col items-center justify-center gap-6 lg:max-w-[690px] xl:max-w-[900px]"
       >
         <Overline text={text?.overline} className="fade-to-top" />
-        <h2 className="lg:desktop-heading-m mobile-heading-m fade-to-top w-full max-w-[900px] text-center">
+        <h2 className="lg:desktop-heading-m mobile-heading-m fade-to-top w-full text-center">
           {text?.title}
         </h2>
         <p className="fade-to-top lg:desktop-label-s mobile-label-s w-full max-w-[554px] text-center">
@@ -35,7 +35,7 @@ export function Accreditation({ data }: AccreditationProps) {
         >
           {certifications.map((certification, index) => (
             <div
-              className="border-ac-white/75 fade-to-top bg-ayala-blue flex h-full w-full flex-col gap-6 border p-4 lg:w-[453px] lg:p-10 lg:not-last:border-r-0"
+              className="border-ac-white/75 fade-to-top bg-ayala-blue flex h-full w-full flex-col gap-6 border p-4 lg:w-[453px] lg:p-10"
               key={index}
             >
               {certification?.logo?.url && (

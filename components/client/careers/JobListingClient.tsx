@@ -45,7 +45,7 @@ export function JobListingClient({
         <VerticalLine
           className={cn(asMainListing ? "border-dark-blue" : "border-ac-white")}
         />
-        <div className="mx-auto flex max-w-[1080px] flex-col gap-12 py-10 lg:py-20">
+        <div className="relative z-3 mx-auto ml-0 flex max-w-[1080px] flex-col gap-12 py-10 lg:ml-10 lg:py-20 xl:ml-0">
           <GSAPFade
             flow="fade-to-top"
             className="flex flex-col gap-6 px-4 lg:px-10"

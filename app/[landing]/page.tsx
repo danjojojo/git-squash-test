@@ -29,7 +29,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
   if (!Template) return notFound();
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="relative flex flex-1 flex-col">
       <Template data={data} />
     </div>
   );

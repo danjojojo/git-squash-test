@@ -19,7 +19,7 @@ export function Benefits({ data, cardOrientation }: BenefitsProps) {
         <LeftCurvedLine variant="dark" />
         {text && (
           <GSAPFade flow="fade-to-top">
-            <div className="fade-to-top relative z-3 flex flex-col items-center gap-6 text-center lg:max-w-[900px]">
+            <div className="fade-to-top relative z-3 flex flex-col items-center gap-6 text-center lg:max-w-[690px] xl:max-w-[900px]">
               <Overline text={text.overline} variant="dark" />
               <h2 className="mobile-heading-m lg:desktop-heading-m text-deep-blue">
                 {text.title}

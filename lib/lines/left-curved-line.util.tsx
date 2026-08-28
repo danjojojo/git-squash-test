@@ -53,7 +53,7 @@ export function LeftCurvedLine({
     <div ref={sectionRef} className="pointer-events-none absolute inset-0">
       <div
         className={cn(
-          "top-0 left-0 ml-20 hidden lg:absolute lg:block z-1",
+          "top-0 left-0 xl:ml-20 lg:ml-10 hidden lg:absolute lg:block z-1",
           className
         )}
       >

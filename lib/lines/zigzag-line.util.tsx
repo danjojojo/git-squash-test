@@ -53,7 +53,7 @@ export function ZigzagLine({
     <div ref={sectionRef} className="pointer-events-none absolute inset-0">
       <div
         className={cn(
-          "top-0 left-0 z-1 ml-20 hidden w-full lg:absolute lg:block",
+          "top-0 left-0 z-1 hidden w-full lg:absolute lg:ml-10 lg:block xl:ml-20",
           className
         )}
       >

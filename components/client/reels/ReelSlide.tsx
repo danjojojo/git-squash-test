@@ -27,7 +27,7 @@ export function ReelSlide({
     <div
       className={cn(
         className,
-        "flex w-[325px] flex-col overflow-hidden last:pr-4 lg:last:pr-0"
+        "flex w-[325px] flex-col overflow-hidden"
       )}
     >
       {/* Video thumbnail area */}

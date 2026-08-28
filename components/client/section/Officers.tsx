@@ -19,7 +19,7 @@ export function Officers({ data }: OfficersProps) {
       <View className="relative z-3 mx-auto flex flex-col items-center gap-20 px-4 py-16 lg:py-20">
         <LeftCurvedLine />
         <GSAPFade flow="fade-to-top">
-          <div className="fade-to-top relative z-3 flex flex-col items-center gap-6 text-center">
+          <div className="fade-to-top relative z-3 flex flex-col items-center gap-6 text-center lg:max-w-[690px] xl:max-w-[900px]">
             {text && (
               <>
                 <Overline text={text.overline} variant="light" />

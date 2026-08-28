@@ -36,7 +36,7 @@ export function SecondaryHero(props: SecondaryHeroProps) {
         <VerticalLine />
 
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <div className="relative z-1 mr-2 border-b border-white lg:mr-0 lg:ml-20">
+          <div className="relative z-1 mr-2 border-b border-white lg:mr-0 lg:ml-10 xl:mr-0 xl:ml-20">
             <Breadcrumbs breadcrumbs={breadcrumbs} />
           </div>
         )}

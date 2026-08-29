@@ -12,6 +12,9 @@ out
 .env.local
 .env.development
 .env.production
+# Written into the workspace by the Jenkins Prepare stage — every decrypted
+# SSM value in plaintext. Must never enter the build context.
+.build-args.env
 
 # Git
 .git

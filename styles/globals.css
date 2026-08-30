@@ -36,3 +36,13 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
 }
+
+.grecaptcha-badge {
+  visibility: hidden !important;
+  z-index: 9999 !important;
+}
+
+.show-recaptcha-badge .grecaptcha-badge {
+  visibility: visible !important;
+  z-index: 9999 !important;
+}

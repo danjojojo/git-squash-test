@@ -7,6 +7,7 @@ import { CTA } from "@/components/shared/CTA";
 import { FieldError } from "@/components/form/FieldError";
 import { FileUpload } from "@/components/form/FileUpload";
 import { useJobApplication } from "@/hooks/useJobApplication";
+import { useShowRecaptchaBadge } from "@/hooks/useShowRecaptchaBadge";
 import type { JobApplicationFormProps } from "@/types/careers/job-application-form.types";
 
 const inputClass =
@@ -27,6 +28,8 @@ export function JobApplicationForm({
     submitError,
     isSubmitting,
   } = useJobApplication(jobPostingId);
+
+  useShowRecaptchaBadge(true);
 
   if (submitted) {
     return (

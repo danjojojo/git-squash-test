@@ -13,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function ZigzagLine({
   className = "",
   variant = "light",
+  hideMobileLine = false,
 }: ZigzagLineProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
@@ -124,11 +125,47 @@ export function ZigzagLine({
         </svg>
       </div>
       {/* MOBILE LINE */}
+      {!hideMobileLine && (
+        <div
+          ref={mobileLineRef}
+          className={cn(
+            "absolute top-0 right-0 z-3 mr-2 h-full w-0 border-l lg:hidden",
+            className
+          )}
+        >
+          <div
+            ref={mobileGlowRef}
+            aria-hidden
+            className="pointer-events-none absolute inset-0 w-[3px] -translate-x-1/2"
+            style={{
+              background: "#FFA700",
+              boxShadow: "0 4px 15px 2px rgba(255, 217, 102, 0.5)",
+            }}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+// USE THIS FOR CENTERED LINE ACROSS CARDS
+export function ZigzagMobileLine({
+  className = "border-ac-white",
+  variant = "light",
+}: ZigzagLineProps) {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { lineRef: mobileLineRef, glowRef: mobileGlowRef } =
+    useScrollLine(sectionRef);
+
+  return (
+    <div ref={sectionRef} className="pointer-events-none absolute inset-0">
+      {/* MOBILE LINE */}
       <div
         ref={mobileLineRef}
         className={cn(
-          "absolute top-0 right-0 z-3 mr-2 h-full w-0 border-l lg:hidden",
-          className
+          "absolute left-1/2 z-3 h-full w-0 -translate-x-1/2 border-l lg:hidden",
+          className,
+          variant === "light" ? "border-ac-white" : "border-deep-blue"
         )}
       >
         <div

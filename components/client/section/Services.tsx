@@ -6,17 +6,21 @@ import { getCtaHref } from "@/lib/route.util";
 import { View } from "@/components/layout/View";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
-import type { ServicesProps } from "@/types/sections/services.types";
 import { ServiceCard } from "@/components/client/services/ServiceCard";
-import { ZigzagLine } from "@/lib/lines/zigzag-line.util";
+import { ZigzagLine, ZigzagMobileLine } from "@/lib/lines/zigzag-line.util";
+import type { ServicesProps } from "@/types/sections/services.types";
 
 export function Services({ data, showOverline, bgVariant }: ServicesProps) {
   const { text, cta, services, openLinkInNewTab } = data;
   const ctaHref = getCtaHref(cta);
 
   return (
-    <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-16 overflow-x-visible px-4 py-10 lg:px-0 lg:py-20">
-      <ZigzagLine className="z-1" variant={bgVariant === "blue" ? "light" : "dark"} />
+    <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-16 overflow-x-visible px-4 pt-10 lg:px-0 lg:py-20">
+      <ZigzagLine
+        className="z-1"
+        variant={bgVariant === "blue" ? "light" : "dark"}
+        hideMobileLine
+      />
       <GSAPFade flow="fade-to-top">
         <div className="fade-to-top relative z-3 flex w-full max-w-[900px] flex-col items-center justify-center gap-6">
           <Overline
@@ -49,18 +53,27 @@ export function Services({ data, showOverline, bgVariant }: ServicesProps) {
         </div>
       </GSAPFade>
 
-      <GSAPFade flow="fade-to-top" stagger={0.1} delay={0.5}>
+      <GSAPFade
+        flow="fade-to-top"
+        stagger={0.1}
+        delay={0.5}
+        className="relative"
+      >
         {services && (
-          <div className="relative z-3 flex w-full flex-row flex-wrap items-center justify-center gap-6">
+          <div className="relative z-3 flex w-full flex-row flex-wrap items-center justify-center gap-6 py-10 lg:py-0">
             {services?.map((service, index) => (
               <ServiceCard
                 data={service}
                 key={index}
                 showOverline={showOverline}
                 openLinkInNewTab={openLinkInNewTab}
-                className="fade-to-top"
+                className="fade-to-top relative z-3"
               />
             ))}
+            <ZigzagMobileLine
+              className="relative z-1"
+              variant={bgVariant === "blue" ? "light" : "dark"}
+            />
           </div>
         )}
       </GSAPFade>

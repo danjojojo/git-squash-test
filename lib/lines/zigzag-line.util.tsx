@@ -164,8 +164,8 @@ export function ZigzagMobileLine({
         ref={mobileLineRef}
         className={cn(
           className,
-          "absolute left-1/2 z-3 h-full w-0 -translate-x-1/2 border-l lg:hidden",
-          variant === "light" ? "border-ac-white" : "border-deep-blue"
+          variant === "light" ? "border-ac-white" : "border-deep-blue",
+          "absolute left-1/2 z-3 h-full w-0 -translate-x-1/2 border-l lg:hidden"
         )}
       >
         <div

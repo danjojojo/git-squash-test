@@ -54,8 +54,8 @@ export function ZigzagLine({
     <div ref={sectionRef} className="pointer-events-none absolute inset-0">
       <div
         className={cn(
-          "top-0 left-0 z-1 hidden w-full lg:absolute lg:ml-10 lg:block xl:ml-20",
-          className
+          className,
+          "top-0 left-0 z-1 hidden w-full lg:absolute lg:ml-10 lg:block xl:ml-20"
         )}
       >
         <svg
@@ -163,8 +163,8 @@ export function ZigzagMobileLine({
       <div
         ref={mobileLineRef}
         className={cn(
-          "absolute left-1/2 z-3 h-full w-0 -translate-x-1/2 border-l lg:hidden",
           className,
+          "absolute left-1/2 z-3 h-full w-0 -translate-x-1/2 border-l lg:hidden",
           variant === "light" ? "border-ac-white" : "border-deep-blue"
         )}
       >

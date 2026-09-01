@@ -8,6 +8,7 @@ import { GSAPFade } from "@/components/shared/GSAPFade";
 import { useContactForm } from "@/hooks/useContactForm";
 import { FieldError } from "@/components/form/FieldError";
 import { DropdownFilter } from "@/components/ui/dropdown-filter";
+import { useShowRecaptchaBadge } from "@/hooks/useShowRecaptchaBadge";
 import { inquiryTypeOptions } from "@/lib/constants/contact-us.constants";
 import type { ContactFormProps } from "@/types/form/contact-us.types";
 
@@ -32,6 +33,8 @@ export function ContactForm({
     handleSubmit,
     handleSendAnother,
   } = useContactForm();
+
+  useShowRecaptchaBadge(true);
 
   if (submitted) {
     return (

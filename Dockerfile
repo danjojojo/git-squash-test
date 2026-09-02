@@ -15,22 +15,35 @@ WORKDIR /app
 RUN npm install -g pnpm
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Only variables the BUILD actually needs are passed here. Two kinds qualify:
+#
+#   1. Inlined into the client bundle — every NEXT_PUBLIC_* var.
+#   2. Consumed while building — `next build` prerenders app/page.tsx and
+#      app/not-found.tsx, and app/layout.tsx awaits five Strapi calls, so
+#      the build hits the CMS and needs URL + token.
+#
+# STRAPI_MUTATION_TOKEN qualifies under (2) for a non-obvious reason:
+# lib/graphql/client.ts ends with `export const graphql = createGraphqlClient()`,
+# constructing at module scope, and getRequiredEnv() throws on a missing value.
+# Importing the module during prerender therefore demands it, even though the
+# build sends no mutations. Do not remove it without making that init lazy.
+#
+# STRAPI_WEBHOOK_SECRET and RECAPTCHA_V3_SECRET_KEY are deliberately absent:
+# both are read inside POST handlers (app/api/revalidate/route.ts,
+# app/api/recaptcha/v3/verify/route.ts) which are never prerendered. ECS
+# injects all nine variables at runtime from SSM, so nothing is lost.
 ARG STRAPI_API_URL
 ARG STRAPI_API_TOKEN
 ARG STRAPI_MUTATION_TOKEN
-ARG STRAPI_WEBHOOK_SECRET
 ARG NEXT_PUBLIC_STRAPI_API_URL
 ARG NEXT_PUBLIC_APP_ENV
 ARG NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY
-ARG RECAPTCHA_V3_SECRET_KEY
 ENV STRAPI_API_URL=$STRAPI_API_URL
 ENV STRAPI_API_TOKEN=$STRAPI_API_TOKEN
 ENV STRAPI_MUTATION_TOKEN=$STRAPI_MUTATION_TOKEN
-ENV STRAPI_WEBHOOK_SECRET=$STRAPI_WEBHOOK_SECRET
 ENV NEXT_PUBLIC_STRAPI_API_URL=$NEXT_PUBLIC_STRAPI_API_URL
 ENV NEXT_PUBLIC_APP_ENV=$NEXT_PUBLIC_APP_ENV
 ENV NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY=$NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY
-ENV RECAPTCHA_V3_SECRET_KEY=$RECAPTCHA_V3_SECRET_KEY
 RUN pnpm run build
 
 # ── Stage 3: Runtime ──────────────────────────────────────────────────────────

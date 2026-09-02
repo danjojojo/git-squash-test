@@ -26,7 +26,11 @@ export function useCookieConsent() {
     if (typeof window === "undefined") return;
 
     try {
-      const stored = localStorage.getItem(COOKIE_CONSENT_KEY) as CookieConsent;
+      const storedRaw = localStorage.getItem(
+        COOKIE_CONSENT_KEY
+      ) as CookieConsent;
+      const stored: CookieConsent =
+        storedRaw === "accepted" || storedRaw === "rejected" ? storedRaw : null;
 
       if (stored) {
         setState({
@@ -41,6 +45,7 @@ export function useCookieConsent() {
           ad_personalization: stored === "accepted" ? "granted" : "denied",
         });
       } else {
+        if (storedRaw) localStorage.removeItem(COOKIE_CONSENT_KEY);
         setState({
           hasAccepted: null,
           isPending: false,

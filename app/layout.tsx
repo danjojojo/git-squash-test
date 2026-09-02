@@ -1,5 +1,4 @@
 import "@/styles/globals.css";
-import Script from "next/script";
 import {
   getSiteSettings,
   getMap,
@@ -36,7 +35,6 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID!;
   const [siteSettings, map, socials, contactInfo, cookieConsent] =
     await Promise.all([
       getSiteSettings(),
@@ -53,7 +51,6 @@ export default async function RootLayout({
       className={`${aptosLight.variable} ${aptos.variable} ${aptosSemiBold.variable} ${aptosMono.variable} custom-scrollbar h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <GoogleAnalyticsScript />
         <AppProvider
           global={{
             siteSettings,
@@ -68,7 +65,6 @@ export default async function RootLayout({
           <Footer />
         </AppProvider>
       </body>
-      <GoogleAnalytics gaId={gaId} />
     </html>
   );
 }

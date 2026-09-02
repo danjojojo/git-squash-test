@@ -41,6 +41,8 @@ export async function POST(req: NextRequest) {
     "api::job-posting-form.job-posting-form": "job-posting-form",
     "api::site-setting.site-setting": "site-settings",
     "api::social.social": "socials",
+    "api::map.map": "map",
+    "api::cookie-consent.cookie-consent": "cookie-consent"
   };
 
   const tag = tagMap[uid];

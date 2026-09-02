@@ -82,3 +82,19 @@ export const MAP_QUERY = gql`
   ${COLLECTION.MAP_DOMESTIC_LOCATION_FRAGMENT}
   ${COLLECTION.MAP_INTERNATIONAL_LOCATION_FRAGMENT}
 `;
+
+export const COOKIE_CONSENT_QUERY = gql`
+  query CookieConsent($status: PublicationStatus) {
+    cookieConsent(status: $status) {
+      title
+      description
+      privacyPolicyLink {
+        ...PageFragment
+      }
+      termsAndConditionLink {
+        ...PageFragment
+      }
+    }
+  }
+  ${COLLECTION.PAGE_FRAGMENT}
+`;

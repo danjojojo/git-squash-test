@@ -45,3 +45,14 @@ export const getMap = cache(async () => {
     },
   });
 });
+
+export const getCookieConsent = cache(async () => {
+  const data = await graphql.fetch<T.CookieConsentQuery>({
+    query: Q.COOKIE_CONSENT_QUERY,
+    next: {
+      revalidate: 3600,
+      tags: ["cookie-consent"],
+    },
+  });
+  return data.cookieConsent;
+});

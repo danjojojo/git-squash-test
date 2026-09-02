@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const isLocalStrapi = process.env.STRAPI_API_URL?.includes("localhost");
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ['fairly-related-martin.ngrok-free.app'],
   images: {
     unoptimized: true,
     dangerouslyAllowLocalIP: isLocalStrapi,

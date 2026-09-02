@@ -7,6 +7,7 @@ import { LenisProvider } from "./lenis.provider";
 import { GlobalProvider } from "./global.provider";
 import { RecaptchaV3Provider } from "./recaptcha.provider";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { CookieModal } from "@/components/client/cookies/CookieModal";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AppProviderProps } from "@/types/provider.types";
 
@@ -49,9 +50,11 @@ export function AppProvider({ children, global }: AppProviderProps) {
                 map: global.map,
                 socials: global.socials,
                 contactInfo: global.contactInfo,
+                cookieConsent: global.cookieConsent,
               }}
             >
               {children}
+              <CookieModal />
             </GlobalProvider>
           </LenisProvider>
         </RecaptchaV3Provider>

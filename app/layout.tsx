@@ -1,16 +1,20 @@
-import { aptosLight, aptos, aptosSemiBold, aptosMono } from "@/lib/fonts.util";
-import { AppProvider } from "@/providers/app.provider";
-import { Header } from "@/components/server/layout/Header";
-import { Footer } from "@/components/server/layout/Footer";
-import { resolveMediaUrl } from "@/lib/url.util";
+import "@/styles/globals.css";
+import Script from "next/script";
 import {
   getSiteSettings,
   getMap,
   getSocials,
   getContactInfo,
+  getCookieConsent,
 } from "@/services/global.service";
 import type { Metadata } from "next";
-import "@/styles/globals.css";
+import { resolveMediaUrl } from "@/lib/url.util";
+import { AppProvider } from "@/providers/app.provider";
+import { Header } from "@/components/server/layout/Header";
+import { Footer } from "@/components/server/layout/Footer";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { aptosLight, aptos, aptosSemiBold, aptosMono } from "@/lib/fonts.util";
+import { GoogleAnalyticsScript } from "@/scripts/googleAnalyticsScript";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getSiteSettings();
@@ -32,12 +36,15 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [siteSettings, map, socials, contactInfo] = await Promise.all([
-    getSiteSettings(),
-    getMap(),
-    getSocials(),
-    getContactInfo(),
-  ]);
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID!;
+  const [siteSettings, map, socials, contactInfo, cookieConsent] =
+    await Promise.all([
+      getSiteSettings(),
+      getMap(),
+      getSocials(),
+      getContactInfo(),
+      getCookieConsent(),
+    ]);
 
   return (
     <html
@@ -46,12 +53,14 @@ export default async function RootLayout({
       className={`${aptosLight.variable} ${aptos.variable} ${aptosSemiBold.variable} ${aptosMono.variable} custom-scrollbar h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <GoogleAnalyticsScript />
         <AppProvider
           global={{
             siteSettings,
             map,
             socials,
             contactInfo,
+            cookieConsent,
           }}
         >
           <Header />
@@ -59,6 +68,7 @@ export default async function RootLayout({
           <Footer />
         </AppProvider>
       </body>
+      <GoogleAnalytics gaId={gaId} />
     </html>
   );
 }

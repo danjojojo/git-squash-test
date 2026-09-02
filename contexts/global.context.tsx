@@ -13,5 +13,6 @@ export function useGlobal() {
     map: global?.map,
     socials: global?.socials,
     contactInfo: global?.contactInfo,
+    cookieConsent: global?.cookieConsent
   };
 }

@@ -1,16 +1,17 @@
-import { aptosLight, aptos, aptosSemiBold, aptosMono } from "@/lib/fonts.util";
-import { AppProvider } from "@/providers/app.provider";
-import { Header } from "@/components/server/layout/Header";
-import { Footer } from "@/components/server/layout/Footer";
-import { resolveMediaUrl } from "@/lib/url.util";
+import "@/styles/globals.css";
 import {
   getSiteSettings,
   getMap,
   getSocials,
   getContactInfo,
+  getCookieConsent,
 } from "@/services/global.service";
 import type { Metadata } from "next";
-import "@/styles/globals.css";
+import { resolveMediaUrl } from "@/lib/url.util";
+import { AppProvider } from "@/providers/app.provider";
+import { Header } from "@/components/server/layout/Header";
+import { Footer } from "@/components/server/layout/Footer";
+import { aptosLight, aptos, aptosSemiBold, aptosMono } from "@/lib/fonts.util";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getSiteSettings();
@@ -32,12 +33,14 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [siteSettings, map, socials, contactInfo] = await Promise.all([
-    getSiteSettings(),
-    getMap(),
-    getSocials(),
-    getContactInfo(),
-  ]);
+  const [siteSettings, map, socials, contactInfo, cookieConsent] =
+    await Promise.all([
+      getSiteSettings(),
+      getMap(),
+      getSocials(),
+      getContactInfo(),
+      getCookieConsent(),
+    ]);
 
   return (
     <html
@@ -52,6 +55,7 @@ export default async function RootLayout({
             map,
             socials,
             contactInfo,
+            cookieConsent,
           }}
         >
           <Header />

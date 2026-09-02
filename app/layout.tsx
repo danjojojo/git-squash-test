@@ -11,9 +11,7 @@ import { resolveMediaUrl } from "@/lib/url.util";
 import { AppProvider } from "@/providers/app.provider";
 import { Header } from "@/components/server/layout/Header";
 import { Footer } from "@/components/server/layout/Footer";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { aptosLight, aptos, aptosSemiBold, aptosMono } from "@/lib/fonts.util";
-import { GoogleAnalyticsScript } from "@/scripts/googleAnalyticsScript";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getSiteSettings();

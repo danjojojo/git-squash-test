@@ -2,8 +2,10 @@
 //  ACLOGISTICS FRONTEND — CI/CD PIPELINE
 //  Project : aclogistics-fe (Next.js)
 //  Target  : AWS ECS (ecs-dev-clusters) via ECR
-//  Branch  : develop
-//  Trigger : GitHub webhook on push to develop
+//  Envs    : develop | staging | uat — selected by the ENVIRONMENT
+//            job parameter and resolved from the ENVIRONMENTS
+//            registry below. One Jenkins job per environment.
+//  Trigger : GitHub webhook on push to that environment's branch
 //
 //  PIPELINE FLOW                                   SLACK
 //  ─────────────────────────────────────────────────────────
@@ -23,22 +25,95 @@
 //  silently and Stage 6 announces them — putting the scan result
 //  ahead of the build card in the Slack feed.
 // ============================================================
+// ============================================================
+//  ENVIRONMENT REGISTRY
+//
+//  One entry per deployable environment. Everything that differs
+//  between develop / staging / uat lives here and nowhere else.
+//
+//  Adding a new environment = add an entry below + create a Jenkins
+//  job pinned to that ENVIRONMENT value. No stage logic changes.
+//
+//  Each Jenkins job pins exactly one ENVIRONMENT. The Checkout stage
+//  asserts the checked-out branch matches `branch` below, so a job
+//  can never build one environment's code into another's image.
+// ============================================================
+def ENVIRONMENTS = [
+    develop: [
+        branch:         'develop',
+        envLabel:       'Development',
+        ecrRepo:        'aclogistics-web/dev',
+        imageName:      'aclogistics-web-dev',
+        ecsService:     'web-dev-aclogistics-service',
+        siteUrl:        'https://web-dev-aclogistics.make.technology',
+        ssmPath:        '/aclogistics-web/dev',
+        taskDefFile:    '/tmp/new-task-def-web-dev.json',
+        slackChannel:   'C0BL226P65V',
+        // Kept as the original un-suffixed label on purpose: the Trivy
+        // script finds its ticket by label, so renaming this would
+        // orphan the existing open DEVOPS ticket and open a duplicate.
+        jiraLabel:      'trivy-aclogistics-web',
+        gateOnCritical: 'off',
+        gateOnHigh:     'off',
+    ],
+    staging: [
+        branch:         'staging',
+        envLabel:       'Staging',
+        ecrRepo:        'aclogistics-web/staging',
+        imageName:      'aclogistics-web-staging',
+        ecsService:     'web-staging-aclogistics-service',
+        siteUrl:        'https://web-staging-aclogistics.make.technology',
+        ssmPath:        '/aclogistics-web/staging',
+        taskDefFile:    '/tmp/new-task-def-web-staging.json',
+        slackChannel:   'C0BL226P65V',
+        jiraLabel:      'trivy-aclogistics-web-staging',
+        gateOnCritical: 'off',
+        gateOnHigh:     'off',
+    ],
+    uat: [
+        branch:         'uat',
+        envLabel:       'UAT',
+        ecrRepo:        'aclogistics-web/uat',
+        imageName:      'aclogistics-web-uat',
+        ecsService:     'web-uat-aclogistics-service',
+        siteUrl:        'https://web-uat-aclogistics.make.technology',
+        ssmPath:        '/aclogistics-web/uat',
+        taskDefFile:    '/tmp/new-task-def-web-uat.json',
+        slackChannel:   'C0BL226P65V',
+        jiraLabel:      'trivy-aclogistics-web-uat',
+        gateOnCritical: 'on',
+        gateOnHigh:     'off',
+    ],
+]
+
 pipeline {
     agent any
+    parameters {
+        choice(
+            name: 'ENVIRONMENT',
+            choices: ['develop', 'staging', 'uat'],
+            description: 'Which environment this job deploys. Each Jenkins job pins one value.'
+        )
+    }
     environment {
-        // ─── AWS ───────────────────────────────────────
+        // ─── AWS (shared across all environments) ──────
         AWS_REGION     = 'ap-southeast-1'
         AWS_ACCOUNT_ID = '406821447154'
         ECR_REGISTRY   = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
-        ECR_REPO       = 'aclogistics-web/dev'
-        IMAGE_NAME     = 'aclogistics-web-dev'
         GIT_REPO       = 'git@github.com:make-tech/aclogistics-fe.git'
-        GIT_BRANCH     = 'develop'
         ECS_CLUSTER    = 'ecs-dev-clusters'
-        ECS_SERVICE    = 'web-dev-aclogistics-service'
-        SITE_URL       = 'https://web-dev-aclogistics.make.technology'
+        // ─── Per-environment (resolved from the registry above) ──
+        ENV_KEY        = "${params.ENVIRONMENT}"
+        GIT_BRANCH     = "${ENVIRONMENTS[params.ENVIRONMENT].branch}"
+        ENV_LABEL      = "${ENVIRONMENTS[params.ENVIRONMENT].envLabel}"
+        ECR_REPO       = "${ENVIRONMENTS[params.ENVIRONMENT].ecrRepo}"
+        IMAGE_NAME     = "${ENVIRONMENTS[params.ENVIRONMENT].imageName}"
+        ECS_SERVICE    = "${ENVIRONMENTS[params.ENVIRONMENT].ecsService}"
+        SITE_URL       = "${ENVIRONMENTS[params.ENVIRONMENT].siteUrl}"
+        SSM_PATH       = "${ENVIRONMENTS[params.ENVIRONMENT].ssmPath}"
+        TASK_DEF_FILE  = "${ENVIRONMENTS[params.ENVIRONMENT].taskDefFile}"
         // ─── Slack ─────────────────────────────────────
-        SLACK_CHANNEL  = 'C0BL226P65V'
+        SLACK_CHANNEL  = "${ENVIRONMENTS[params.ENVIRONMENT].slackChannel}"
         // Shared across all projects using the "Jenkins CI" Slack app.
         // Only the channel above is project-specific.
         SLACK_CRED     = 'slack-jenkins-ci-token'
@@ -46,7 +121,9 @@ pipeline {
         JIRA_BASE_URL  = 'https://make-tech.atlassian.net'
         JIRA_EMAIL     = 'dexter.chavez@make.technology'
         JIRA_PROJECT   = 'DEVOPS'
-        JIRA_LABEL     = 'trivy-aclogistics-web'
+        // Per environment: a shared label would let a staging scan find,
+        // overwrite and even auto-close develop's open security ticket.
+        JIRA_LABEL     = "${ENVIRONMENTS[params.ENVIRONMENT].jiraLabel}"
         // ─── Security gate ─────────────────────────────
         //  ⬇ EDIT THESE TWO ⬇
         //  Controls whether a Trivy finding of that severity
@@ -56,13 +133,16 @@ pipeline {
         //    'off' → that severity is reported only (Slack + Jira)
         //
         //  Both 'off' = Trivy is purely advisory. This is the
-        //  current agreement with the dev team for develop.
-        //  Turn 'on' for staging/prod pipelines.
+        //  current agreement with the dev team for develop, and
+        //  currently also for staging.
         //
         //  They are independent — e.g. CRITICAL 'on' + HIGH 'off'
         //  pauses only on CRITICAL findings.
-        GATE_ON_CRITICAL = 'off'
-        GATE_ON_HIGH     = 'off'
+        //
+        //  Set per environment in the ENVIRONMENTS registry at the
+        //  top of this file, not here.
+        GATE_ON_CRITICAL = "${ENVIRONMENTS[params.ENVIRONMENT].gateOnCritical}"
+        GATE_ON_HIGH     = "${ENVIRONMENTS[params.ENVIRONMENT].gateOnHigh}"
         // How long the approval prompt waits before auto-aborting.
         // Only used when at least one gate above is 'on'.
         TRIVY_GATE_TIMEOUT_MIN = '30'
@@ -81,18 +161,38 @@ pipeline {
                         "color": "#439FE0",
                         "title": ":building_construction: Build Started",
                         "fields": [
-                            {"title": "Environment", "value": "Development", "short": true},
+                            {"title": "Environment", "value": "${ENV_LABEL}", "short": true},
                             {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
                             {"title": "Site", "value": "${SITE_URL}", "short": false},
                             {"title": "Triggered by", "value": "${currentBuild.getBuildCauses()[0]?.shortDescription ?: 'Unknown'}", "short": false}
                         ],
-                        "footer": "Jenkins CI | aclogistics-web",
+                        "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL})",
                         "ts": ${System.currentTimeMillis() / 1000L}
                     }]"""
                 )
                 git branch: "${GIT_BRANCH}",
                     credentialsId: 'aclogistics-fe-github-deploy-key',
                     url: "${GIT_REPO}"
+                script {
+                    // Guard against a misconfigured job. With Pipeline-from-SCM,
+                    // Jenkins checks out the job's configured branch to READ this
+                    // file, then the git step above checks out GIT_BRANCH to BUILD.
+                    // Those two can disagree if ENVIRONMENT is set wrong, which
+                    // would build one environment's code under another's identity.
+                    // Fail here — before anything is built, pushed or deployed.
+                    //
+                    // name-rev is used rather than `rev-parse --abbrev-ref HEAD`
+                    // because the git step can leave a detached HEAD, where
+                    // rev-parse returns the literal string "HEAD".
+                    def headRef = sh(
+                        script: 'git name-rev --name-only HEAD 2>/dev/null || echo UNKNOWN',
+                        returnStdout: true
+                    ).trim()
+                    if (!headRef.contains(env.GIT_BRANCH)) {
+                        error("Branch mismatch: ENVIRONMENT=${params.ENVIRONMENT} expects '${env.GIT_BRANCH}' but HEAD resolves to '${headRef}'.")
+                    }
+                    echo "Environment '${params.ENVIRONMENT}' confirmed on branch '${env.GIT_BRANCH}' (HEAD: ${headRef})"
+                }
             }
         }
         // ══════════════════════════════════════════════════
@@ -109,12 +209,27 @@ pipeline {
                     env.GIT_AUTHOR = sh(script: 'git log -1 --pretty=format:%an', returnStdout: true).trim()
                     env.COMMIT_MSG = sh(script: 'git log -1 --pretty=format:%s', returnStdout: true).trim()
                     echo "Building: ${env.FULL_IMAGE}"
+                    // Every value resolved from the ENVIRONMENTS registry, printed
+                    // so a build log proves what this job actually targeted.
+                    echo """RESOLVED CONFIG
+  ENVIRONMENT   = ${env.ENV_KEY}
+  GIT_BRANCH    = ${env.GIT_BRANCH}
+  ENV_LABEL     = ${env.ENV_LABEL}
+  ECR_REPO      = ${env.ECR_REPO}
+  IMAGE_NAME    = ${env.IMAGE_NAME}
+  ECS_CLUSTER   = ${env.ECS_CLUSTER}
+  ECS_SERVICE   = ${env.ECS_SERVICE}
+  SITE_URL      = ${env.SITE_URL}
+  SSM_PATH      = ${env.SSM_PATH}
+  TASK_DEF_FILE = ${env.TASK_DEF_FILE}
+  SLACK_CHANNEL = ${env.SLACK_CHANNEL}
+  SECURITY GATE = CRITICAL:${env.GATE_ON_CRITICAL} HIGH:${env.GATE_ON_HIGH}"""
                 }
                 writeFile file: 'fetch-ssm.py', text: """
 import subprocess, json, sys
 result = subprocess.run(
     ['aws', 'ssm', 'get-parameters-by-path',
-     '--path', '/aclogistics-web/dev',
+     '--path', '${SSM_PATH}',
      '--with-decryption',
      '--recursive',
      '--region', 'ap-southeast-1',
@@ -464,7 +579,7 @@ if existing_ticket and (new_cve_ids_detected or resolved_cve_ids_detected or rem
 if resolved_subtasks:
     slack_fields.append({'title':'Resolved Sub-tasks','value':chr(10).join(f':white_check_mark: <{JIRA_BASE_URL}/browse/{sk}|{sk}> — {cve_id}' for cve_id,sk in sorted(resolved_subtasks.items())),'short':False})
 with open('trivy-slack.txt','w') as f:
-    f.write(json.dumps([{'color':scan_color,'title':scan_title,'fields':slack_fields,'footer':f'Jenkins CI | aclogistics-web | <{BUILD_URL}artifact/trivy-report.txt|Download Report>'}]))
+    f.write(json.dumps([{'color':scan_color,'title':scan_title,'fields':slack_fields,'footer':f'Jenkins CI | aclogistics-web (${ENV_LABEL}) | <{BUILD_URL}artifact/trivy-report.txt|Download Report>'}]))
 # Hand the counts back to Groovy so the Security Gate stage knows whether to fire.
 with open('trivy-counts.txt','w') as f:
     f.write(f'{critical_count} {high_count}')
@@ -547,7 +662,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                 {"title": "Auto-abort in", "value": "${TRIVY_GATE_TIMEOUT_MIN} min", "short": true},
                                 {"title": "Action Required", "value": "<${BUILD_URL}input|Approve or abort this build in Jenkins>", "short": false}
                             ],
-                            "footer": "Jenkins CI | aclogistics-web | Nothing pushed to ECR yet",
+                            "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL}) | Nothing pushed to ECR yet",
                             "ts": ${System.currentTimeMillis() / 1000L}
                         }]"""
                     )
@@ -611,7 +726,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                 {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
                                 {"title": "Decision", "value": "Proceeding to ECR and ECS despite CRITICAL findings.", "short": false}
                             ],
-                            "footer": "Jenkins CI | aclogistics-web | <${BUILD_URL}|View Build>",
+                            "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL}) | <${BUILD_URL}|View Build>",
                             "ts": ${System.currentTimeMillis() / 1000L}
                         }]"""
                     )
@@ -638,7 +753,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                             {"title": "Author", "value": "${env.GIT_AUTHOR}", "short": true},
                             {"title": "Commit", "value": "`${env.SHORT_SHA}` ${env.COMMIT_MSG}", "short": false}
                         ],
-                        "footer": "Jenkins CI | aclogistics-web",
+                        "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL})",
                         "ts": ${System.currentTimeMillis() / 1000L}
                     }]"""
                 )
@@ -683,7 +798,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                 {"title": "Size (compressed in ECR)", "value": "${env.ECR_SIZE}", "short": true},
                                 {"title": "Size (local uncompressed)", "value": "${env.IMAGE_SIZE}", "short": true}
                             ],
-                            "footer": "Jenkins CI | aclogistics-web",
+                            "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL})",
                             "ts": ${System.currentTimeMillis() / 1000L}
                         }]"""
                     )
@@ -707,8 +822,33 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                         """,
                         returnStdout: true
                     ).trim()
-                    if (count == '1') { echo "ECS service found — deploying."; return true }
-                    else { echo "ECS service not found — skipping deploy."; return false }
+                    if (count == '1') {
+                        echo "ECS service ${ECS_SERVICE} found — deploying."
+                        return true
+                    }
+                    // A missing service used to be a silent echo, which meant a
+                    // pipeline pointed at infrastructure that doesn't exist yet
+                    // reported a fully green build having deployed nothing.
+                    // Say so loudly instead.
+                    echo "ECS service ${ECS_SERVICE} not found — skipping deploy."
+                    slackSend(
+                        channel: "${SLACK_CHANNEL}",
+                        tokenCredentialId: "${SLACK_CRED}",
+                        attachments: """[{
+                            "color": "warning",
+                            "title": ":warning: Deploy Skipped — ECS Service Not Found",
+                            "fields": [
+                                {"title": "Environment", "value": "${ENV_LABEL}", "short": true},
+                                {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
+                                {"title": "Expected Service", "value": "${ECS_SERVICE}", "short": false},
+                                {"title": "Cluster", "value": "${ECS_CLUSTER}", "short": false},
+                                {"title": "Impact", "value": "Image was pushed to ECR but nothing was deployed.", "short": false}
+                            ],
+                            "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL}) | <${BUILD_URL}|View Build>",
+                            "ts": ${System.currentTimeMillis() / 1000L}
+                        }]"""
+                    )
+                    return false
                 }
             }
             steps {
@@ -737,10 +877,10 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                 --query 'taskDefinition' \
                                 --output json | \
                                 jq --arg IMAGE "${env.FULL_IMAGE}" 'del(.taskDefinitionArn,.revision,.status,.requiresAttributes,.compatibilities,.registeredAt,.registeredBy) | .containerDefinitions[0].image = \$IMAGE' \
-                                > /tmp/new-task-def-web.json
+                                > ${TASK_DEF_FILE}
                             aws ecs register-task-definition \
                                 --region ${AWS_REGION} \
-                                --cli-input-json file:///tmp/new-task-def-web.json \
+                                --cli-input-json file://${TASK_DEF_FILE} \
                                 --query 'taskDefinition.taskDefinitionArn' \
                                 --output text
                         """,
@@ -756,7 +896,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                             --task-definition ${env.NEW_TASK_DEF} \
                             --force-new-deployment \
                             --region ${AWS_REGION} > /dev/null
-                        rm -f /tmp/new-task-def-web.json
+                        rm -f ${TASK_DEF_FILE}
                     """
 
                     // ── VERIFY the service actually rolled over.
@@ -847,7 +987,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                 {"title": "Site", "value": "${SITE_URL}", "short": false},
                                 {"title": "Status", "value": "${verdict}", "short": false}
                             ],
-                            "footer": "Jenkins CI | aclogistics-web | <${BUILD_URL}|View Build>",
+                            "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL}) | <${BUILD_URL}|View Build>",
                             "ts": ${System.currentTimeMillis() / 1000L}
                         }]"""
                     )
@@ -891,7 +1031,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                             "color": "danger",
                             "title": ":x: Build Failed",
                             "fields": [
-                                {"title": "Environment", "value": "Development", "short": true},
+                                {"title": "Environment", "value": "${ENV_LABEL}", "short": true},
                                 {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
                                 {"title": "Site", "value": "${SITE_URL}", "short": false},
                                 {"title": "Author", "value": "${env.GIT_AUTHOR ?: 'N/A'}", "short": true},

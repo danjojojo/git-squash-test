@@ -19,7 +19,7 @@ export function BrandsModal({ brand, trigger }: BrandsModalProps) {
 
   if (!brand) return null;
   const { title, logo, details, dateIntegrated, coreServices } = brand;
-  const sanitizedContent = details ? sanitizeHtml(details) : null;
+  const sanitizedContent = details ? sanitizeHtml(details).trim() : null;
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>

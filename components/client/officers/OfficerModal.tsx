@@ -23,7 +23,7 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
   const { isOpen, setIsOpen } = useModal();
   if (!officer) return null;
   const { name, position, dateAppointed, details, profilePicture } = officer;
-  const sanitizedContent = details ? sanitizeHtml(details) : null;
+  const sanitizedContent = details ? sanitizeHtml(details).trim() : null;
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>

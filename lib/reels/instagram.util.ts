@@ -25,9 +25,9 @@ export const instagram: ReelMethods = {
       return imgMatch[1].replace(/&amp;/g, "&");
     }
 
-    // Fallback: check for preload link with scontent CDN image
+    // Fallback: check for img with scontent CDN image
     const preloadMatch = html.match(
-      /<link[^>]+rel="preload"[^>]+as="image"[^>]+href="(https:\/\/scontent[^"]+)"/i
+      /<img(?=[^>]*style="object-fit:cover")[^>]+src="(https:\/\/scontent[^"]+)"/i
     );
     return preloadMatch?.[1]?.replace(/&amp;/g, "&");
   },

@@ -11,7 +11,8 @@ export const instagram: ReelMethods = {
       next: { revalidate: 86400 },
     });
     if (!res.ok) return undefined;
-    return await res.text();
+    const data = await res.text();
+    return data;
   },
 
   getThumbnail: (html: string) => {
@@ -19,7 +20,16 @@ export const instagram: ReelMethods = {
     const imgMatch = html.match(
       /<img[^>]+src="(https:\/\/instagram\.fmnl\d+-\d+\.fna\.fbcdn\.net\/v\/t\d+\.\d+-\d+\/[^"]+)"/i
     );
-    return imgMatch?.[1]?.replace(/&amp;/g, "&");
+
+    if (imgMatch?.[1]) {
+      return imgMatch[1].replace(/&amp;/g, "&");
+    }
+
+    // Fallback: check for preload link with scontent CDN image
+    const preloadMatch = html.match(
+      /<link[^>]+rel="preload"[^>]+as="image"[^>]+href="(https:\/\/scontent[^"]+)"/i
+    );
+    return preloadMatch?.[1]?.replace(/&amp;/g, "&");
   },
 
   getTitle: (html: string) => {

@@ -1,4 +1,4 @@
-import type { ReelPlatform, SocialPlatform } from "@/types/sections/reels.types";
+import type { SocialPlatform } from "@/types/sections/reels.types";
 
 export const REELS_HEADERS = {
   FACEBOOK: {

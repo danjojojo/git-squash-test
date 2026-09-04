@@ -18,7 +18,7 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
   const ctaHref = getCtaHref(cta);
   return (
     <section className="relative flex min-h-screen w-full flex-col overflow-hidden sm:min-h-full md:min-h-full lg:min-h-full">
-      {backgroundMedia && (
+      {backgroundMedia?.url && (
         <div className="absolute inset-0 bg-black z-1 opacity-30" />
       )}
       {backgroundMedia?.mime.startsWith("image") && backgroundMedia?.url && (

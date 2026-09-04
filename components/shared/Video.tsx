@@ -19,7 +19,7 @@ export function Video({ url }: { url: string }) {
           <video
             src={`${videoUrl}#t=0.1`}
             className="size-full object-cover"
-            preload="auto"
+            preload="metadata"
             muted
             playsInline
           />

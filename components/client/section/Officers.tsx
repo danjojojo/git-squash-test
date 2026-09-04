@@ -41,7 +41,7 @@ export function Officers({ data }: OfficersProps) {
           </div>
         </GSAPFade>
 
-        <GSAPFade flow="fade-to-top" stagger={0.3}>
+        <GSAPFade flow="fade-to-top" stagger={0.3} className="w-full">
           {officers && officers.length > 0 && (
             <div className="relative z-3 flex w-full flex-wrap justify-center gap-5">
               {officers.map((officer, index) => {
@@ -49,7 +49,7 @@ export function Officers({ data }: OfficersProps) {
                 return (
                   <div
                     key={officer.name + index}
-                    className="fade-to-top w-full max-w-[363.3333px] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"
+                    className="fade-to-top w-full max-w-[363.3333px]"
                   >
                     <OfficerCard officer={officer} />
                   </div>

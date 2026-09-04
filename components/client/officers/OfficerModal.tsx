@@ -22,8 +22,8 @@ interface OfficerModalProps {
 export function OfficerModal({ officer, trigger }: OfficerModalProps) {
   const { isOpen, setIsOpen } = useModal();
   if (!officer) return null;
-  const { name, position, dateAppointed, content, profilePicture } = officer;
-  const sanitizedContent = content ? sanitizeHtml(content) : null;
+  const { name, position, dateAppointed, details, profilePicture } = officer;
+  const sanitizedContent = details ? sanitizeHtml(details) : null;
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -79,12 +79,12 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
                 <p className="lg:desktop-label-xs text-ac-orange">{position}</p>
               </div>
 
-              {sanitizedContent && (
-                <div
-                  className="universal-body-m text-charcoal-gray whitespace-pre-line"
-                  dangerouslySetInnerHTML={{ __html: sanitizedContent }}
-                />
-              )}
+              <div
+                className="universal-body-m text-charcoal-gray whitespace-pre-line"
+                dangerouslySetInnerHTML={{
+                  __html: sanitizedContent ?? "No available content.",
+                }}
+              />
             </div>
           </div>
         </DialogPrimitive.Popup>

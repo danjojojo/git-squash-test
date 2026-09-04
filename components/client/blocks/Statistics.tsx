@@ -22,7 +22,7 @@ export function Statistics({ data, enableLightTrail }: StatisticsProps) {
       {enableLightTrail && <MiddleLine className="h-full" />}
       <View
         className={cn(
-          "fade-to-top grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4  overflow-hidden",
+          "fade-to-top grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4  overflow-hidden z-3",
           enableLightTrail ? "mr-2 lg:mr-0" : ""
         )}
       >
@@ -57,7 +57,7 @@ export function Statistics({ data, enableLightTrail }: StatisticsProps) {
           />
         </div>
       </View>
-      <div className="absolute bottom-[-30px] right-[-200px] h-[207px] lg:w-1/2 w-full z-1">
+      <div className="absolute bottom-[-30px] right-[-200px] h-[207px] lg:w-1/2 w-full z-1 lg:hidden block">
           <Image
             src="/visuals/light_trail.png"
             alt="Light trail"

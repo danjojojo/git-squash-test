@@ -19,7 +19,7 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
   return (
     <section className="relative flex min-h-screen w-full flex-col overflow-hidden sm:min-h-full md:min-h-full lg:min-h-full">
       {backgroundMedia && (
-        <div className="absolute inset-0 bg-black z-1 opacity-20" />
+        <div className="absolute inset-0 bg-black z-1 opacity-30" />
       )}
       {backgroundMedia?.mime.startsWith("image") && backgroundMedia?.url && (
         <Image

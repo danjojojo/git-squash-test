@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Play } from "lucide-react";
-import { decodeHtmlEntities } from "@/lib/html.util";
 import type { ReelPlatform } from "@/types/sections/reels.types";
 import type { ReelSlideProps } from "@/types/reels/reel-slide.types";
 
@@ -56,7 +55,7 @@ export function ReelSlide({
         <button
           type="button"
           onClick={() => onPlayClick(reel)}
-          aria-label={`Play reel: ${decodeHtmlEntities(reel.title)}`}
+          aria-label={`Play reel: ${reel.title}`}
           className="absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white transition-transform hover:scale-110"
         >
           <Play size={32} className="text-ayala-blue ml-0.5" strokeWidth={1} />
@@ -85,7 +84,7 @@ export function ReelSlide({
         )}
 
         <p className="lg:desktop-label-s mobile-label-s text-ac-white line-clamp-3">
-          {decodeHtmlEntities(reel.title)}
+          {reel.title}
         </p>
       </div>
     </div>

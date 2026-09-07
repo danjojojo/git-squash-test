@@ -14,7 +14,7 @@ export function BrandCard({ brand, className }: BrandCardProps) {
     <div
       className={cn(
         className,
-        "border-light-gray flex h-[460px] flex-col items-center gap-4 border bg-white p-6"
+        "border-light-gray flex h-[460px] w-full flex-col items-center gap-4 border bg-white p-6"
       )}
     >
       <div className="relative h-[134px] w-full overflow-hidden lg:h-[152px] lg:w-[377px]">

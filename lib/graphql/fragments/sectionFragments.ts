@@ -370,7 +370,7 @@ export const BRANDS_FRAGMENT = gql`
       }
       dateIntegrated
       coreServices
-      content
+      details
     }
   }
   ${TEXT.OVERLINE_TITLE_SUBTITLE_FRAGMENT}

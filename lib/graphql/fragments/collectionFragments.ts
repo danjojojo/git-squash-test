@@ -52,7 +52,7 @@ export const OFFICER_FRAGMENT = gql`
     name
     position
     dateAppointed
-    content
+    details
   }
   ${MEDIA_FRAGMENT}
 `;

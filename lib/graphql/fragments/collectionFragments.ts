@@ -13,10 +13,6 @@ export const PAGE_FOR_HEADER_FRAGMENT = gql`
   fragment PageForHeaderFragment on Page {
     title
     slug
-    headerMegaMenu {
-      hasDropdownMenu
-      content
-    }
   }
 `;
 

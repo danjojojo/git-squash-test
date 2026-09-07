@@ -11,6 +11,7 @@ import { CookieModal } from "@/components/client/cookies/CookieModal";
 import { GoogleAnalyticsProvider } from "./google-analytics.provider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AppProviderProps } from "@/types/provider.types";
+import { HeaderProvider } from "./header.provider";
 
 if (
   typeof window !== "undefined" &&
@@ -55,8 +56,10 @@ export function AppProvider({ children, global }: AppProviderProps) {
                   cookieConsent: global.cookieConsent,
                 }}
               >
-                {children}
-                <CookieModal />
+                <HeaderProvider>
+                  {children}
+                  <CookieModal />
+                </HeaderProvider>
               </GlobalProvider>
             </LenisProvider>
           </RecaptchaV3Provider>

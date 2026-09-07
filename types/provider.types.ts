@@ -28,3 +28,7 @@ export interface LenisProviderProps {
 export interface MapPinProviderProps {
   children: ReactNode;
 }
+
+export interface HeaderProviderProps {
+  children: ReactNode;
+}

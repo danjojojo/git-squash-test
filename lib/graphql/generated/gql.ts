@@ -31,7 +31,7 @@ type Documents = {
     "\n  fragment FeaturedRedirectionFragment on ComponentCardFeaturedRedirection {\n    __typename\n    id\n    variant\n    type\n    service {\n      title\n      slug\n      excerpt\n    }\n    industry {\n      title\n      slug\n      excerpt\n    }\n    ctaLabel\n    card {\n      ...CardFragment\n    }\n  }\n  \n": typeof types.FeaturedRedirectionFragmentFragmentDoc,
     "\n  fragment JobListingFragment on ComponentCareersJobListing {\n    __typename\n    text {\n      ...OverlineTitleFragment\n    }\n  }\n  \n": typeof types.JobListingFragmentFragmentDoc,
     "\n  fragment PageFragment on Page {\n    __typename\n    title\n    slug\n  }\n": typeof types.PageFragmentFragmentDoc,
-    "\n  fragment PageForHeaderFragment on Page {\n    title\n    slug\n    headerMegaMenu {\n      hasDropdownMenu\n      content\n    }\n  }\n": typeof types.PageForHeaderFragmentFragmentDoc,
+    "\n  fragment PageForHeaderFragment on Page {\n    title\n    slug\n  }\n": typeof types.PageForHeaderFragmentFragmentDoc,
     "\n  fragment ServiceFragment on Service {\n    title\n    slug\n    excerpt\n    featuredImage {\n      ...MediaFragment\n    }\n  }\n  \n": typeof types.ServiceFragmentFragmentDoc,
     "\n  fragment IndustryFragment on Industry {\n    title\n    slug\n    excerpt\n    featuredImage {\n      ...MediaFragment\n    }\n  }\n  \n": typeof types.IndustryFragmentFragmentDoc,
     "\n  fragment OfficerFragment on Officer {\n    profilePicture {\n      ...MediaFragment\n    }\n    name\n    position\n    dateAppointed\n    details\n  }\n  \n": typeof types.OfficerFragmentFragmentDoc,
@@ -141,7 +141,7 @@ const documents: Documents = {
     "\n  fragment FeaturedRedirectionFragment on ComponentCardFeaturedRedirection {\n    __typename\n    id\n    variant\n    type\n    service {\n      title\n      slug\n      excerpt\n    }\n    industry {\n      title\n      slug\n      excerpt\n    }\n    ctaLabel\n    card {\n      ...CardFragment\n    }\n  }\n  \n": types.FeaturedRedirectionFragmentFragmentDoc,
     "\n  fragment JobListingFragment on ComponentCareersJobListing {\n    __typename\n    text {\n      ...OverlineTitleFragment\n    }\n  }\n  \n": types.JobListingFragmentFragmentDoc,
     "\n  fragment PageFragment on Page {\n    __typename\n    title\n    slug\n  }\n": types.PageFragmentFragmentDoc,
-    "\n  fragment PageForHeaderFragment on Page {\n    title\n    slug\n    headerMegaMenu {\n      hasDropdownMenu\n      content\n    }\n  }\n": types.PageForHeaderFragmentFragmentDoc,
+    "\n  fragment PageForHeaderFragment on Page {\n    title\n    slug\n  }\n": types.PageForHeaderFragmentFragmentDoc,
     "\n  fragment ServiceFragment on Service {\n    title\n    slug\n    excerpt\n    featuredImage {\n      ...MediaFragment\n    }\n  }\n  \n": types.ServiceFragmentFragmentDoc,
     "\n  fragment IndustryFragment on Industry {\n    title\n    slug\n    excerpt\n    featuredImage {\n      ...MediaFragment\n    }\n  }\n  \n": types.IndustryFragmentFragmentDoc,
     "\n  fragment OfficerFragment on Officer {\n    profilePicture {\n      ...MediaFragment\n    }\n    name\n    position\n    dateAppointed\n    details\n  }\n  \n": types.OfficerFragmentFragmentDoc,
@@ -319,7 +319,7 @@ export function gql(source: "\n  fragment PageFragment on Page {\n    __typename
 /**
  * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function gql(source: "\n  fragment PageForHeaderFragment on Page {\n    title\n    slug\n    headerMegaMenu {\n      hasDropdownMenu\n      content\n    }\n  }\n"): (typeof documents)["\n  fragment PageForHeaderFragment on Page {\n    title\n    slug\n    headerMegaMenu {\n      hasDropdownMenu\n      content\n    }\n  }\n"];
+export function gql(source: "\n  fragment PageForHeaderFragment on Page {\n    title\n    slug\n  }\n"): (typeof documents)["\n  fragment PageForHeaderFragment on Page {\n    title\n    slug\n  }\n"];
 /**
  * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

@@ -1,7 +1,8 @@
-import { instagram } from "@/lib/reels/instagram.util";
-import { facebook } from "@/lib/reels/facebook.util";
+import { decode } from "html-entities";
 import { tiktok } from "@/lib/reels/tiktok.util";
 import { youtube } from "@/lib/reels/youtube.util";
+import { facebook } from "@/lib/reels/facebook.util";
+import { instagram } from "@/lib/reels/instagram.util";
 import type {
   ReelItem,
   ReelPlatform,
@@ -165,9 +166,11 @@ export async function enrichReels(
         fetchMetadata(reel.url, platform),
       ]);
 
+      const title = reel.title ?? metadata?.title;
+
       return {
         url: resolvedUrl,
-        title: reel.title ?? metadata?.title,
+        title: title ? decode(title) : title,
         thumbnail: metadata?.thumbnail,
         html: metadata?.html,
         author: metadata?.author,

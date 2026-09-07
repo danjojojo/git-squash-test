@@ -2,6 +2,7 @@ import { gql } from "graphql-tag";
 import * as COLLECTION from "@/lib/graphql/fragments/collectionFragments";
 import * as GLOBAL from "@/lib/graphql/fragments/globalFragments";
 import * as TEXT from "@/lib/graphql/fragments/textFragments";
+import * as HEADER from "@/lib/graphql/fragments/headerFragments";
 
 export const HEADER_QUERY = gql`
   query Header($status: PublicationStatus) {
@@ -15,14 +16,33 @@ export const HEADER_QUERY = gql`
       cta {
         ...CTAFragment
       }
-      pages(pagination: { limit: 6 }) {
-        ...PageForHeaderFragment
+      navigation {
+        home {
+          ...NavigationBaseFragment
+        }
+        aboutUs {
+          ...NavigationBaseFragment
+        }
+        services {
+          ...NavigationServicesFragment
+        }
+        industries {
+          ...NavigationIndustriesFragment
+        }
+        stories {
+          ...NavigationBaseFragment
+        }
+        careers {
+          ...NavigationBaseFragment
+        }
       }
     }
   }
   ${GLOBAL.MEDIA_FRAGMENT}
   ${GLOBAL.CTA_FRAGMENT}
-  ${COLLECTION.PAGE_FOR_HEADER_FRAGMENT}
+  ${HEADER.NAVIGATION_BASE}
+  ${HEADER.NAVIGATION_SERVICES}
+  ${HEADER.NAVIGATION_INDUSTRIES}
 `;
 
 export const FOOTER_QUERY = gql`

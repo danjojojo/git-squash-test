@@ -1,15 +1,84 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import type { MegaMenuType } from "../types/layout/header.types";
+import { useEffect, useState } from "react";
+import type {
+  ToggleMenu,
+  MenuState,
+  MobileHeader,
+} from "@/types/layout/header.types";
 
-export function useHeader(transparent: boolean) {
+export function useHeader() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  const [openMenu, setOpenMenu] = useState<MegaMenuType | null>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileSub, setMobileSub] = useState<MegaMenuType | null>(null);
+  const [scrolled, setScrolled] = useState<boolean>(false);
+  const transparent = (pathname && pathname.split("/")[1] === "") || false;
+
+  const [megaMenu, setMegaMenu] = useState<MenuState>({
+    open: false,
+    title: null,
+    url: null,
+    items: null,
+  });
+
+  const [mobileHeader, setMobileHeader] = useState<MobileHeader>({
+    open: false,
+    menu: {
+      open: false,
+      title: null,
+      url: null,
+      items: null,
+    },
+  });
+
+  const toggleMegaMenu = ({ title, menuUrl, items }: ToggleMenu) => {
+    setMegaMenu((prev) => ({
+      open: prev.title === title ? !prev.open : true,
+      title: prev.title === title ? null : title,
+      url: menuUrl,
+      items,
+    }));
+  };
+
+  const toggleMobileHeader = () => {
+    setMobileHeader((prev) => ({
+      open: !prev.open,
+      menu: null,
+    }));
+  };
+
+  const toggleMobileMenu = ({ title, menuUrl, items }: ToggleMenu) => {
+    setMobileHeader((prev) => ({
+      open: true,
+      menu: {
+        open: prev?.menu?.title === title ? !prev.open : true,
+        title: prev?.menu?.title === title ? null : title,
+        url: menuUrl,
+        items,
+      },
+    }));
+  };
+
+  const closeMegaMenu = () => {
+    setMegaMenu({
+      open: false,
+    });
+  };
+
+  const closeMobileHeader = () => {
+    setMobileHeader({
+      open: false,
+      menu: null,
+    });
+  };
+
+  const closeMobileMenu = () => {
+    setMobileHeader({
+      open: true,
+      menu: null,
+    });
+  };
+
+  const isFilled = !transparent || scrolled || megaMenu.open;
 
   useEffect(() => {
     if (!transparent) return;
@@ -21,35 +90,32 @@ export function useHeader(transparent: boolean) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setOpenMenu(null);
-      setMobileMenuOpen(false);
-      setMobileSub(null);
+      closeMegaMenu();
+      if (mobileHeader.menu?.open) {
+        closeMobileMenu();
+      } else {
+        closeMobileHeader();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [mobileHeader]);
 
   useEffect(() => {
-    setOpenMenu(null);
-    setMobileMenuOpen(false);
-    setMobileSub(null);
+    closeMegaMenu();
+    closeMobileHeader();
   }, [pathname]);
 
-  const toggleMenu = useCallback(
-    (type: MegaMenuType) =>
-      setOpenMenu((prev) => (prev === type ? null : type)),
-    []
-  );
-
   return {
-    isFilled: !transparent || scrolled || openMenu !== null,
-    openMenu,
-    setOpenMenu,
-    mobileMenuOpen,
-    setMobileMenuOpen,
-    mobileSub,
-    setMobileSub,
-    toggleMenu,
+    isFilled,
     pathname,
+    megaMenu,
+    mobileHeader,
+    toggleMegaMenu,
+    closeMegaMenu,
+    toggleMobileHeader,
+    closeMobileHeader,
+    toggleMobileMenu,
+    closeMobileMenu,
   };
 }

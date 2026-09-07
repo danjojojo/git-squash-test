@@ -1,40 +1,53 @@
 import type {
   HeaderQuery,
-  IndustriesTabsQuery,
-  ServicesTabsQuery,
+  NavigationBaseFragmentFragment,
+  NavigationIndustriesFragmentFragment,
+  NavigationServicesFragmentFragment,
 } from "@/lib/graphql/generated/graphql";
 
 export type NavHeaderData = NonNullable<HeaderQuery["header"]>;
-export type NavPage = NonNullable<NonNullable<NavHeaderData["pages"]>[number]>;
-export type NavCta = NonNullable<NavHeaderData["cta"]>;
-export type NavServiceItem = NonNullable<
-  NonNullable<ServicesTabsQuery["services"]>[number]
->;
-export type NavIndustryItem = NonNullable<
-  NonNullable<IndustriesTabsQuery["industries"]>[number]
->;
-export type MegaMenuType = "Services" | "Industries";
+
+// FOR COMPONENTS
 
 export type HeaderClientProps = {
   header: NavHeaderData;
-  services: ServicesTabsQuery["services"];
-  industries: IndustriesTabsQuery["industries"];
 };
 
-export type MegaMenuProps = {
-  openMenu: MegaMenuType;
-  megaMenuPage: NavPage | undefined;
-  megaMenuItems: NavServiceItem[] | NavIndustryItem[];
-  onClose: () => void;
-};
-
-export type MobileMenuProps = {
+export type MobileHeaderProps = {
   header: NavHeaderData;
-  pages: NavPage[];
-  services: NavServiceItem[];
-  industries: NavIndustryItem[];
-  mobileSub: MegaMenuType | null;
-  setMobileSub: (type: MegaMenuType | null) => void;
-  onClose: () => void;
-  pathname: string;
 };
+
+export interface NavigationProps extends NavigationBaseFragmentFragment {
+  items?:
+    | NavigationServicesFragmentFragment["services"]
+    | NavigationIndustriesFragmentFragment["industries"];
+}
+
+export interface MenuProps {
+  type: "hamburger" | "close";
+}
+
+export interface LogoProps {
+  header: NavHeaderData;
+  type: "desktop" | "mobile";
+}
+
+// FOR HEADER CONTEXT
+
+export interface ToggleMenu {
+  title: string;
+  menuUrl: string;
+  items: NavigationProps["items"];
+}
+
+export interface MenuState {
+  open: boolean;
+  title?: string | null;
+  url?: string | null;
+  items?: NavigationProps["items"] | null;
+}
+
+export interface MobileHeader {
+  open: boolean;
+  menu?: MenuState | null;
+}

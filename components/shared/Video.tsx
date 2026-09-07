@@ -1,6 +1,7 @@
 "use client";
 
-import { Play, X } from "lucide-react";
+import { Play } from "lucide-react";
+import { XIcon } from "@phosphor-icons/react";
 import { useModal } from "@/hooks/useModal";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
@@ -16,7 +17,7 @@ export function Video({ url }: { url: string }) {
       <div className="w-full flex-none">
         <div className="relative aspect-video w-full">
           <video
-            src={videoUrl}
+            src={`${videoUrl}#t=0.1`}
             className="size-full object-cover"
             preload="metadata"
             muted
@@ -49,13 +50,13 @@ export function Video({ url }: { url: string }) {
             <div className="relative">
               <DialogPrimitive.Close
                 onClick={() => setIsOpen(false)}
-                className="absolute -top-10 right-0 flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/40"
+                className="absolute -top-10 -right-2 flex cursor-pointer items-center justify-center text-white transition-colors"
                 aria-label="Close video"
               >
-                <X size={18} />
+                <XIcon width={40} height={40} weight="thin" className="!m-0 !p-0"/>
                 <span className="sr-only">Close video</span>
               </DialogPrimitive.Close>
-              <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
+              <div className="aspect-video w-full overflow-hidden bg-black">
                 {isOpen && (
                   <video
                     key={videoUrl}

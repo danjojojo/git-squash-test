@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { View } from "@/components/layout/View";
 import { GSAPFade } from "@/components/shared/GSAPFade";
@@ -21,7 +22,7 @@ export function Statistics({ data, enableLightTrail }: StatisticsProps) {
       {enableLightTrail && <MiddleLine className="h-full" />}
       <View
         className={cn(
-          "fade-to-top grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4",
+          "fade-to-top grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4  overflow-hidden z-3",
           enableLightTrail ? "mr-2 lg:mr-0" : ""
         )}
       >
@@ -30,7 +31,7 @@ export function Statistics({ data, enableLightTrail }: StatisticsProps) {
           statistics.map((stat, index) => {
             return (
               <div
-                className="border-ac-white/75 fade-to-top flex h-[210px] flex-col gap-4 border px-4 pb-6 lg:h-[400px] lg:px-6"
+                className="border-ac-white/75 fade-to-top flex h-[210px] flex-col gap-4 border px-4 pb-6 lg:h-[400px] lg:px-6 relative z-3"
                 key={index}
               >
                 <div className="mt-auto flex flex-row lg:mt-0 lg:pt-[120px]">
@@ -47,7 +48,23 @@ export function Statistics({ data, enableLightTrail }: StatisticsProps) {
               </div>
             );
           })}
+        <div className="absolute bottom-[-50px] right-[-90px] h-[207px] lg:w-1/2 w-full z-1 lg:block hidden">
+          <Image
+            src="/visuals/light_trail.png"
+            alt="Light trail"
+            fill
+            className="fade-to-top object-contain"
+          />
+        </div>
       </View>
+      <div className="absolute bottom-[-30px] right-[-200px] h-[207px] lg:w-1/2 w-full z-1 lg:hidden block">
+          <Image
+            src="/visuals/light_trail.png"
+            alt="Light trail"
+            fill
+            className="fade-to-top object-contain"
+          />
+        </div>
     </GSAPFade>
   );
 }

@@ -19,7 +19,7 @@ export function Statistics({ data, enableLightTrail }: StatisticsProps) {
       offsetY={200}
       className="relative flex w-full justify-center"
     >
-      {enableLightTrail && <MiddleLine className="h-full" />}
+      {enableLightTrail && <MiddleLine className="h-full z-4" />}
       <View
         className={cn(
           "fade-to-top grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4  overflow-hidden z-3",

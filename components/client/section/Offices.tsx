@@ -1,6 +1,7 @@
 import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import { CopyPhoneButton } from "@/components/client/contact-us/CopyPhoneButton";
 import type { OfficesProps } from "@/types/sections/offices.types";
 
@@ -8,11 +9,12 @@ export function Offices({ data }: OfficesProps) {
   const { text, offices } = data;
 
   return (
-    <View className="mx-auto flex flex-col items-center gap-16 px-4 py-10 lg:px-0 lg:py-20">
+    <View className="relative mx-auto flex flex-col items-center gap-16 px-4 py-10 lg:px-0 lg:py-20">
+      <VerticalLine className="border-deep-blue" />
       {text && (
         <GSAPFade
           flow="fade-to-top"
-          className="flex w-full max-w-[805px] flex-col items-center gap-6 text-center"
+          className="relative z-3 flex w-full max-w-[805px] flex-col items-center gap-6 text-center"
         >
           <Overline
             text={text.overline}
@@ -30,7 +32,7 @@ export function Offices({ data }: OfficesProps) {
           flow="fade-to-top"
           stagger={0.2}
           delay={0.2}
-          className="flex h-full w-full flex-row flex-wrap items-center justify-center gap-5"
+          className="relative z-3 flex h-full w-full flex-row flex-wrap items-center justify-center gap-5"
         >
           {offices.map((office, index) => {
             if (!office) return null;

@@ -45,12 +45,12 @@ export function StoryHero(props: SecondaryHeroProps) {
               )}
             </div>
             {featuredImage && (
-              <div className="relative z-3 mt-10 h-[211px] w-full border lg:h-[377px] lg:max-w-[670px]">
+              <div className="fade-to-top relative z-3 mt-10 h-[211px] w-full border lg:h-[377px] lg:max-w-[670px]">
                 <Image
                   src={resolveMediaUrl(featuredImage.url)}
                   alt={title || "Story"}
                   fill
-                  className="border-ac-white fade-to-top object-cover"
+                  className="border-ac-white object-cover"
                 />
               </div>
             )}

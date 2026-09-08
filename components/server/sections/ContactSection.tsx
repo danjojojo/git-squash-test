@@ -22,7 +22,6 @@ export function ContactSection({ data }: ContactSectionProps) {
             termsHref={resolveLinkUrl(contactUsForm?.termsAndConditionLink)}
           />
         </div>
-        <div />
       </View>
       {/* BG */}
       <div className="absolute top-0 left-0 z-1 flex h-full w-full">

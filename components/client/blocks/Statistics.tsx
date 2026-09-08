@@ -19,10 +19,12 @@ export function Statistics({ data, enableLightTrail }: StatisticsProps) {
       offsetY={200}
       className="relative flex w-full justify-center"
     >
-      {enableLightTrail && <MiddleLine className="h-full z-4" />}
+      {enableLightTrail && (
+        <MiddleLine className="border-ac-white z-4 h-full" />
+      )}
       <View
         className={cn(
-          "fade-to-top grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4  overflow-hidden z-3",
+          "fade-to-top z-3 grid w-full grid-cols-1 overflow-hidden md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4",
           enableLightTrail ? "mr-2 lg:mr-0" : ""
         )}
       >
@@ -31,7 +33,7 @@ export function Statistics({ data, enableLightTrail }: StatisticsProps) {
           statistics.map((stat, index) => {
             return (
               <div
-                className="border-ac-white/75 fade-to-top flex h-[210px] flex-col gap-4 border px-4 pb-6 lg:h-[400px] lg:px-6 relative z-3"
+                className="border-ac-white/75 fade-to-top relative z-3 flex h-[210px] flex-col gap-4 border px-4 pb-6 lg:h-[400px] lg:px-6"
                 key={index}
               >
                 <div className="mt-auto flex flex-row lg:mt-0 lg:pt-[120px]">
@@ -48,7 +50,7 @@ export function Statistics({ data, enableLightTrail }: StatisticsProps) {
               </div>
             );
           })}
-        <div className="absolute bottom-[-50px] right-[-90px] h-[207px] lg:w-1/2 w-full z-1 lg:block hidden">
+        <div className="absolute right-[-90px] bottom-[-50px] z-1 hidden h-[207px] w-full lg:block lg:w-1/2">
           <Image
             src="/visuals/light_trail.png"
             alt="Light trail"
@@ -57,14 +59,14 @@ export function Statistics({ data, enableLightTrail }: StatisticsProps) {
           />
         </div>
       </View>
-      <div className="absolute bottom-[-30px] right-[-200px] h-[207px] lg:w-1/2 w-full z-1 lg:hidden block">
-          <Image
-            src="/visuals/light_trail.png"
-            alt="Light trail"
-            fill
-            className="fade-to-top object-contain"
-          />
-        </div>
+      <div className="absolute right-[-200px] bottom-[-30px] z-1 block h-[207px] w-full lg:hidden lg:w-1/2">
+        <Image
+          src="/visuals/light_trail.png"
+          alt="Light trail"
+          fill
+          className="fade-to-top object-contain"
+        />
+      </div>
     </GSAPFade>
   );
 }

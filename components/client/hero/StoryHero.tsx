@@ -15,11 +15,11 @@ export function StoryHero(props: SecondaryHeroProps) {
 
   return (
     <section className="bg-ayala-blue border-ac-white relative w-full border-b pt-[64px] lg:pt-[95px]">
-      <View className="relative mx-auto w-full xl:border-r border-ac-white">
+      <View className="border-ac-white relative mx-auto w-full xl:border-r">
         <VerticalLine />
 
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <div className="relative z-1 mr-2 border-b border-white lg:mr-0 xl:ml-20 lg:ml-10">
+          <div className="relative z-1 mr-2 border-b border-white lg:mr-0 lg:ml-10 xl:ml-20">
             <Breadcrumbs breadcrumbs={breadcrumbs} />
           </div>
         )}
@@ -45,12 +45,13 @@ export function StoryHero(props: SecondaryHeroProps) {
               )}
             </div>
             {featuredImage && (
-              <div className="fade-to-top relative z-3 mt-10 h-[211px] w-full border lg:h-[377px] lg:max-w-[670px]">
+              <div className="fade-to-top border-ac-white relative z-3 mt-10 h-[211px] w-full border lg:h-[377px] lg:max-w-[670px]">
                 <Image
                   src={resolveMediaUrl(featuredImage.url)}
                   alt={title || "Story"}
                   fill
-                  className="border-ac-white object-cover"
+                  sizes="(min-width: 1024px) 670px, 100vw"
+                  className="object-cover"
                 />
               </div>
             )}

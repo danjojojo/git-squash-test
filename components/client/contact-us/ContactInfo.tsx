@@ -4,6 +4,7 @@ import { useGlobal } from "@/contexts/global.context";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { SocialLinks } from "@/components/shared/SocialLinks";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { ContactSectionProps } from "@/types/sections/contact.types";
 
 export function ContactInfo({ data }: ContactSectionProps) {
@@ -12,7 +13,8 @@ export function ContactInfo({ data }: ContactSectionProps) {
   const infoItems = contactInfoData?.info?.filter(Boolean) ?? [];
 
   return (
-    <div className="bg-ayala-blue order-2 flex flex-col gap-10 px-4 py-10 lg:order-1 lg:shrink-0 lg:py-20 lg:pr-10 xl:pl-[133px] lg:pl-[30px]">
+    <div className="bg-ayala-blue relative order-2 flex flex-col gap-10 px-4 py-10 lg:order-1 lg:shrink-0 lg:py-20 lg:pr-10 lg:pl-[80px] xl:pl-[133px]">
+      <VerticalLine />
       <GSAPFade
         flow="fade-to-top"
         stagger={0.2}

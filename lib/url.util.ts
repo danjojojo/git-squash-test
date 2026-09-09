@@ -21,11 +21,11 @@ export function resolveMediaUrl(url: string): string {
 }
 
 export function resolveMediaFormatUrl(
-  media: MediaFragmentFragment,
+  media: MediaFragmentFragment | null | undefined,
   size: keyof StrapiImageFormats = "thumbnail"
-) {
+): string {
   const formats = media?.formats as StrapiImageFormats | undefined;
-  return resolveMediaUrl(formats?.[size]?.url ?? media?.url ?? '');
+  return resolveMediaUrl(formats?.[size]?.url ?? media?.url ?? "");
 }
 
 export function resolveLinkUrl(

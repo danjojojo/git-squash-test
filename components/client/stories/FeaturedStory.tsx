@@ -23,7 +23,7 @@ export function FeaturedStory({ data }: FeaturedStoryProps) {
           >
             <Image
               src={resolveMediaFormatUrl(story?.featuredImage, "medium")}
-              alt={story?.title}
+              alt={story?.title ?? "Featured Story"}
               fill
               className="fade-to-top object-cover"
               sizes="(max-width: 1024px) 100vw, 46vw"

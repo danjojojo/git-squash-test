@@ -60,7 +60,7 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
                   return (
                     <Image
                       src={resolveMediaFormatUrl(certification?.logo, "small")}
-                      alt={certification?.title}
+                      alt={certification?.title ?? `Certification ${index + 1}`}
                       width={100}
                       height={100}
                       className="fade-to-top h-auto w-[80px] lg:w-[100px]"

@@ -49,11 +49,11 @@ export function CaseStudyFeatures({ data, variant }: CaseStudyFeaturesProps) {
             delay={0.3}
             className="w-full lg:max-w-[670px]"
           >
-            <div className="fade-to-top border border-light-gray relative flex h-full flex-col">
+            <div className="fade-to-top border-light-gray relative flex h-full flex-col border">
               {bigCard?.featuredImage?.url && (
                 <Image
-                  src={resolveMediaFormatUrl(bigCard?.featuredImage, 'medium')}
-                  alt={bigCard?.title}
+                  src={resolveMediaFormatUrl(bigCard?.featuredImage, "medium")}
+                  alt={bigCard?.title ?? "Big Card Image"}
                   height={376}
                   width={670}
                   className="object-cover"
@@ -103,8 +103,8 @@ export function CaseStudyFeatures({ data, variant }: CaseStudyFeaturesProps) {
                 >
                   {story?.featuredImage?.url && (
                     <Image
-                      src={resolveMediaFormatUrl(story?.featuredImage, 'small')}
-                      alt={story?.title}
+                      src={resolveMediaFormatUrl(story?.featuredImage, "small")}
+                      alt={story?.title ?? `Small Card Image ${index + 1}`}
                       height={150}
                       width={230}
                       className="h-[92px] max-w-[164px] object-cover lg:h-[150px] lg:max-w-[230px]"

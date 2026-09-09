@@ -43,7 +43,7 @@ export function Credentials({ data }: CredentialsProps) {
                 >
                   <Image
                     src={resolveMediaFormatUrl(certification.logo, "thumbnail")}
-                    alt={certification?.title}
+                    alt={certification?.title ?? `Certification ${index + 1}`}
                     fill
                     className="object-contain"
                     sizes="(max-width: 1024px) 93px, 120px"

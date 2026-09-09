@@ -9,7 +9,6 @@ export const getServicesListing = cache(
       query: SERVICES_LISTING_QUERY,
       variables: { limit: limit ?? undefined, exclude: exclude ?? undefined },
       next: {
-        revalidate: 3600,
         tags: ["services"],
       },
     });
@@ -22,8 +21,7 @@ export const getServiceBySlug = cache(async (slug: string) => {
     query: SERVICE_QUERY,
     variables: { slug },
     next: {
-      revalidate: 3600,
-      tags: ["industries"],
+      tags: ["services"],
     },
   });
   return data.services[0];

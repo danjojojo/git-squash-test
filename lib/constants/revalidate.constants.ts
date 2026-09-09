@@ -1,0 +1,33 @@
+export const TAG_MAP = {
+  // COLLECTION TYPES
+  "api::page.page": "pages",
+  "api::brand.brand": "brands",
+  "api::story.story": "stories",
+  "api::office.office": "offices",
+  "api::officer.officer": "officers",
+  "api::service.service": "services",
+  "api::resource.resource": "resources",
+  "api::industry.industry": "industries",
+  "api::job-posting.job-posting": "job-postings",
+  "api::testimonial.testimonial": "testimonials",
+  "api::offices-type:offices-type": "offices-types",
+  "api::stories-type.stories-type": "stories-types",
+  "api::certification.certification": "certifications",
+  "api::map-domestic-location.map-domestic-location": "map",
+  "api::stories-category.stories-category": "stories-categories",
+  "api::map-international-location.map-international-location": "map",
+  "api::job-postings-category.job-postings-category": "job-posting-categories",
+  "api::job-postings-employment-type.job-postings-employment-type": "job-postings-employment-types",
+  "api::job-postings-seniority-level.job-postings-seniority-level": "job-postings-seniority-levels",
+
+  // SINGLE TYPES
+  "api::map.map": "map",
+  "api::footer.footer": "footer",
+  "api::header.header": "header",
+  "api::social.social": "socials",
+  "api::contact-info.contact-info": "contact-info",
+  "api::site-setting.site-setting": "site-settings",
+  "api::cookie-consent.cookie-consent": "cookie-consent",
+  "api::not-found-page.not-found-page": "not-found-page",
+  "api::job-posting-form.job-posting-form": "job-posting-form",
+} as const satisfies Record<string, string>;

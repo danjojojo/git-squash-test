@@ -28,6 +28,10 @@ export const getJobPostings = cache(async (categoryName: string | null) => {
 export const getJobPostingCategories = cache(async () => {
   const data = await graphql.fetch<JobPostingsCategoriesQuery>({
     query: JOB_POSTING_CATEGORIES_QUERY,
+    next: {
+      revalidate: 3600,
+      tags: ["job-posting-categories"],
+    },
   });
   return data.jobPostingsCategories;
 });

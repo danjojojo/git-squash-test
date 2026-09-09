@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
         hostname: "cms-dev-aclogistics.make.technology",
         pathname: "/uploads/**",
       },
+      {
+        protocol: "https",
+        hostname: "acl-corporate-web.s3.ap-southeast-1.amazonaws.com",
+        pathname: "/**"
+      }
     ],
   },
   async headers() {

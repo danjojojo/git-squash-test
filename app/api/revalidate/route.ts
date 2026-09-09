@@ -10,8 +10,16 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json();
-  const uid = body.uid as TagMapUid;
-  const tag = TAG_MAP[uid] as TagName;
+  const uid = body.uid;
+
+  if (!isValidTagMapUid(uid)) {
+    return NextResponse.json(
+      { revalidated: false, message: "Invalid uid" },
+      { status: 400 }
+    );
+  }
+
+  const tag: TagName | undefined = TAG_MAP[uid];
 
   if (tag) {
     switch (tag) {
@@ -41,13 +49,17 @@ export async function POST(req: NextRequest) {
         maxRevalidateTag("pages");
         break;
       default:
-        maxRevalidateTag(tag);
         break;
     }
+    maxRevalidateTag(tag);
     return NextResponse.json({ revalidated: true, tag });
   }
 
   return NextResponse.json({ revalidated: false, message: "No matching tag" });
+}
+
+function isValidTagMapUid(uid: unknown): uid is TagMapUid {
+  return typeof uid === "string" && uid in TAG_MAP;
 }
 
 function maxRevalidateTag(tag: TagName) {

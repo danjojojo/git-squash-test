@@ -2,7 +2,7 @@ import Image from "next/image";
 import { CTA } from "@/components/shared/CTA";
 import { getCtaHref } from "@/lib/route.util";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
@@ -40,7 +40,7 @@ export function Careers({ data }: CareersProps) {
         <div className="relative z-3 flex w-full flex-row gap-6 pb-10 lg:justify-end lg:gap-6 lg:pb-20 xl:pb-0">
           <div className="fade-to-top relative left-10 hidden h-[300px] w-[255px] lg:h-[535px] lg:w-[555px] xl:block">
             <Image
-              src={resolveMediaUrl(cutoutImage.url)}
+              src={resolveMediaFormatUrl(cutoutImage, "medium")}
               alt={cutoutImage.alternativeText ?? "Careers cutout"}
               fill
               className="object-contain"
@@ -50,7 +50,7 @@ export function Careers({ data }: CareersProps) {
           {/* Cutout Image - Left side on desktop */}
           <div className="fade-to-top relative h-[200px] w-full lg:h-[452px] lg:w-[381px]">
             <Image
-              src={resolveMediaUrl(largeImageLeft.url)}
+              src={resolveMediaFormatUrl(largeImageLeft, "medium")}
               alt={largeImageLeft.alternativeText ?? "Careers image"}
               fill
               className="object-cover"
@@ -60,7 +60,7 @@ export function Careers({ data }: CareersProps) {
 
           <div className="fade-to-top relative h-[200px] w-full lg:h-[452px] lg:w-[381px]">
             <Image
-              src={resolveMediaUrl(largeImageRight.url)}
+              src={resolveMediaFormatUrl(largeImageRight, "medium")}
               alt={largeImageRight.alternativeText ?? "Careers image"}
               fill
               className="object-cover"

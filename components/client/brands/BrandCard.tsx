@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { cn } from "@/lib/utils";
 import { CTA } from "../../shared/CTA";
 import { BrandsModal } from "./BrandsModal";
 import { ArrowRightIcon } from "@phosphor-icons/react";
-import { cn } from "@/lib/utils";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import type { BrandCardProps } from "@/types/sections/brands.types";
 
 export function BrandCard({ brand, className }: BrandCardProps) {
@@ -19,7 +19,7 @@ export function BrandCard({ brand, className }: BrandCardProps) {
     >
       <div className="relative h-[134px] w-full overflow-hidden lg:h-[152px] lg:w-[377px]">
         <Image
-          src={resolveMediaUrl(logo.url)}
+          src={resolveMediaFormatUrl(logo, 'small')}
           alt={logo.alternativeText ?? title}
           fill
           className="object-contain"

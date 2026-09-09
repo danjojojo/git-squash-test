@@ -6,8 +6,8 @@ import { FooterColumn } from "./FooterColumn";
 import { CTA } from "@/components/shared/CTA";
 import { getCtaHref } from "@/lib/route.util";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { SocialLinks } from "@/components/shared/SocialLinks";
@@ -71,11 +71,11 @@ export function FooterClient({ footer }: FooterClientProps) {
             <div className="relative order-3 lg:absolute lg:bottom-0 lg:left-0 lg:order-none">
               <GSAPFade flow="fade-to-top" className="w-full">
                 <Image
-                  src={resolveMediaUrl(footer.logo.url)}
+                  src={resolveMediaFormatUrl(footer.logo, 'small')}
                   alt={footer.logo.alternativeText ?? "AC Logistics"}
-                  className="fade-to-top h-[63px] w-auto object-contain lg:h-[139px]"
                   height={139}
                   width={438}
+                  className="fade-to-top h-[63px] w-auto object-contain lg:h-[139px]"
                 />
               </GSAPFade>
             </div>

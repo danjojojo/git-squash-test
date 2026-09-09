@@ -3,9 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { ArrowRightIcon } from "@phosphor-icons/react";
-import { resolveMediaUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
+import { ArrowRightIcon } from "@phosphor-icons/react";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import type { ServiceCardProps } from "@/types/sections/services.types";
 
 export function ServiceCard({
@@ -32,7 +32,7 @@ export function ServiceCard({
       )}
     >
       <Image
-        src={resolveMediaUrl(featuredImage?.url)}
+        src={resolveMediaFormatUrl(featuredImage, 'small')}
         alt={title}
         height={183}
         width={325}

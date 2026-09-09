@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { IconShape } from "@/lib/icons.util";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import type { ImageTextItemsSectionProps } from "@/types/blocks/image-text-items.types";
@@ -18,11 +18,11 @@ export function ImageTextItems({ data }: ImageTextItemsSectionProps) {
         className="relative h-[375px] w-full md:h-auto md:w-1/2 lg:aspect-auto lg:h-auto lg:w-1/2 lg:shrink-0 lg:max-w-[710px]"
       >
         <Image
-          src={resolveMediaUrl(featuredImage.url)}
+          src={resolveMediaFormatUrl(featuredImage, 'large')}
           alt={featuredImage.alternativeText ?? ""}
           fill
           className="fade-to-top h-full object-cover"
-         sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 45vw"
+          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 45vw"
         />
       </GSAPFade>
 

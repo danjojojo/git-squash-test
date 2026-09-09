@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { useHeaderContext } from "@/contexts/header.context";
 import type { LogoProps } from "@/types/layout/header.types";
 
@@ -13,13 +13,13 @@ export function Logo({ header, type }: LogoProps) {
   const logoSrc = onDesktop
     ? isFilled
       ? header.logoColored
-        ? resolveMediaUrl(header.logoColored.url)
+        ? resolveMediaFormatUrl(header.logoColored, 'small')
         : null
       : header.logoLight
-        ? resolveMediaUrl(header.logoLight.url)
+        ? resolveMediaFormatUrl(header.logoLight, 'small')
         : null
     : header.logoColored
-      ? resolveMediaUrl(header.logoColored.url)
+      ? resolveMediaFormatUrl(header.logoColored, 'small')
       : null;
 
   const logoAlt = isFilled

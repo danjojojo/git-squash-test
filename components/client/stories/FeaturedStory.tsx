@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { CTA } from "@/components/shared/CTA";
-import { resolveMediaUrl } from "@/lib/url.util";
 import { View } from "@/components/layout/View";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { Overline } from "@/components/shared/Overline";
-import type { FeaturedStoryProps } from "@/types/stories/featured-story.types";
 import { GSAPFade } from "@/components/shared/GSAPFade";
+import type { FeaturedStoryProps } from "@/types/stories/featured-story.types";
 
 export function FeaturedStory({ data }: FeaturedStoryProps) {
   const { story } = data;
@@ -22,8 +22,8 @@ export function FeaturedStory({ data }: FeaturedStoryProps) {
             className="relative h-[258px] w-full shrink-0 lg:h-[376px] lg:w-[669px]"
           >
             <Image
-              src={resolveMediaUrl(story?.featuredImage?.url)}
-              alt={story?.featuredImage?.alternativeText ?? ""}
+              src={resolveMediaFormatUrl(story?.featuredImage, "medium")}
+              alt={story?.title}
               fill
               className="fade-to-top object-cover"
               sizes="(max-width: 1024px) 100vw, 46vw"
@@ -39,7 +39,11 @@ export function FeaturedStory({ data }: FeaturedStoryProps) {
         >
           {story && (
             <>
-              <Overline text="Featured Story" variant="dark" />
+              <Overline
+                text="Featured Story"
+                variant="dark"
+                className="fade-to-top"
+              />
 
               {story?.title && (
                 <h2 className="mobile-heading-xxs lg:desktop-heading-xxs text-deep-blue fade-to-top max-w-full">

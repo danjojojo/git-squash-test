@@ -4,8 +4,8 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { CTA } from "@/components/shared/CTA";
 import { getCtaHref } from "@/lib/route.util";
-import { resolveMediaUrl } from "@/lib/url.util";
 import { View } from "@/components/layout/View";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { RedirectionSectionProps } from "@/types/sections/redirection.types";
@@ -104,7 +104,7 @@ export function Redirection({ data }: RedirectionSectionProps) {
             className="relative mx-auto h-[219px] w-[253px] overflow-hidden sm:w-[253px] md:w-full xl:h-[480px] xl:w-[555px]"
           >
             <Image
-              src={resolveMediaUrl(featuredImage.url)}
+              src={resolveMediaFormatUrl(featuredImage, 'medium')}
               alt={featuredImage.alternativeText ?? ""}
               fill
               className="fade-to-top object-cover"

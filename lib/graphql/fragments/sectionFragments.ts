@@ -124,6 +124,7 @@ export const CREDENTIALS_FRAGMENT = gql`
       ...TitleSubtitleFragment
     }
     certifications(pagination: { limit: 3 }) {
+      title
       logo {
         ...MediaFragment
       }
@@ -245,7 +246,7 @@ export const CASE_STUDY_FEATURES_FRAGMENT = gql`
     text {
       ...OverlineTitleFragment
     }
-    stories {
+    stories(pagination: { limit: 5 }) {
       ...StoryFragment
     }
     openLinkInNewTab

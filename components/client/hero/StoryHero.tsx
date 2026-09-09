@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
 import { displayDate } from "@/lib/timezone.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
@@ -47,7 +47,7 @@ export function StoryHero(props: SecondaryHeroProps) {
             {featuredImage && (
               <div className="fade-to-top border-ac-white relative z-3 mt-10 h-[211px] w-full border lg:h-[377px] lg:max-w-[670px]">
                 <Image
-                  src={resolveMediaUrl(featuredImage.url)}
+                  src={resolveMediaFormatUrl(featuredImage, 'small')}
                   alt={title || "Story"}
                   fill
                   sizes="(min-width: 1024px) 670px, 100vw"

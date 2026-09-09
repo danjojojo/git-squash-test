@@ -5,7 +5,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { CTA } from "@/components/shared/CTA";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
@@ -52,7 +52,7 @@ export function CaseStudyFeatures({ data, variant }: CaseStudyFeaturesProps) {
             <div className="fade-to-top border border-light-gray relative flex h-full flex-col">
               {bigCard?.featuredImage?.url && (
                 <Image
-                  src={resolveMediaUrl(bigCard?.featuredImage?.url)}
+                  src={resolveMediaFormatUrl(bigCard?.featuredImage, 'medium')}
                   alt={bigCard?.title}
                   height={376}
                   width={670}
@@ -103,7 +103,7 @@ export function CaseStudyFeatures({ data, variant }: CaseStudyFeaturesProps) {
                 >
                   {story?.featuredImage?.url && (
                     <Image
-                      src={resolveMediaUrl(story?.featuredImage?.url)}
+                      src={resolveMediaFormatUrl(story?.featuredImage, 'small')}
                       alt={story?.title}
                       height={150}
                       width={230}

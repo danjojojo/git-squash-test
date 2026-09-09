@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { CTA } from "@/components/shared/CTA";
 import { getCtaHref } from "@/lib/route.util";
-import { resolveMediaUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { useLockScrollSection } from "@/hooks/useLockScrollSection";
 import { PrimaryHeroLine } from "@/lib/lines/primary-hero-line.util";
+import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
 import type { PrimaryHeroProps } from "@/types/hero/primary-hero.types";
 
 export function PrimaryHero({ data }: PrimaryHeroProps) {
@@ -19,7 +19,7 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
   return (
     <section className="relative flex min-h-screen w-full flex-col overflow-hidden sm:min-h-full md:min-h-full lg:min-h-full">
       {backgroundMedia?.url && (
-        <div className="absolute inset-0 bg-black z-1 opacity-30" />
+        <div className="absolute inset-0 z-1 bg-black opacity-30" />
       )}
       {backgroundMedia?.mime.startsWith("image") && backgroundMedia?.url && (
         <Image
@@ -45,7 +45,7 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
         flow="fade-to-top"
         delay={0.8}
         stagger={0.1}
-        className="fade-to-top relative mx-auto flex h-full w-full flex-1 flex-col justify-between gap-10 pt-[80px] opacity-0 lg:pt-[140px] max-w-[1440px] z-3"
+        className="fade-to-top relative z-3 mx-auto flex h-full w-full max-w-[1440px] flex-1 flex-col justify-between gap-10 pt-[80px] opacity-0 lg:pt-[140px]"
       >
         <div className="flex flex-col gap-10 px-4 lg:px-10">
           <h1 className="text-ac-white xl:desktop-heading-l lg:desktop-heading-m mobile-heading-l fade-to-top">
@@ -59,11 +59,11 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
                   if (!certification?.logo?.url) return null;
                   return (
                     <Image
-                      src={resolveMediaUrl(certification?.logo?.url)}
+                      src={resolveMediaFormatUrl(certification?.logo, "small")}
                       alt={certification?.title}
                       width={100}
                       height={100}
-                      className="fade-to-top h-[80px] w-[80px] lg:h-[100px] lg:w-[100px]"
+                      className="fade-to-top h-auto w-[80px] lg:w-[100px]"
                       key={index}
                     />
                   );

@@ -12,8 +12,6 @@ export type QuickLinksItem = NonNullable<
 
 export type QuickLinksProps = {
   data?: QuickLinksData | null;
-  backgroundImageUrl: string;
-  backgroundImageAlt?: string;
 };
 
 export type QuickLinkRow = {

@@ -3,9 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { resolveMediaUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
 import { ArrowRightIcon } from "@phosphor-icons/react";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import type { Industry } from "@/types/shared/industry-card.types";
 
 export function IndustryCard({
@@ -29,7 +29,7 @@ export function IndustryCard({
       <div className="flex flex-row items-center gap-6 lg:flex-col lg:items-start">
         {data?.featuredImage?.url && (
           <Image
-            src={resolveMediaUrl(data.featuredImage.url)}
+            src={resolveMediaFormatUrl(data.featuredImage, 'thumbnail')}
             alt={data?.title ?? "Industry"}
             width={88}
             height={88}

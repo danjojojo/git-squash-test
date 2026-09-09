@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { CutoutTextLightTrailProps } from "@/types/blocks/cutout-text-light-trail.types";
@@ -23,7 +23,7 @@ export function CutoutTextLightTrailBlock({ data }: CutoutTextLightTrailProps) {
         >
           {cutoutImage?.url && (
             <Image
-              src={resolveMediaUrl(cutoutImage.url)}
+              src={resolveMediaFormatUrl(cutoutImage, 'large')}
               alt={text?.title || "Cutout Text Light Trail Block"}
               width={710}
               height={515}

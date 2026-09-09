@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { VerticalLine } from "@/lib/lines/vertical-line-util";
@@ -40,7 +40,7 @@ export function Logos({ data }: LogosProps) {
                   className="fade-to-top relative mb-14 flex h-[123px] w-[calc(50%-10px)] items-center justify-center lg:w-[calc(24%-14px)]"
                 >
                   <Image
-                    src={resolveMediaUrl(brand.logo.url)}
+                    src={resolveMediaFormatUrl(brand.logo, 'small')}
                     alt={brand.title}
                     width={305}
                     height={123}

@@ -1,21 +1,22 @@
 "use client";
+
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y } from "swiper/modules";
 import "swiper/css";
 
-import { useResourcesCarousel } from "@/hooks/useResourcesCarousel";
-import { useGlobal } from "@/contexts/global.context";
-import { cn } from "@/lib/utils";
+import Link from "next/link";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { View } from "@/components/layout/View";
+import { useGlobal } from "@/contexts/global.context";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
+import { useResourcesCarousel } from "@/hooks/useResourcesCarousel";
 import type {
   RecirculationProps,
   ServiceItem,
   IndustryItem,
 } from "@/types/sections/recirculation.types";
-import Link from "next/link";
-import { resolveMediaUrl } from "@/lib/url.util";
-import { View } from "@/components/layout/View";
 
 export function Recirculation({ type, data }: RecirculationProps) {
   const { handleSwiper, handlePrev, handleNext } = useResourcesCarousel();
@@ -65,7 +66,7 @@ export function Recirculation({ type, data }: RecirculationProps) {
                     <div className="bg-light-blue text-ayala-blue relative flex size-[88px] min-h-[88px] items-center justify-center rounded-full">
                       {featuredImage?.url && (
                         <Image
-                          src={resolveMediaUrl(featuredImage.url)}
+                          src={resolveMediaFormatUrl(featuredImage, 'small')}
                           alt={title}
                           fill
                           className="overflow-hidden rounded-full object-cover"
@@ -101,7 +102,7 @@ export function Recirculation({ type, data }: RecirculationProps) {
                     className="bg-ac-white group relative flex h-[212px] w-[269px] flex-col lg:h-[438px] lg:w-[325px]"
                   >
                     <Image
-                      src={resolveMediaUrl(featuredImage?.url)}
+                      src={resolveMediaFormatUrl(featuredImage, 'small')}
                       alt={title}
                       height={183}
                       width={325}

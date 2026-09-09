@@ -5,10 +5,12 @@
  * returned by a locally-hosted Strapi instance. Production Strapi instances
  * typically return absolute URLs and need no base prefix.
  */
-import {
+import type {
   LinkFragmentFragment,
   Enum_Componentgloballink_Redirectiontype,
+  MediaFragmentFragment,
 } from "./graphql/generated/graphql";
+import type { StrapiImageFormats } from "@/types/global.types";
 
 const STRAPI_BASE = process.env.NEXT_PUBLIC_STRAPI_API_URL ?? "";
 
@@ -16,6 +18,14 @@ export function resolveMediaUrl(url: string): string {
   if (!url) return "";
   const isExternalLink = url.startsWith("http") || url.startsWith("https");
   return isExternalLink ? url : `${STRAPI_BASE}${url}`;
+}
+
+export function resolveMediaFormatUrl(
+  media: MediaFragmentFragment,
+  size: keyof StrapiImageFormats = "thumbnail"
+) {
+  const formats = media?.formats as StrapiImageFormats | undefined;
+  return resolveMediaUrl(formats?.[size]?.url ?? media?.url ?? '');
 }
 
 export function resolveLinkUrl(

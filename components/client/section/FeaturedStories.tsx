@@ -3,8 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { MiddleLine } from "@/lib/lines/middle-line.util";
@@ -30,11 +30,11 @@ export function FeaturedStories({ data }: FeaturedStoriesProps) {
           >
             {story?.featuredImage?.url && (
               <Image
-                src={resolveMediaUrl(story.featuredImage.url)}
+                src={resolveMediaFormatUrl(story.featuredImage, 'small')}
                 alt={story?.title}
                 width={327}
                 height={184}
-                className="h-full w-[207px] object-cover lg:max-h-[184px] lg:w-[327px]"
+                className="h-[116px] w-[207px] object-cover lg:max-h-[184px] lg:w-[327px]"
               />
             )}
             <div className="flex w-full flex-row justify-between lg:flex-col">

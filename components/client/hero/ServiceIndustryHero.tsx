@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
 import { displayDate } from "@/lib/timezone.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
@@ -38,7 +38,7 @@ export function ServiceIndustryHero(props: SecondaryHeroProps) {
       <View className="relative mx-auto w-full">
         <VerticalLine />
 
-        <div className="relative xl:pl-20 lg:pl-10">
+        <div className="relative lg:pl-10 xl:pl-20">
           <div className="relative mx-auto flex flex-col-reverse text-left lg:flex-row">
             <div className="flex w-full flex-1 flex-col">
               {breadcrumbs && breadcrumbs.length > 0 && (
@@ -69,11 +69,11 @@ export function ServiceIndustryHero(props: SecondaryHeroProps) {
             {featuredImage && (
               <GSAPFade flow="fade-to-top" delay={0.2} className="relative z-3">
                 <Image
-                  src={resolveMediaUrl(featuredImage.url)}
+                  src={resolveMediaFormatUrl(featuredImage, "large")}
                   alt={title || "Story"}
                   width={670}
                   height={553}
-                  className="border-ac-white fade-to-top h-[281px] w-full border object-cover lg:h-[553px] lg:max-w-[710px]"
+                  className="border-ac-white fade-to-top h-[281px] w-full border object-cover lg:h-[553px] lg:w-[500px] xl:w-[710px]"
                 />
               </GSAPFade>
             )}

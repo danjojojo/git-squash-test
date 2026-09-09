@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { ArticleTitleParagraphImageSectionProps } from "@/types/article/article-title-paragraph-image.types";
 
 export function ArticleTitleParagraphImage({
@@ -21,7 +21,7 @@ export function ArticleTitleParagraphImage({
         {/* Media */}
         <div className="relative h-[375px] w-full shrink-0 lg:h-[543px] lg:flex-1">
           <Image
-            src={resolveMediaUrl(image.url)}
+            src={resolveMediaFormatUrl(image, 'medium')}
             alt={image.alternativeText ?? ""}
             fill
             className="object-cover"

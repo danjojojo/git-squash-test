@@ -6,7 +6,7 @@ import { View } from "@/components/layout/View";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { VerticalLine } from "@/lib/lines/vertical-line-util";
-import { resolveMediaUrl, resolveLinkUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl, resolveLinkUrl } from "@/lib/url.util";
 import type { FixedImageTextBlockProps } from "@/types/blocks/fixed-image-text.types";
 
 export function FixedImageText({ data }: FixedImageTextBlockProps) {
@@ -22,7 +22,7 @@ export function FixedImageText({ data }: FixedImageTextBlockProps) {
           className="relative z-3 h-[258px] w-full shrink-0 lg:h-[431px] lg:w-[574px]"
         >
           <Image
-            src={resolveMediaUrl(featuredImage.url)}
+            src={resolveMediaFormatUrl(featuredImage, 'medium')}
             alt={featuredImage.alternativeText ?? ""}
             fill
             className="fade-to-top object-cover"

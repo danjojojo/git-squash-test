@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { GSAPFade } from "@/components/shared/GSAPFade";
@@ -85,7 +85,7 @@ export function CaseStudies({ data }: CaseStudiesProps) {
             </div>
           </Link>
           <Image
-            src={resolveMediaUrl(featuredImage.url)}
+            src={resolveMediaFormatUrl(featuredImage, 'medium')}
             alt={featuredImage?.alternativeText ?? "Case Studies"}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"

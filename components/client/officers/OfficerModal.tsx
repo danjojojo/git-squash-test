@@ -11,7 +11,7 @@ import {
   DialogOverlay,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import type { OfficerFragmentFragment } from "@/lib/graphql/generated/graphql";
 
 interface OfficerModalProps {
@@ -52,7 +52,7 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
             <div className="flex flex-col items-center gap-4 p-6 lg:w-[280px] lg:shrink-0 lg:justify-start lg:pt-10">
               <div className="relative size-48 shrink-0 overflow-hidden rounded-full lg:size-52">
                 <Image
-                  src={resolveMediaUrl(profilePicture.url)}
+                  src={resolveMediaFormatUrl(profilePicture, 'small')}
                   alt={profilePicture.alternativeText ?? name}
                   fill
                   className="object-cover"

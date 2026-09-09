@@ -4,7 +4,7 @@ import { CTA } from "@/components/shared/CTA";
 import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
-import { resolveMediaUrl, resolveLinkUrl } from "@/lib/url.util";
+import { resolveLinkUrl, resolveMediaFormatUrl } from "@/lib/url.util";
 import type { ImageTextSectionProps } from "@/types/blocks/image-text.types";
 
 export function ImageTextFeaturedImage({ data }: ImageTextSectionProps) {
@@ -45,7 +45,7 @@ export function ImageTextFeaturedImage({ data }: ImageTextSectionProps) {
           )}
         >
           <Image
-            src={resolveMediaUrl(featuredImage.url)}
+            src={resolveMediaFormatUrl(featuredImage, 'medium')}
             alt={featuredImage.alternativeText ?? ""}
             fill
             className={cn(imagePadding, "fade-to-top object-cover")}

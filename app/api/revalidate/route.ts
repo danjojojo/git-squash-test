@@ -10,8 +10,13 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json();
-  const uid = body.uid;
 
+  const event = body?.event;
+  if (event === "trigger-test") {
+    return NextResponse.json({ message: "Revalidation test successful." });
+  }
+
+  const uid = body?.uid;
   if (!isValidTagMapUid(uid)) {
     return NextResponse.json(
       { revalidated: false, message: "Invalid uid" },

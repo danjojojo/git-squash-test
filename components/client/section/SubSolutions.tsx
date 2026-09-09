@@ -7,7 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
 import { View } from "@/components/layout/View";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
@@ -21,7 +21,7 @@ export function SubSolutions({ data }: SubSolutionsProps) {
     <View className="relative mx-auto flex w-full flex-col-reverse lg:flex-row">
       <LeftCurvedLine variant="dark" />
       <Image
-        src={resolveMediaUrl(featuredImage?.url)}
+        src={resolveMediaFormatUrl(featuredImage, 'large')}
         alt={featuredImage?.alternativeText || "Sub Solutions"}
         width={595}
         height={599}

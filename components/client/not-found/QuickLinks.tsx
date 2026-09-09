@@ -6,16 +6,12 @@ import type {
   QuickLinksItem,
   QuickLinksProps,
 } from "@/types/sections/quick-links.types";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { QuickLinkRow } from "@/components/client/not-found/QuickLinkRow";
 
-export function QuickLinks({
-  data,
-  backgroundImageUrl,
-  backgroundImageAlt = "",
-}: QuickLinksProps) {
+export function QuickLinks({ data }: QuickLinksProps) {
   if (!data) return null;
 
   const safePages = (data.pages?.filter(Boolean) ?? []) as QuickLinksItem[];
@@ -65,14 +61,15 @@ export function QuickLinks({
         </div>
 
         {/* ── Image block ── */}
-        {resolveMediaUrl(backgroundImageUrl) && (
+        {data.featuredImage?.url && (
           <div className="relative order-2 h-[476px] w-full lg:order-1 lg:h-full lg:w-1/2">
             <Image
-              src={resolveMediaUrl(backgroundImageUrl)}
-              alt={backgroundImageAlt}
+              src={resolveMediaFormatUrl(data.featuredImage, "medium")}
+              alt={data.featuredImage?.alternativeText ?? "Featured Image"}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
+              loading="eager"
             />
           </div>
         )}

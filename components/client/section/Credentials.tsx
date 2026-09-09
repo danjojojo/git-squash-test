@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { CredentialsProps } from "@/types/sections/credentials.types";
@@ -36,18 +36,14 @@ export function Credentials({ data }: CredentialsProps) {
             {certifications.map((certification, index) => {
               if (!certification?.logo) return null;
 
-              const imageUrl = resolveMediaUrl(certification.logo.url);
-
               return (
                 <div
                   key={index}
                   className="fade-to-top relative h-[93px] w-[93px] shrink-0 lg:h-[120px] lg:w-[120px]"
                 >
                   <Image
-                    src={imageUrl}
-                    alt={
-                      certification.logo.alternativeText || "Certification logo"
-                    }
+                    src={resolveMediaFormatUrl(certification.logo, "thumbnail")}
+                    alt={certification?.title ?? `Certification ${index + 1}`}
                     fill
                     className="object-contain"
                     sizes="(max-width: 1024px) 93px, 120px"

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
 import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
@@ -31,16 +31,16 @@ export function Accreditation({ data }: AccreditationProps) {
         <GSAPFade
           flow="fade-to-top"
           stagger={0.3}
-          className="relative z-3 flex h-full flex-row flex-wrap items-center justify-center"
+          className="relative z-3 flex h-full flex-row flex-wrap items-center justify-center "
         >
           {certifications.map((certification, index) => (
             <div
-              className="border-ac-white/75 fade-to-top bg-ayala-blue flex h-full w-full flex-col gap-6 border p-4 lg:w-[453px] lg:p-10"
+              className="border-ac-white/75 fade-to-top bg-ayala-blue flex h-full w-full flex-col gap-6 border p-4 lg:w-[453px] lg:p-10 lg:min-h-[398px]"
               key={index}
             >
               {certification?.logo?.url && (
                 <Image
-                  src={resolveMediaUrl(certification.logo.url)}
+                  src={resolveMediaFormatUrl(certification.logo, 'small')}
                   alt={certification.title}
                   width={120}
                   height={120}

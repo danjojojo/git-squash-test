@@ -1,6 +1,6 @@
 import { QuickLinks } from "@/components/client/not-found/QuickLinks";
-import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
 import { getNotFoundPage } from "@/services/layout.service";
+import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
 
 export default async function NotFound() {
   const notFoundData = await getNotFoundPage();
@@ -15,10 +15,7 @@ export default async function NotFound() {
         breadcrumbs={[{ label: notFoundData?.header?.title }]}
         variant="dark-blue"
       />
-      <QuickLinks
-        data={notFoundData?.quickLinks}
-        backgroundImageUrl={notFoundData?.quickLinks?.featuredImage?.url || ""}
-      />
+      <QuickLinks data={notFoundData?.quickLinks} />
     </main>
   );
 }

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { useEmblaMarquee } from "@/hooks/useEmblaMarquee";
 import type { GalleryProps } from "@/types/blocks/gallery-marquee.types";
 
@@ -25,7 +25,7 @@ export function GalleryMarquee({ slides }: GalleryProps) {
             >
               {slide?.image?.url && (
                 <Image
-                  src={resolveMediaUrl(slide.image.url)}
+                  src={resolveMediaFormatUrl(slide.image, 'medium')}
                   alt={slide.title}
                   width={322}
                   height={(index + 1) % 2 !== 0 ? 483 : 215}

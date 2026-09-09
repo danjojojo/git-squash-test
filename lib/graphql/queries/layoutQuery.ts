@@ -124,16 +124,3 @@ export const SERVICES_TABS_QUERY = gql`
     }
   }
 `;
-
-export const INDUSTRIES_TABS_QUERY = gql`
-  query IndustriesTabs($status: PublicationStatus) {
-    industries(
-      status: $status
-      sort: ["title:ASC"]
-      pagination: { limit: 100 }
-    ) {
-      title
-      slug
-    }
-  }
-`;

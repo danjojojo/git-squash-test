@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import type { StoryCardProps } from "@/types/stories/stories-listing.types";
 
@@ -24,7 +24,7 @@ export function StoryCard({
       {story.featuredImage?.url && (
         <div className="relative aspect-[555/312] w-full shrink-0 overflow-hidden">
           <Image
-            src={resolveMediaUrl(story.featuredImage.url)}
+            src={resolveMediaFormatUrl(story.featuredImage, 'small')}
             alt={story.featuredImage.alternativeText ?? story.title}
             fill
             className="object-cover"

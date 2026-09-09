@@ -4,7 +4,7 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import sanitizeHtml from "sanitize-html";
 import { useModal } from "@/hooks/useModal";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { Dialog, DialogPortal, DialogOverlay } from "@/components/ui/dialog";
 import type { BrandsFragmentFragment } from "@/lib/graphql/generated/graphql";
@@ -48,7 +48,7 @@ export function BrandsModal({ brand, trigger }: BrandsModalProps) {
             <div className="flex flex-col items-start gap-4 p-6 lg:w-[296px] lg:shrink-0 lg:items-center lg:justify-start lg:pt-10">
               <div className="relative size-48 shrink-0 overflow-hidden rounded-full lg:size-[296px]">
                 <Image
-                  src={resolveMediaUrl(logo.url)}
+                  src={resolveMediaFormatUrl(logo, 'small')}
                   alt={logo.alternativeText ?? title}
                   fill
                   className="object-contain"

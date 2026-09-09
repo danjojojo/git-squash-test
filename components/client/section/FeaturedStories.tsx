@@ -3,8 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { MiddleLine } from "@/lib/lines/middle-line.util";
@@ -19,22 +19,22 @@ export function FeaturedStories({ data }: FeaturedStoriesProps) {
   return (
     <GSAPFade flow="fade-to-top" delay={0.5} stagger={0.2} className="relative">
       <MiddleLine className="h-full" />
-      <View className="xl:mx-auto flex h-full flex-row flex-wrap justify-center lg:mr-0 md:mr-2">
+      <View className="flex h-full flex-row flex-wrap justify-center md:mr-2 lg:mr-0 xl:mx-auto">
         {stories.map((story, index) => (
           <Link
             href={`/${siteSettings?.storiesRoute?.slug}/${story?.slug}`}
-            className="fade-to-top group border border-ac-white hover:bg-ac-white lg:border-y-none mr-2 flex h-auto w-full flex-col gap-4 p-4 transition-colors duration-450 md:mr-0 lg:mr-0 md:max-w-1/2 lg:max-w-1/2 lg:flex-col lg:gap-[18px] lg:border-x lg:p-10 xl:flex-row"
+            className="fade-to-top group border-ac-white hover:bg-ac-white lg:border-y-none mr-2 flex h-auto w-full flex-col gap-4 border p-4 transition-colors duration-450 md:mr-0 md:max-w-1/2 lg:mr-0 lg:max-w-1/2 lg:flex-col lg:gap-[18px] lg:border-x lg:p-10 xl:flex-row"
             target={openLinkInNewTab ? "_blank" : undefined}
             rel={openLinkInNewTab ? "noopener noreferrer" : undefined}
             key={index}
           >
             {story?.featuredImage?.url && (
               <Image
-                src={resolveMediaUrl(story.featuredImage.url)}
-                alt={story?.title}
+                src={resolveMediaFormatUrl(story.featuredImage, "small")}
+                alt={story?.title ?? `Featured Story ${index + 1}`}
                 width={327}
                 height={184}
-                className="h-full w-[207px] object-cover lg:max-h-[184px] lg:w-[327px]"
+                className="h-[116px] w-[207px] object-cover lg:max-h-[184px] lg:w-[327px]"
               />
             )}
             <div className="flex w-full flex-row justify-between lg:flex-col">

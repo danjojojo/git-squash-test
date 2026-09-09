@@ -2,12 +2,13 @@
 import "swiper/css";
 import { A11y } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+
 import Image from "next/image";
 import { View } from "@/components/layout/View";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
-import { useTestimonialCarousel } from "@/hooks/useTestimonialCarousel";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
+import { useTestimonialCarousel } from "@/hooks/useTestimonialCarousel";
 import type { TestimonialCarouselSectionProps } from "@/types/sections/testimonial-carousel.types";
 
 export function TestimonialCarousel({ data }: TestimonialCarouselSectionProps) {
@@ -30,7 +31,7 @@ export function TestimonialCarousel({ data }: TestimonialCarouselSectionProps) {
               if (!testimonial) return null;
               const { testimony, name, company, role, profilePicture } =
                 testimonial;
-              const imageUrl = resolveMediaUrl(profilePicture.url);
+              const imageUrl = resolveMediaFormatUrl(profilePicture, 'small');
 
               return (
                 <SwiperSlide key={index}>

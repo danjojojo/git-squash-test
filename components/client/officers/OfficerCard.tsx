@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { OfficerModal } from "./OfficerModal";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import type { OfficerCardProps } from "@/types/sections/officers.types";
 
@@ -13,7 +13,7 @@ export function OfficerCard({ officer }: OfficerCardProps) {
     <div className="flex flex-col items-center gap-4 bg-white p-6 lg:h-[414px]">
       <div className="relative size-44 shrink-0 overflow-hidden rounded-full">
         <Image
-          src={resolveMediaUrl(profilePicture.url)}
+          src={resolveMediaFormatUrl(profilePicture, 'small')}
           alt={profilePicture.alternativeText ?? name}
           fill
           className="object-cover"

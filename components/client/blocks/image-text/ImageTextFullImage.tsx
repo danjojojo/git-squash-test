@@ -4,7 +4,7 @@ import { CTA } from "@/components/shared/CTA";
 import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
-import { resolveMediaUrl, resolveLinkUrl } from "@/lib/url.util";
+import { resolveLinkUrl, resolveMediaFormatUrl } from "@/lib/url.util";
 import type { ImageTextSectionProps } from "@/types/blocks/image-text.types";
 
 export function ImageTextFullImage({ data }: ImageTextSectionProps) {
@@ -17,7 +17,7 @@ export function ImageTextFullImage({ data }: ImageTextSectionProps) {
       {/* Background image */}
       <div className="absolute inset-0">
         <Image
-          src={resolveMediaUrl(featuredImage.url)}
+          src={resolveMediaFormatUrl(featuredImage, 'large')}
           alt={featuredImage.alternativeText ?? ""}
           fill
           className="object-cover"

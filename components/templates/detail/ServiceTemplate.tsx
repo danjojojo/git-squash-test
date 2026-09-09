@@ -3,6 +3,7 @@ import { MoreStories } from "@/components/server/stories/MoreStories";
 import { BrandsSection } from "@/components/server/sections/BrandsSection";
 import { ImageTextBlock } from "@/components/server/blocks/ImageTextBlock";
 import { ProcessSection } from "@/components/server/sections/ProcessSection";
+import { StatisticsBlock } from "@/components/server/blocks/StatisticsBlock";
 import { BenefitsSection } from "@/components/server/sections/BenefitsSection";
 import { ResourcesSection } from "@/components/server/sections/ResourcesSection";
 import { IndustriesSection } from "@/components/server/sections/IndustriesSection";
@@ -76,6 +77,8 @@ export function ServiceTemplate({
                 return <MapSection key={index} data={section} />;
               case "ComponentStoriesMoreStories":
                 return <MoreStories key={index} data={section} />;
+              case "ComponentBlockStatistics":
+                return <StatisticsBlock key={index} data={section} />;
               default:
                 return null;
             }

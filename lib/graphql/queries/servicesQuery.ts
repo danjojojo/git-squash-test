@@ -80,6 +80,9 @@ export const SERVICE_QUERY = gql`
         ... on ComponentStoriesMoreStories {
           ...MoreStoriesFragment
         }
+        ... on ComponentBlockStatistics {
+          ...StatisticsFragment
+        }
       }
     }
   }
@@ -97,4 +100,5 @@ export const SERVICE_QUERY = gql`
   ${BLOCK.GALLERY_MARQUEE_FRAGMENT}
   ${SECTION.MAP_FRAGMENT}
   ${MORE_STORIES_FRAGMENT}
+  ${BLOCK.STATISTICS_FRAGMENT}
 `;

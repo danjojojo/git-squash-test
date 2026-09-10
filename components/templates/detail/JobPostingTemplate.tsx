@@ -1,3 +1,4 @@
+import { RecaptchaV3Provider } from "@/providers/recaptcha.provider";
 import { JobPostingHero } from "@/components/client/hero/JobPostingHero";
 import { JobListingSection } from "@/components/server/careers/JobListingSection";
 import { ApplicationSection } from "@/components/server/careers/ApplicationSection";
@@ -14,34 +15,36 @@ export function JobPostingTemplate({
 
   return (
     <>
-      <JobPostingHero
-        overline={data?.category?.name}
-        title={data?.title}
-        subtitle={data?.location}
-        company={data?.company}
-        breadcrumbs={[
-          { label: title, href: `/${landing}` },
-          { label: data.title },
-        ]}
-        scrollToCta={{
-          label: "Apply Now",
-          sectionId: "form",
-        }}
-      />
-      <RequirementsSection requirements={data.jobRequirements} />
-      <ApplicationSection jobPostingId={data.documentId} />
-      <JobListingSection
-        data={{
-          text: {
-            overline: "Open Positions",
-            title: "View Related Opportunities",
-          },
-        }}
-        config={{
-          type: "more-listing",
-          excludeSlug: detail,
-        }}
-      />
+      <RecaptchaV3Provider>
+        <JobPostingHero
+          overline={data?.category?.name}
+          title={data?.title}
+          subtitle={data?.location}
+          company={data?.company}
+          breadcrumbs={[
+            { label: title, href: `/${landing}` },
+            { label: data.title },
+          ]}
+          scrollToCta={{
+            label: "Apply Now",
+            sectionId: "form",
+          }}
+        />
+        <RequirementsSection requirements={data.jobRequirements} />
+        <ApplicationSection jobPostingId={data.documentId} />
+        <JobListingSection
+          data={{
+            text: {
+              overline: "Open Positions",
+              title: "View Related Opportunities",
+            },
+          }}
+          config={{
+            type: "more-listing",
+            excludeSlug: detail,
+          }}
+        />
+      </RecaptchaV3Provider>
     </>
   );
 }

@@ -45,24 +45,22 @@ export function AppProvider({ children, global }: AppProviderProps) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
         <GoogleAnalyticsProvider>
-          <RecaptchaV3Provider>
-            <LenisProvider>
-              <GlobalProvider
-                value={{
-                  siteSettings: global.siteSettings,
-                  map: global.map,
-                  socials: global.socials,
-                  contactInfo: global.contactInfo,
-                  cookieConsent: global.cookieConsent,
-                }}
-              >
-                <HeaderProvider>
-                  {children}
-                  <CookieModal />
-                </HeaderProvider>
-              </GlobalProvider>
-            </LenisProvider>
-          </RecaptchaV3Provider>
+          <LenisProvider>
+            <GlobalProvider
+              value={{
+                siteSettings: global.siteSettings,
+                map: global.map,
+                socials: global.socials,
+                contactInfo: global.contactInfo,
+                cookieConsent: global.cookieConsent,
+              }}
+            >
+              <HeaderProvider>
+                {children}
+                <CookieModal />
+              </HeaderProvider>
+            </GlobalProvider>
+          </LenisProvider>
         </GoogleAnalyticsProvider>
         <Toaster richColors closeButton />
       </ThemeProvider>

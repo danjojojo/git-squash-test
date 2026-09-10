@@ -5,13 +5,12 @@ import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import { LenisProvider } from "./lenis.provider";
 import { GlobalProvider } from "./global.provider";
-import { RecaptchaV3Provider } from "./recaptcha.provider";
+import { HeaderProvider } from "./header.provider";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { CookieModal } from "@/components/client/cookies/CookieModal";
 import { GoogleAnalyticsProvider } from "./google-analytics.provider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AppProviderProps } from "@/types/provider.types";
-import { HeaderProvider } from "./header.provider";
 
 if (
   typeof window !== "undefined" &&

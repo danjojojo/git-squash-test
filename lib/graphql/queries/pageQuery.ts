@@ -51,7 +51,7 @@ export const PAGE_QUERY = gql`
 
 export const PAGES_QUERY = gql`
   query Pages($status: PublicationStatus) {
-    pages(status: $status, pagination: { limit: 20 }) {
+    pages(status: $status, pagination: { limit: 100 }) {
       __typename
       title
       slug

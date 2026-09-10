@@ -9,9 +9,7 @@ import type { LandingPageProps } from "@/types/pages/landing.types";
 
 export async function generateStaticParams() {
   const pages = await getLandingPages();
-  return pages.map((page) => ({
-    landing: page?.slug
-  }))
+  return pages.flatMap((page) => (page ? [{ landing: page.slug }] : []));
 }
 
 export async function generateMetadata({

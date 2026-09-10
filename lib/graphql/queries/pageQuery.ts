@@ -48,3 +48,13 @@ export const PAGE_QUERY = gql`
   ${CONTENT.UTILITY_PAGE_CONTENT}
   ${SEO_FRAGMENT}
 `;
+
+export const PAGES_QUERY = gql`
+  query Pages($status: PublicationStatus) {
+    pages(status: $status, pagination: { limit: 100 }) {
+      __typename
+      title
+      slug
+    }
+  }
+`;

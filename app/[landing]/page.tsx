@@ -1,8 +1,16 @@
-import { notFound } from "next/navigation";
-import { getLandingPage } from "@/services/landing-page.service";
-import { LandingPageProps } from "@/types/pages/landing.types";
-import { LandingTemplates } from "./templates";
 import { Metadata } from "next";
+import {
+  getLandingPage,
+  getLandingPages,
+} from "@/services/landing-page.service";
+import { notFound } from "next/navigation";
+import { LandingTemplates } from "./templates";
+import type { LandingPageProps } from "@/types/pages/landing.types";
+
+export async function generateStaticParams() {
+  const pages = await getLandingPages();
+  return pages.flatMap((page) => (page ? [{ landing: page.slug }] : []));
+}
 
 export async function generateMetadata({
   params,

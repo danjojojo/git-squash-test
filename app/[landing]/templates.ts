@@ -1,20 +1,45 @@
-import { HomeTemplate } from "@/components/templates/landing/HomeTemplate";
-import { AboutUsTemplate } from "@/components/templates/landing/AboutUsTemplate";
-import { CareersTemplate } from "@/components/templates/landing/CareersTemplate";
-import { StoriesTemplate } from "@/components/templates/landing/StoriesTemplate";
-import { UtilityTemplate } from "@/components/templates/landing/UtilityTemplate";
-import { ServicesTemplate } from "@/components/templates/landing/ServicesTemplate";
-import { ContactUsTemplate } from "@/components/templates/landing/ContactUsTemplate";
-import { IndustriesTemplate } from "@/components/templates/landing/IndustriesTemplate";
+import dynamic from "next/dynamic";
 import type { LandingPageTemplatesType } from "@/types/pages/landing.types";
 
 export const LandingTemplates: LandingPageTemplatesType = {
-  About_Us: AboutUsTemplate,
-  Contact_Us: ContactUsTemplate,
-  Careers: CareersTemplate,
-  Stories: StoriesTemplate,
-  Industries: IndustriesTemplate,
-  Services: ServicesTemplate,
-  Home: HomeTemplate,
-  Utility: UtilityTemplate,
+  About_Us: dynamic(() =>
+    import("@/components/templates/landing/AboutUsTemplate").then(
+      (t) => t.AboutUsTemplate
+    )
+  ),
+  Contact_Us: dynamic(() =>
+    import("@/components/templates/landing/ContactUsTemplate").then(
+      (t) => t.ContactUsTemplate
+    )
+  ),
+  Careers: dynamic(() =>
+    import("@/components/templates/landing/CareersTemplate").then(
+      (t) => t.CareersTemplate
+    )
+  ),
+  Stories: dynamic(() =>
+    import("@/components/templates/landing/StoriesTemplate").then(
+      (t) => t.StoriesTemplate
+    )
+  ),
+  Industries: dynamic(() =>
+    import("@/components/templates/landing/IndustriesTemplate").then(
+      (t) => t.IndustriesTemplate
+    )
+  ),
+  Services: dynamic(() =>
+    import("@/components/templates/landing/ServicesTemplate").then(
+      (t) => t.ServicesTemplate
+    )
+  ),
+  Home: dynamic(() =>
+    import("@/components/templates/landing/HomeTemplate").then(
+      (t) => t.HomeTemplate
+    )
+  ),
+  Utility: dynamic(() =>
+    import("@/components/templates/landing/UtilityTemplate").then(
+      (t) => t.UtilityTemplate
+    )
+  ),
 };

@@ -49,22 +49,22 @@ export function Process({ data }: ProcessProps) {
               <div className="bg-ac-white fade-to-top mb-6 flex w-full flex-col lg:max-w-[672px] lg:flex-row lg:gap-5 lg:p-4">
                 {process?.image?.url && (
                   <Image
-                    src={resolveMediaFormatUrl(process.image, 'small')}
+                    src={resolveMediaFormatUrl(process.image, "small")}
                     alt={process?.text?.title ?? `Process ${index + 1}`}
                     width={194}
                     height={109}
-                    className="h-[120px] w-full object-cover lg:h-[109px] lg:min-w-[194px]"
+                    className="h-[120px] w-full object-cover lg:h-[109px] lg:w-[194px] lg:shrink-0"
                   />
                 )}
                 <div className="flex flex-col gap-4 p-4 lg:p-0">
                   <p className="universal-overline text-dark-gray">
-                    {text?.overline}
+                    {process?.text?.overline}
                   </p>
                   <h3 className="lg:desktop-label-l mobile-label-l text-deep-blue">
-                    {text?.title}
+                    {process?.text?.title}
                   </h3>
                   <p className="universal-body-m text-charcoal-gray">
-                    {text?.subtitle}
+                    {process?.text?.subtitle}
                   </p>
                 </div>
               </div>

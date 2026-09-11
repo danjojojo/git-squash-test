@@ -23,7 +23,7 @@ export function ImageTextItems({ data }: ImageTextItemsSectionProps) {
           fill
           className="fade-to-top h-full object-cover"
           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 45vw"
-          loading="eager"
+          loading="lazy"
         />
       </GSAPFade>
 

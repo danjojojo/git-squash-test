@@ -92,7 +92,7 @@ export function JobListingClient({
                 <div
                   className={cn(
                     asMainListing ? "text-charcoal-gray" : "text-ac-white",
-                    "universal-body-s flex items-center justify-center py-12"
+                    "universal-body-s flex items-center justify-center py-12 fade-to-top"
                   )}
                 >
                   No job listings found.

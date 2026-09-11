@@ -169,13 +169,19 @@ export function useMapPin(actionsRef?: RefObject<PopoverRootActions | null>) {
       }
     }
     /**
+     * Clear state on escape to allow popover to close
+     */
+    if (eventDetails.reason === "escape-key") {
+      reset();
+      return;
+    }
+    /**
      * Only cancel if the trigger event is "outside-press" or "focus-out"
      * and not clicking another PopoverTrigger
      */
     if (
       eventDetails.reason === "outside-press" ||
-      eventDetails.reason === "focus-out" ||
-      eventDetails.reason === "escape-key"
+      eventDetails.reason === "focus-out"
     ) {
       const target = eventDetails.event?.target as Element;
       const isClickingAnotherTrigger = target?.closest(

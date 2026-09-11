@@ -26,7 +26,7 @@ export function LocationServicesCard() {
             <MapPinIcon weight="thin" size={32} />
           </div>
           <h4 className="lg:desktop-label-l mobile-label-l text-deep-blue w-full">
-            {currentLocation} 
+            {currentLocation.replace(/_/g, " ")} 
           </h4>
           <button
             className="text-ayala-blue m-0 flex min-h-8 min-w-8 cursor-pointer items-center justify-center"

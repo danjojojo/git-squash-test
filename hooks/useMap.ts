@@ -135,10 +135,12 @@ export function useMapPin(actionsRef?: RefObject<PopoverRootActions | null>) {
     useState<boolean>(false);
   const [activeActionsRef, setActiveActionsRef] =
     useState<PopoverRootActions | null>(null);
+  const [hoveredMapPin, setHoveredMapPin] = useState<string | null>(null);
 
   const reset = () => {
     setCurrentLocation(null);
     setCurrentServices(null);
+    setHoveredMapPin(null);
     activeActionsRef?.close();
   };
 
@@ -155,7 +157,7 @@ export function useMapPin(actionsRef?: RefObject<PopoverRootActions | null>) {
     hasInternationalAgents,
   }: MapPinHandlePopoverOpenChange) => {
     if (eventDetails.reason === "trigger-press") {
-      setCurrentLocation(label.replace(/_/g, " "));
+      setCurrentLocation(label);
       setCurrentServices(services);
       setActiveActionsRef(actionsRef.current);
       setHasInternationalAgents(hasInternationalAgents);
@@ -211,5 +213,7 @@ export function useMapPin(actionsRef?: RefObject<PopoverRootActions | null>) {
     setLocationServicesDrawerOpen,
     handleDrawerOpenChange,
     handlePopoverOpenChange,
+    hoveredMapPin,
+    setHoveredMapPin,
   };
 }

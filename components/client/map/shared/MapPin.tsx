@@ -56,7 +56,7 @@ export function MapPin({
       }
     >
       <PopoverTrigger
-        className="group border-ac-white hover:bg-dark-orange bg-ayala-blue data-pressed:bg-dark-orange fade-to-top absolute z-20 h-4 w-4 cursor-pointer border-2 transition-transform duration-300 ease-out hover:![scale:1.5] data-pressed:![scale:1.5] shadow-[0_0_8px_var(--color-ac-gray)] hover:!z-[99] data-pressed:!z-[99]"
+        className="group border-ac-white hover:bg-dark-orange bg-ayala-blue data-pressed:bg-dark-orange absolute z-20 h-4 w-4 cursor-pointer border-2 transition-transform duration-300 ease-out hover:![scale:1.5] data-pressed:![scale:1.5] shadow-[0_0_8px_var(--color-ac-gray)] hover:!z-[99] data-pressed:!z-[99]"
         id={label}
         delay={0}
         style={{

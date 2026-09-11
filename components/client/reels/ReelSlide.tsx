@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Play } from "lucide-react";
 import type { ReelPlatform } from "@/types/sections/reels.types";
@@ -70,11 +71,13 @@ export function ReelSlide({
             rel="noopener noreferrer"
             className="flex items-center gap-2.5 transition-colors"
           >
-            <img
+            <Image
               src={getPlatformIcon(reel.platform)}
               alt={`${reel.platform} icon`}
+              width={34.4}
+              height={34.4}
               className="size-[34.4px] flex-shrink-0"
-            />
+          />
             <span className="universal-overline text-ac-white hover:text-white/80">
               {`@${reel.author}`}
             </span>

@@ -29,6 +29,7 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
           priority
           sizes="100vw"
           className="object-cover"
+          loading="eager"
         />
       )}
       {backgroundMedia?.mime.startsWith("video") && backgroundMedia?.url && (

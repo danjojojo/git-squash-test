@@ -86,7 +86,7 @@ export function GSAPFade(props: GSAPFadeProps) {
   );
 
   return (
-    <div ref={container} className={cn(className)}>
+    <div ref={container} className={cn(className, 'opacity-0')}>
       {children}
     </div>
   );

@@ -5,6 +5,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
 import { MAP_CONFIG } from "@/lib/constants/map.constants";
 import { useRef } from "react";
 import { useMapPinContext } from "@/contexts/map-pin.context";
@@ -24,7 +25,14 @@ export function MapPin({
 }: MapPinProps) {
   const actionsRef = useRef<PopoverRootActions | null>(null);
   const { isMobile } = useIsMobile();
-  const { scale, setScale, handlePopoverOpenChange } = useMapPinContext();
+  const {
+    scale,
+    setScale,
+    handlePopoverOpenChange,
+    currentLocation,
+    hoveredMapPin,
+    setHoveredMapPin,
+  } = useMapPinContext();
 
   useTransformEffect(({ state }) => {
     setScale(state.scale);
@@ -41,10 +49,12 @@ export function MapPin({
 
   const refHeight = type === "domestic" ? domesticRefHeight : intlRefHeight;
   const refWidth = type === "domestic" ? domesticRefWidth : intlRefWidth;
+  const openedPopover = hoveredMapPin === label || currentLocation === label;
 
   return (
     <Popover
       actionsRef={actionsRef}
+      open={openedPopover}
       onOpenChange={(_open, eventDetails) =>
         handlePopoverOpenChange({
           eventDetails,
@@ -56,9 +66,14 @@ export function MapPin({
       }
     >
       <PopoverTrigger
-        className="group border-ac-white hover:bg-dark-orange bg-ayala-blue data-pressed:bg-dark-orange absolute z-20 h-4 w-4 cursor-pointer border-2 transition-transform duration-300 ease-out hover:![scale:1.5] data-pressed:![scale:1.5] shadow-[0_0_8px_var(--color-ac-gray)] hover:!z-[99] data-pressed:!z-[99]"
+        className={cn(
+          "group ring-ac-white hover:bg-dark-orange bg-ayala-blue absolute z-20 h-4 w-4 shadow-[0_0_8px_var(--color-ac-gray)] ring-2 transition-transform duration-300 ease-out ring-inset hover:!z-[99] hover:![scale:1.5] cursor-pointer",
+          openedPopover && "bg-dark-orange !z-[99] !scale-150"
+        )}
         id={label}
         delay={0}
+        onMouseEnter={() => setHoveredMapPin(label)}
+        onMouseLeave={() => setHoveredMapPin(null)}
         style={{
           transform: `scale(${1 / scale})`,
           transformOrigin: "center",

@@ -28,7 +28,7 @@ export function ServiceCard({
       rel={openLinkInNewTab ? "noopener noreferrer" : undefined}
       className={cn(
         className,
-        "bg-ac-white group relative flex h-auto w-full flex-col lg:h-[438px] lg:w-1/4 lg:max-w-[325px]"
+        "bg-ac-white group relative flex h-auto w-full flex-col lg:h-[438px] md:w-1/2 lg:w-1/4 lg:max-w-[325px]"
       )}
     >
       <Image
@@ -36,12 +36,12 @@ export function ServiceCard({
         alt={title}
         height={183}
         width={325}
-        className="h-[120px] w-full object-cover lg:h-[183px]"
+        className="h-[120px] w-full object-cover lg:h-[183px] shrink-0"
       />
       <div className="flex h-full flex-row justify-between px-4 py-4 lg:flex-col lg:pt-6">
         <div className="flex max-w-[248px] flex-col lg:max-w-full lg:gap-4">
           {(featureOverline || questionOverline) && (
-            <p className="universal-overline text-dark-gray line-clamp-3 text-[14px] lg:text-[16px]">
+            <p className="universal-overline text-dark-gray line-clamp-3 text-[14px] xl:text-[16px]">
               {showOverline === "featureOverline"
                 ? featureOverline
                 : questionOverline}

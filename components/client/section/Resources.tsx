@@ -26,7 +26,7 @@ export function Resources({ data }: ResourcesProps) {
 
   return (
     <GSAPFade flow="fade-to-top" stagger={0.2} delay={0.1} className="w-full">
-      <View className="relative z-3 mx-auto flex w-full flex-col items-center gap-5 pb-10 pl-4 lg:gap-20 md:pl-4 lg:px-0 lg:pt-0 lg:pb-20">
+      <View className="relative z-3 mx-auto flex w-full flex-col items-center gap-5 pb-10 pl-4 lg:gap-20 md:pl-4 lg:pl-4 xl:px-0 lg:pt-0 lg:pb-20">
         <Swiper
           modules={[A11y]}
           slidesPerView="auto"

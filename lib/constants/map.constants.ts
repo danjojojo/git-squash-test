@@ -29,58 +29,58 @@ export const MAP_CONFIG = {
 export const MAP_DOMESTIC_LOCATIONS: MapDomesticLocations = {
   // ILOCOS REGION
   Dagupan: {
-    x: 128,
-    y: 113,
+    x: 122,
+    y: 112,
   },
 
   // CENTRAL LUZON
   Clark: {
-    x: 136,
-    y: 122,
+    x: 132,
+    y: 138,
   },
   San_Fernando: {
-    x: 135,
+    x: 138,
     y: 145,
   },
   Subic: {
-    x: 124,
-    y: 154,
+    x: 121,
+    y: 159,
   },
   Bustos: {
-    x: 150,
-    y: 144,
+    x: 147,
+    y: 146,
   },
   Pulilan: {
     x: 145,
-    y: 147,
+    y: 149,
   },
 
   // METRO MANILA
   Taguig: {
-    x: 154,
-    y: 160,
+    x: 151,
+    y: 169,
   },
   Paranaque: {
-    x: 147,
-    y: 162,
+    x: 149,
+    y: 171,
   },
   Muntinlupa: {
     x: 150,
-    y: 171,
+    y: 174,
   },
 
   // CALABARZON
   Binan: {
-    x: 158,
-    y: 170,
+    x: 152,
+    y: 176,
   },
   Silang: {
-    x: 153,
-    y: 179,
+    x: 148,
+    y: 182,
   },
   Calamba: {
-    x: 163,
-    y: 181,
+    x: 159,
+    y: 182,
   },
 
   // BICOL REGION
@@ -89,28 +89,28 @@ export const MAP_DOMESTIC_LOCATIONS: MapDomesticLocations = {
     y: 203,
   },
   Naga: {
-    x: 237,
-    y: 202,
+    x: 232,
+    y: 204,
   },
   Legazpi: {
-    x: 253,
+    x: 251,
     y: 215,
   },
 
   // MIMAROPA
   Puerto_Princesa: {
-    x: 65,
+    x: 60,
     y: 343,
   },
 
   // VISAYAS
   Kalibo: {
     x: 202,
-    y: 275,
+    y: 276,
   },
   Roxas: {
-    x: 218,
-    y: 277,
+    x: 217,
+    y: 281,
   },
   La_Paz: {
     x: 210,
@@ -121,12 +121,12 @@ export const MAP_DOMESTIC_LOCATIONS: MapDomesticLocations = {
     y: 300,
   },
   Silay: {
-    x: 229,
+    x: 225,
     y: 303,
   },
   Bacolod: {
-    x: 227,
-    y: 307,
+    x: 222,
+    y: 309,
   },
   Mandaue: {
     x: 259,
@@ -136,13 +136,13 @@ export const MAP_DOMESTIC_LOCATIONS: MapDomesticLocations = {
     x: 256,
     y: 321,
   },
-  Tagbiliran: {
+  Tagbilaran: {
     x: 259,
     y: 348,
   },
   Tacloban: {
     x: 297,
-    y: 287,
+    y: 289,
   },
   Calbayog: {
     x: 278,
@@ -151,19 +151,19 @@ export const MAP_DOMESTIC_LOCATIONS: MapDomesticLocations = {
 
   // MINDANAO
   Cagayan_De_Oro: {
-    x: 271,
-    y: 391,
+    x: 281,
+    y: 389,
   },
   Zamboanga: {
     x: 188,
     y: 444,
   },
   Panabo: {
-    x: 320,
-    y: 432,
+    x: 322,
+    y: 436,
   },
   Davao: {
-    x: 317,
+    x: 320,
     y: 442,
   },
 };

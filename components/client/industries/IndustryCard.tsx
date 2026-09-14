@@ -36,7 +36,7 @@ export function IndustryCard({
             className="size-[64px] rounded-full object-cover lg:size-[88px] shrink-0"
           />
         )}
-        <div className={cn("flex flex-col gap-6", !isExpertise && "!w-[calc(100%-60px)]")}>
+        <div className={cn("flex flex-col gap-6", !isExpertise && "!w-[calc(100%-60px)] xl:w-full")}>
           <h2
             className={cn(
               isExpertise

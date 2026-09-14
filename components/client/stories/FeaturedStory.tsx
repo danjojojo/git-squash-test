@@ -19,7 +19,7 @@ export function FeaturedStory({ data }: FeaturedStoryProps) {
         {story?.featuredImage?.url && (
           <GSAPFade
             flow="fade-to-top"
-            className="relative h-[258px] w-full shrink-0 lg:h-[376px] lg:w-[669px]"
+            className="relative h-[258px] w-full shrink-0 lg:h-[376px] xl:w-[669px] lg:w-1/2"
           >
             <Image
               src={resolveMediaFormatUrl(story?.featuredImage, "medium")}

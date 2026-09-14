@@ -135,10 +135,12 @@ export function useMapPin(actionsRef?: RefObject<PopoverRootActions | null>) {
     useState<boolean>(false);
   const [activeActionsRef, setActiveActionsRef] =
     useState<PopoverRootActions | null>(null);
+  const [hoveredMapPin, setHoveredMapPin] = useState<string | null>(null);
 
   const reset = () => {
     setCurrentLocation(null);
     setCurrentServices(null);
+    setHoveredMapPin(null);
     activeActionsRef?.close();
   };
 
@@ -155,7 +157,7 @@ export function useMapPin(actionsRef?: RefObject<PopoverRootActions | null>) {
     hasInternationalAgents,
   }: MapPinHandlePopoverOpenChange) => {
     if (eventDetails.reason === "trigger-press") {
-      setCurrentLocation(label.replace(/_/g, " "));
+      setCurrentLocation(label);
       setCurrentServices(services);
       setActiveActionsRef(actionsRef.current);
       setHasInternationalAgents(hasInternationalAgents);
@@ -167,13 +169,19 @@ export function useMapPin(actionsRef?: RefObject<PopoverRootActions | null>) {
       }
     }
     /**
+     * Clear state on escape to allow popover to close
+     */
+    if (eventDetails.reason === "escape-key") {
+      reset();
+      return;
+    }
+    /**
      * Only cancel if the trigger event is "outside-press" or "focus-out"
      * and not clicking another PopoverTrigger
      */
     if (
       eventDetails.reason === "outside-press" ||
-      eventDetails.reason === "focus-out" ||
-      eventDetails.reason === "escape-key"
+      eventDetails.reason === "focus-out"
     ) {
       const target = eventDetails.event?.target as Element;
       const isClickingAnotherTrigger = target?.closest(
@@ -211,5 +219,7 @@ export function useMapPin(actionsRef?: RefObject<PopoverRootActions | null>) {
     setLocationServicesDrawerOpen,
     handleDrawerOpenChange,
     handlePopoverOpenChange,
+    hoveredMapPin,
+    setHoveredMapPin,
   };
 }

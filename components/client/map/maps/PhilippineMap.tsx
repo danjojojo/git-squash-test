@@ -63,17 +63,16 @@ function MapContent() {
         <TransformComponent
           wrapperClass={zoomValue !== 1 ? "map-inset-shadow" : ""}
         >
-          <GSAPFade flow="fade-to-top" stagger={0.1} delay={0.3}>
-            <MapPins type="domestic" />
-          </GSAPFade>
 
           <GSAPFade flow="fade-to-top" stagger={0.1}>
+            <MapPins type="domestic" />
             <Image
               src="/visuals/maps/philippine_map_highlighted.svg"
               alt="Philippine Map"
               className="fade-to-top h-[518px] w-[375px] object-cover md:h-[600px] md:w-[404px] lg:h-[600px] lg:w-[404px]"
               width={375}
               height={518}
+              loading="eager"
               draggable={false}
             />
           </GSAPFade>

@@ -67,7 +67,7 @@ export function MapPin({
     >
       <PopoverTrigger
         className={cn(
-          "group ring-ac-white hover:bg-dark-orange bg-ayala-blue fade-to-top absolute z-20 h-4 w-4 shadow-[0_0_8px_var(--color-ac-gray)] ring-2 transition-transform duration-300 ease-out ring-inset hover:!z-[99] hover:![scale:1.5] cursor-pointer",
+          "group ring-ac-white hover:bg-dark-orange bg-ayala-blue absolute z-20 h-4 w-4 shadow-[0_0_8px_var(--color-ac-gray)] ring-2 transition-transform duration-300 ease-out ring-inset hover:!z-[99] hover:![scale:1.5] cursor-pointer",
           openedPopover && "bg-dark-orange !z-[99] !scale-150"
         )}
         id={label}

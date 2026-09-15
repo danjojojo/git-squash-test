@@ -59,7 +59,7 @@ export const FOOTER_QUERY = gql`
         ...PageFragment
       }
       servicesTitle
-      services(pagination: { limit: 7 }) {
+      services(pagination: { limit: 8 }) {
         ...ServiceFragment
       }
       logo {

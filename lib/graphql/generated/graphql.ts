@@ -94,7 +94,7 @@ export type Enum_Mapdomesticlocation_Location =
   | 'Silay'
   | 'Subic'
   | 'Tacloban'
-  | 'Tagbiliran'
+  | 'Tagbilaran'
   | 'Taguig'
   | 'Zamboanga';
 

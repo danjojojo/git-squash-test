@@ -109,33 +109,36 @@ export function JobListingClient({
               </GSAPFade>
             )}
 
-            <GSAPFade
-              flow="fade-to-top"
-              stagger={0.2}
-              delay={0.2}
-              className="flex w-full flex-col"
-            >
-              {config?.type === "main-listing" &&
-                hasMore &&
-                !isFetchingJobs && (
+            {((config?.type === "main-listing" && hasMore && !isFetchingJobs) ||
+              config?.type === "more-listing") && (
+              <GSAPFade
+                flow="fade-to-top"
+                stagger={0.2}
+                delay={0.2}
+                className="flex w-full flex-col"
+              >
+                {config?.type === "main-listing" &&
+                  hasMore &&
+                  !isFetchingJobs && (
+                    <CTA
+                      label="Load More Job Listings"
+                      onClick={handleLoadMore}
+                      variant="secondary"
+                      className="fade-to-top flex w-full items-center justify-center bg-transparent lg:w-fit"
+                    />
+                  )}
+
+                {config?.type === "more-listing" && (
                   <CTA
-                    label="Load More Job Listings"
-                    onClick={handleLoadMore}
+                    as="link"
+                    label="View All Openings"
+                    href={`/${jobPostingsRoute}`}
                     variant="secondary"
-                    className="fade-to-top flex w-full items-center justify-center bg-transparent lg:w-fit"
+                    className="border-ac-white text-ac-white hover:bg-dark-blue/50 fade-to-top flex w-full items-center justify-center bg-transparent lg:w-fit"
                   />
                 )}
-
-              {config?.type === "more-listing" && (
-                <CTA
-                  as="link"
-                  label="View All Openings"
-                  href={`/${jobPostingsRoute}`}
-                  variant="secondary"
-                  className="border-ac-white text-ac-white hover:bg-dark-blue/50 fade-to-top flex w-full items-center justify-center bg-transparent lg:w-fit"
-                />
-              )}
-            </GSAPFade>
+              </GSAPFade>
+            )}
           </div>
         </div>
       </View>

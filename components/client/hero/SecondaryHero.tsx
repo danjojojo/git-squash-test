@@ -26,13 +26,8 @@ export function SecondaryHero(props: SecondaryHeroProps) {
   };
 
   return (
-    <section
-      className={cn(
-        getBgColor(),
-        "border-ac-white w-full border-b pt-[64px] lg:pt-[95px]"
-      )}
-    >
-      <View className="border-ac-white relative mx-auto w-full lg:border-r">
+    <section className={cn(getBgColor(), "border-ac-white w-full border-b")}>
+      <View className="border-ac-white relative mx-auto w-full pt-[64px] lg:border-r lg:pt-[95px]">
         <VerticalLine />
 
         {breadcrumbs && breadcrumbs.length > 0 && (

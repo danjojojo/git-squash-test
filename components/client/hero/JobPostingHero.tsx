@@ -16,8 +16,8 @@ export function JobPostingHero(props: JobPostingHeroProps) {
   const { scrollToSection } = useAnchorScroll();
 
   return (
-    <section className="bg-ayala-blue border-ac-white w-full border-b pt-[64px] lg:pt-[95px]">
-      <View className="border-ac-white relative mx-auto w-full lg:border-r">
+    <section className="bg-ayala-blue border-ac-white w-full border-b">
+      <View className="border-ac-white relative mx-auto w-full lg:border-r pt-[64px] lg:pt-[95px]">
         <VerticalLine />
 
         {breadcrumbs && breadcrumbs.length > 0 && (

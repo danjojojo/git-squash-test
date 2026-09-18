@@ -14,8 +14,8 @@ export function StoryHero(props: SecondaryHeroProps) {
   const { breadcrumbs, overline, title, subtitle, featuredImage } = props;
 
   return (
-    <section className="bg-ayala-blue border-ac-white relative w-full border-b pt-[64px] lg:pt-[95px]">
-      <View className="border-ac-white relative mx-auto w-full xl:border-r">
+    <section className="bg-ayala-blue border-ac-white relative w-full border-b">
+      <View className="border-ac-white relative mx-auto w-full pt-[64px] lg:pt-[95px] xl:border-r">
         <VerticalLine />
 
         {breadcrumbs && breadcrumbs.length > 0 && (
@@ -47,7 +47,7 @@ export function StoryHero(props: SecondaryHeroProps) {
             {featuredImage && (
               <div className="fade-to-top border-ac-white relative z-3 mt-10 h-[211px] w-full border lg:h-[377px] lg:max-w-[670px]">
                 <Image
-                  src={resolveMediaFormatUrl(featuredImage, 'small')}
+                  src={resolveMediaFormatUrl(featuredImage, "small")}
                   alt={title || "Story"}
                   fill
                   sizes="(min-width: 1024px) 670px, 100vw"

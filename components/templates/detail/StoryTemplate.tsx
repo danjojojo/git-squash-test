@@ -9,6 +9,10 @@ import type { StoryTemplateProps } from "@/types/pages/detail.types";
 export function StoryTemplate({ data, title, landing }: StoryTemplateProps) {
   if (!data) return null;
 
+  const filteredContent = data.content?.filter(
+    (section) => section?.__typename !== "ComponentStoriesMoreStories"
+  );
+
   const moreStories = data.content?.find(
     (section) => section?.__typename === "ComponentStoriesMoreStories"
   );
@@ -25,10 +29,10 @@ export function StoryTemplate({ data, title, landing }: StoryTemplateProps) {
         ]}
         featuredImage={data?.featuredImage}
       />
-      {data.content && data.content?.length > 0 && (
+      {filteredContent && filteredContent?.length > 0 && (
         <div className="w-full bg-white">
           <div className="py-10 lg:py-16">
-            {data.content.map((section, index) => {
+            {filteredContent.map((section, index) => {
               switch (section?.__typename) {
                 case "ComponentArticleArticleTitleParagraphImage":
                   return (

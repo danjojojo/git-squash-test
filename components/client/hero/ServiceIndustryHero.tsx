@@ -30,12 +30,9 @@ export function ServiceIndustryHero(props: SecondaryHeroProps) {
 
   return (
     <section
-      className={cn(
-        getBgColor(),
-        "border-ac-white relative w-full border-b pt-[64px] lg:pt-[95px]"
-      )}
+      className={cn(getBgColor(), "border-ac-white relative w-full border-b")}
     >
-      <View className="relative mx-auto w-full">
+      <View className="relative mx-auto w-full pt-[64px] lg:pt-[95px]">
         <VerticalLine />
 
         <div className="relative lg:pl-10 xl:pl-20">

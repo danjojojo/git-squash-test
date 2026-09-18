@@ -1,63 +1,13 @@
-import { notFound } from "next/navigation";
-import {
-  DetailPageProps,
-  DetailPageTypeNames,
-} from "@/types/pages/detail.types";
-import { DetailPageTemplates } from "./templates";
-import { getSiteSettings } from "@/services/global.service";
-import { getJobPostingBySlug } from "@/services/careers.service";
-import { getStoryBySlug } from "@/services/stories.service";
-import { getIndustryBySlug } from "@/services/industries.service";
 import { Metadata } from "next";
-import { getServiceBySlug } from "@/services/services.service";
-
-async function getRouteDetails(landing: string) {
-  const siteSettings = await getSiteSettings();
-  if (!siteSettings) return null;
-
-  const { servicesRoute, industriesRoute, jobPostingsRoute, storiesRoute } =
-    siteSettings;
-
-  switch (landing) {
-    case jobPostingsRoute?.slug:
-      return {
-        typename: "JobPosting" as DetailPageTypeNames,
-        title: jobPostingsRoute?.title || "Careers",
-      };
-    case servicesRoute?.slug:
-      return {
-        typename: "Service" as DetailPageTypeNames,
-        title: servicesRoute?.title || "Services",
-      };
-    case industriesRoute?.slug:
-      return {
-        typename: "Industry" as DetailPageTypeNames,
-        title: industriesRoute?.title || "Industries",
-      };
-    case storiesRoute?.slug:
-      return {
-        typename: "Story" as DetailPageTypeNames,
-        title: storiesRoute?.title || "Stories",
-      };
-    default:
-      return null;
-  }
-}
-
-async function getDetailPage(typeName: DetailPageTypeNames, detail: string) {
-  switch (typeName) {
-    case "JobPosting":
-      return await getJobPostingBySlug(detail);
-    case "Story":
-      return await getStoryBySlug(detail);
-    case "Industry":
-      return await getIndustryBySlug(detail);
-    case "Service":
-      return await getServiceBySlug(detail);
-    default:
-      return null;
-  }
-}
+import { notFound } from "next/navigation";
+import { DetailPageTemplates } from "./templates";
+import {
+  buildDetailDescription,
+  buildDetailImage,
+  buildMetadata,
+} from "@/lib/metadata.util";
+import { getRouteDetails, getDetailPage } from "@/services/detail-page.service";
+import type { DetailPageProps } from "@/types/pages/detail.types";
 
 export async function generateMetadata({
   params,
@@ -65,16 +15,29 @@ export async function generateMetadata({
   const { landing, detail } = await params;
   const routeDetails = await getRouteDetails(landing);
   if (!routeDetails)
-    return {
-      title: "AC Logistics",
-    };
+    return buildMetadata({
+      seo: undefined,
+      path: [landing, detail],
+      fallback: {
+        title: "Article Not Found | AC Logistics",
+        description: "No available description.",
+      },
+    });
 
   const { typename, title } = routeDetails;
   const data = await getDetailPage(typename, detail);
+  const description = buildDetailDescription(data);
+  const imageUrl = buildDetailImage(data);
 
-  return {
-    title: `${data?.title} | ${title}`,
-  };
+  return buildMetadata({
+    seo: data?.seoFields,
+    path: [landing, detail],
+    fallback: {
+      title: data?.title ?? title,
+      description: description ?? undefined,
+      imageUrl: imageUrl ?? undefined,
+    },
+  });
 }
 
 export default async function DetailPage({ params }: DetailPageProps) {

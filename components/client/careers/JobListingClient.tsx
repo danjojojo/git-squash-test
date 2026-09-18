@@ -80,53 +80,62 @@ export function JobListingClient({
           </div>
 
           <div className="flex flex-col gap-10 px-4 lg:px-10">
-            <GSAPFade
-              flow="fade-to-top"
-              stagger={0.2}
-              delay={0.2}
-              className="flex w-full flex-col"
-            >
-              {isFetchingJobs ? (
-                <JobCardSkeleton />
-              ) : visibleJobs.length === 0 ? (
-                <div
-                  className={cn(
-                    asMainListing ? "text-charcoal-gray" : "text-ac-white",
-                    "universal-body-s flex items-center justify-center py-12 fade-to-top"
-                  )}
-                >
-                  No job listings found.
-                </div>
-              ) : (
-                visibleJobs.map((job) => (
+            {isFetchingJobs ? (
+              <JobCardSkeleton />
+            ) : visibleJobs.length === 0 ? (
+              <p
+                className={cn(
+                  asMainListing ? "text-charcoal-gray" : "text-ac-white",
+                  "universal-body-s flex items-center justify-center py-12"
+                )}
+              >
+                No job listings found.
+              </p>
+            ) : (
+              <GSAPFade
+                flow="fade-to-top"
+                stagger={0.2}
+                delay={0.2}
+                className="flex w-full flex-col"
+              >
+                {visibleJobs.map((job) => (
                   <JobCard
                     key={job.slug}
                     job={job}
                     href={`/${jobPostingsRoute}/${job.slug}`}
                     className="fade-to-top"
                   />
-                ))
+                ))}
+              </GSAPFade>
+            )}
+
+            <GSAPFade
+              flow="fade-to-top"
+              stagger={0.2}
+              delay={0.2}
+              className="flex w-full flex-col"
+            >
+              {config?.type === "main-listing" &&
+                hasMore &&
+                !isFetchingJobs && (
+                  <CTA
+                    label="Load More Job Listings"
+                    onClick={handleLoadMore}
+                    variant="secondary"
+                    className="fade-to-top flex w-full items-center justify-center bg-transparent lg:w-fit"
+                  />
+                )}
+
+              {config?.type === "more-listing" && (
+                <CTA
+                  as="link"
+                  label="View All Openings"
+                  href={`/${jobPostingsRoute}`}
+                  variant="secondary"
+                  className="border-ac-white text-ac-white hover:bg-dark-blue/50 fade-to-top flex w-full items-center justify-center bg-transparent lg:w-fit"
+                />
               )}
             </GSAPFade>
-
-            {config?.type === "main-listing" && hasMore && !isFetchingJobs && (
-              <CTA
-                label="Load More Job Listings"
-                onClick={handleLoadMore}
-                variant="secondary"
-                className="flex w-full items-center justify-center bg-transparent lg:w-fit"
-              />
-            )}
-
-            {config?.type === "more-listing" && (
-              <CTA
-                as="link"
-                label="View All Openings"
-                href={`/${jobPostingsRoute}`}
-                variant="secondary"
-                className="border-ac-white text-ac-white hover:bg-dark-blue/50 flex w-full items-center justify-center bg-transparent lg:w-fit"
-              />
-            )}
           </div>
         </div>
       </View>

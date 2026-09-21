@@ -13,7 +13,10 @@ export function buildMetadata({
   fallback,
 }: BuildMetadata): Metadata {
   /** BASIC METADATA */
-  const canonical = seo?.canonicalUrl ?? buildCanonical(path) ?? DEFAULT.URL;
+  const canonical =
+    seo?.canonicalUrl ??
+    (path ? buildCanonical(path) : undefined) ??
+    DEFAULT.URL;
   const title = seo?.metaTitle ?? fallback?.title ?? DEFAULT.TITLE;
   const description =
     seo?.metaDescription ?? fallback?.description ?? DEFAULT.DESCRIPTION;
@@ -21,7 +24,10 @@ export function buildMetadata({
   /** IMAGES */
   const images: OpenGraph["images"] = [
     {
-      url: seo?.metaImage?.url ?? fallback?.imageUrl ?? DEFAULT.IMAGE,
+      url:
+        (seo?.metaImage && resolveMediaFormatUrl(seo.metaImage, "small")) ||
+        fallback?.imageUrl ||
+        DEFAULT.IMAGE,
       alt: title,
     },
   ];
@@ -50,8 +56,8 @@ export function buildMetadata({
 
   /** ROBOTS */
   const robots: Metadata["robots"] = {
-    index: seo?.robots?.follow ?? IS_PROD,
-    follow: seo?.robots?.index ?? IS_PROD,
+    index: seo?.robots?.index ?? IS_PROD,
+    follow: seo?.robots?.follow ?? IS_PROD,
   };
 
   return {
@@ -88,7 +94,7 @@ export function buildDetailDescription(data: Awaited<GetDetailPage>) {
     case "JobPosting":
       const loc = data.location ? ` in ${data.location}` : "";
       const type = data.employmentType ? ` - ${data.employmentType.name}` : "";
-      description = `Apply for ${data.title}${type} at ${data.company}${loc}.`;
+      description = `Apply for ${data.title}${type}${data.company ? ` at ${data.company}` : ""}${loc}.`;
       break;
     default:
       break;

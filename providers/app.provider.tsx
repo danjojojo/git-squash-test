@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { LenisProvider } from "./lenis.provider";
 import { GlobalProvider } from "./global.provider";
 import { HeaderProvider } from "./header.provider";
+import { AppProgressProvider } from "@bprogress/next";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { CookieModal } from "@/components/client/cookies/CookieModal";
 import { GoogleAnalyticsProvider } from "./google-analytics.provider";
@@ -41,29 +42,36 @@ export function AppProvider({ children, global }: AppProviderProps) {
   );
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-        <GoogleAnalyticsProvider>
-          <LenisProvider>
-            <GlobalProvider
-              value={{
-                siteSettings: global.siteSettings,
-                map: global.map,
-                socials: global.socials,
-                contactInfo: global.contactInfo,
-                cookieConsent: global.cookieConsent,
-              }}
-            >
-              <HeaderProvider>
-                {children}
-                <CookieModal />
-              </HeaderProvider>
-            </GlobalProvider>
-          </LenisProvider>
-        </GoogleAnalyticsProvider>
-        <Toaster richColors closeButton />
-      </ThemeProvider>
-      <ReactQueryDevtools initialIsOpen={false} />
-    </QueryClientProvider>
+    <AppProgressProvider
+      height="4px"
+      color="#ff7b00"
+      options={{ showSpinner: false }}
+      shallowRouting
+    >
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <GoogleAnalyticsProvider>
+            <LenisProvider>
+              <GlobalProvider
+                value={{
+                  siteSettings: global.siteSettings,
+                  map: global.map,
+                  socials: global.socials,
+                  contactInfo: global.contactInfo,
+                  cookieConsent: global.cookieConsent,
+                }}
+              >
+                <HeaderProvider>
+                  {children}
+                  <CookieModal />
+                </HeaderProvider>
+              </GlobalProvider>
+            </LenisProvider>
+          </GoogleAnalyticsProvider>
+          <Toaster richColors closeButton />
+        </ThemeProvider>
+        <ReactQueryDevtools initialIsOpen={false} />
+      </QueryClientProvider>
+    </AppProgressProvider>
   );
 }

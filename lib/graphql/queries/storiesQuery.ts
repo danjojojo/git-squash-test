@@ -1,5 +1,5 @@
 import { gql } from "graphql-tag";
-import { MEDIA_FRAGMENT } from "@/lib/graphql/fragments/globalFragments";
+import { MEDIA_FRAGMENT, SEO_FRAGMENT } from "@/lib/graphql/fragments/globalFragments";
 import { MORE_STORIES_FRAGMENT } from "../fragments/storiesFragments";
 import * as ARTICLE from "@/lib/graphql/fragments/articleFragments";
 
@@ -53,6 +53,7 @@ export const STORIES_TYPES_QUERY = gql`
 export const STORY_QUERY = gql`
   query Story($status: PublicationStatus, $slug: String) {
     stories(filters: { slug: { eqi: $slug } }, status: $status) {
+      __typename
       title
       slug
       excerpt
@@ -83,6 +84,9 @@ export const STORY_QUERY = gql`
           ...MoreStoriesFragment
         }
       }
+      seoFields {
+        ...SEOFragment
+      }
     }
   }
   ${MEDIA_FRAGMENT}
@@ -91,4 +95,5 @@ export const STORY_QUERY = gql`
   ${ARTICLE.ARTICLE_QUOTE_FRAGMENT}
   ${ARTICLE.ARTICLE_VIDEO_FRAGMENT}
   ${MORE_STORIES_FRAGMENT}
+  ${SEO_FRAGMENT}
 `;

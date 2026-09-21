@@ -40,3 +40,16 @@ export interface IndustryTemplateProps extends DetailPageTemplateProps {
 export interface ServiceTemplateProps extends DetailPageTemplateProps {
   data: ServiceQuery["services"][number];
 }
+
+export type GetRouteDetails = Promise<{
+  typename: DetailPageTypeNames;
+  title: string;
+} | null>;
+
+export type GetDetailPage = Promise<
+  | JobPostingQuery["jobPostings"][number]
+  | StoryQuery["stories"][number]
+  | IndustryQuery["industries"][number]
+  | ServiceQuery["services"][number]
+  | null
+>;

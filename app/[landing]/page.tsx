@@ -5,6 +5,7 @@ import {
 } from "@/services/landing-page.service";
 import { notFound } from "next/navigation";
 import { LandingTemplates } from "./templates";
+import { buildMetadata } from "@/lib/metadata.util";
 import type { LandingPageProps } from "@/types/pages/landing.types";
 
 export async function generateStaticParams() {
@@ -17,14 +18,14 @@ export async function generateMetadata({
 }: LandingPageProps): Promise<Metadata> {
   const { landing } = await params;
   const data = await getLandingPage(landing);
-  if (!data)
-    return {
-      title: "AC Logistics",
-    };
 
-  return {
-    title: data.title,
-  };
+  return buildMetadata({
+    seo: data?.seoFields,
+    path: [landing],
+    fallback: {
+      title: data?.title,
+    },
+  });
 }
 
 export default async function LandingPage({ params }: LandingPageProps) {

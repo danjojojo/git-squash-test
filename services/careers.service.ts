@@ -9,6 +9,7 @@ import {
 } from "@/lib/graphql/queries/jobPostingQuery";
 import {
   JobPostingsQuery,
+  JobPostingQuery,
   JobPostingsCategoriesQuery,
   JobPostingFormQuery,
 } from "@/lib/graphql/generated/graphql";
@@ -37,7 +38,7 @@ export const getJobPostingCategories = cache(async () => {
 });
 
 export const getJobPostingBySlug = cache(async (slug: string) => {
-  const data = await graphql.fetch<JobPostingsQuery>({
+  const data = await graphql.fetch<JobPostingQuery>({
     query: JOB_POSTING_QUERY,
     variables: { slug },
     next: {

@@ -1,5 +1,5 @@
 import { gql } from "graphql-tag";
-import { MEDIA_FRAGMENT } from "../fragments/globalFragments";
+import { MEDIA_FRAGMENT, SEO_FRAGMENT } from "../fragments/globalFragments";
 import * as BLOCK from "@/lib/graphql/fragments/blockFragments";
 import * as SECTION from "@/lib/graphql/fragments/sectionFragments";
 import { MORE_STORIES_FRAGMENT } from "../fragments/storiesFragments";
@@ -33,6 +33,7 @@ export const SERVICES_LISTING_QUERY = gql`
 export const SERVICE_QUERY = gql`
   query Service($status: PublicationStatus, $slug: String) {
     services(filters: { slug: { eqi: $slug } }, status: $status) {
+      __typename
       overline
       title
       slug
@@ -84,6 +85,9 @@ export const SERVICE_QUERY = gql`
           ...StatisticsFragment
         }
       }
+      seoFields {
+        ...SEOFragment
+      }
     }
   }
   ${MEDIA_FRAGMENT}
@@ -101,4 +105,5 @@ export const SERVICE_QUERY = gql`
   ${SECTION.MAP_FRAGMENT}
   ${MORE_STORIES_FRAGMENT}
   ${BLOCK.STATISTICS_FRAGMENT}
+  ${SEO_FRAGMENT}
 `;

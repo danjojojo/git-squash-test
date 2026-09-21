@@ -1,5 +1,5 @@
 import { gql } from "graphql-tag";
-import { LINK_FRAGMENT } from "../fragments/globalFragments";
+import { LINK_FRAGMENT, SEO_FRAGMENT } from "../fragments/globalFragments";
 import { TITLE_SUBTITLE_FRAGMENT } from "../fragments/textFragments";
 
 export const JOB_POSTING_LISTING_QUERY = gql`
@@ -75,8 +75,12 @@ export const JOB_POSTING_QUERY = gql`
         content
       }
       closeApplications
+      seoFields {
+        ...SEOFragment
+      }
     }
   }
+  ${SEO_FRAGMENT}
 `;
 
 export const JOB_POSTING_FORM_QUERY = gql`

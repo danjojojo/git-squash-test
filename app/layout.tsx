@@ -15,11 +15,7 @@ import { aptosLight, aptos, aptosSemiBold, aptosMono } from "@/lib/fonts.util";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getSiteSettings();
-
   return {
-    title: "AC Logistics",
-    description:
-      "As a solutions-based logistics company, we deliver excellence in international and domestic logistics to help businesses grow and succeed.",
     icons: {
       icon: data?.favicon?.url
         ? resolveMediaUrl(data.favicon.url)

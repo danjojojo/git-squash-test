@@ -22,7 +22,6 @@ export function HeaderClient({ header }: HeaderClientProps) {
     <>
       <GSAPFade
         flow="fade-to-bottom"
-        delay={!isFilled ? 0.8 : 0}
         stagger={0.05}
         className="opacity-0"
       >

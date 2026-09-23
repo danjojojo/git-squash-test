@@ -35,7 +35,7 @@ export function Officers({ data }: OfficersProps) {
                 label={cta.label}
                 variant="secondary"
                 newTab={cta.link.newTab}
-                className="px-5 py-2 lg:px-6 lg:py-4"
+                className="px-5 py-2 !text-[16px] lg:px-6 lg:py-4 lg:!text-[18px]"
               />
             )}
           </div>
@@ -49,7 +49,7 @@ export function Officers({ data }: OfficersProps) {
                 return (
                   <div
                     key={officer.name + index}
-                    className="fade-to-top w-full max-w-[363.3333px]"
+                    className="fade-to-top w-full max-w-[363.3333px] shrink-0"
                   >
                     <OfficerCard officer={officer} />
                   </div>

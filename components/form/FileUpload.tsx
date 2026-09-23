@@ -76,17 +76,10 @@ export function FileUpload({
         </div>
       ) : (
         <div
-          role="button"
-          tabIndex={disabled ? -1 : 0}
           onDrop={disabled ? undefined : handleDrop}
           onDragOver={disabled ? undefined : handleDragOver}
           onDragLeave={disabled ? undefined : handleDragLeave}
           onClick={disabled ? undefined : () => inputRef.current?.click()}
-          onKeyDown={(e) => {
-            if (!disabled && (e.key === "Enter" || e.key === " "))
-              inputRef.current?.click();
-          }}
-          aria-disabled={disabled}
           className={[
             "focus-visible:ring-ayala-blue flex flex-col items-center justify-center gap-4 border border-dashed bg-white px-6 py-10 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
             disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",

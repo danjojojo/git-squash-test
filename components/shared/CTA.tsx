@@ -80,7 +80,7 @@ export function CTA({
         onClick={rest.onClick}
         className={classes}
       >
-        <span className="line-clamp-1">{label}</span>
+        <span>{label}</span>
         {icon}
       </Link>
     );

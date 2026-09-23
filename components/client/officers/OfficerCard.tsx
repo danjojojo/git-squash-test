@@ -10,10 +10,10 @@ export function OfficerCard({ officer }: OfficerCardProps) {
   const { name, position, profilePicture } = officer;
 
   return (
-    <div className="flex flex-col items-center gap-4 bg-white p-6 lg:h-[414px]">
+    <div className="flex h-full shrink-0 flex-col items-center gap-4 bg-white p-6 lg:h-[414px]">
       <div className="relative size-44 shrink-0 overflow-hidden rounded-full">
         <Image
-          src={resolveMediaFormatUrl(profilePicture, 'small')}
+          src={resolveMediaFormatUrl(profilePicture, "small")}
           alt={profilePicture.alternativeText ?? name}
           fill
           className="object-cover"

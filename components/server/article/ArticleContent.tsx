@@ -1,3 +1,4 @@
+import "@/styles/ckeditor.css";
 import sanitizeHtml from "sanitize-html";
 import type { ArticleContentProps } from "@/types/article/article-content.types";
 

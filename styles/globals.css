@@ -3,8 +3,6 @@
 @import "./colors.css";
 @import "./scrollbar.css";
 @import "./embla.css";
-@import "./ckeditor.css";
-@import "./map.css";
 
 :root {
   --background: #ffffff;

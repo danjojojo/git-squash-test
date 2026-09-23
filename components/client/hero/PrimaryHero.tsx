@@ -25,20 +25,30 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
           alt="Hero banner"
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover"
           loading="eager"
         />
       )}
       {backgroundMedia?.mime.startsWith("video") && backgroundMedia?.url && (
-        <video
-          src={resolveMediaUrl(backgroundMedia.url)}
-          className="absolute inset-0 size-full object-cover"
-          autoPlay
-          muted
-          playsInline
-          loop
-        />
+        <>
+          <link
+            rel="preload"
+            as="video"
+            href={resolveMediaUrl(backgroundMedia.url)}
+            fetchPriority="high"
+          />
+          <video
+            src={resolveMediaUrl(backgroundMedia.url)}
+            className="absolute inset-0 size-full object-cover"
+            autoPlay
+            muted
+            playsInline
+            loop
+            preload="auto"
+          />
+        </>
       )}
       <GSAPFade
         flow="fade-to-top"

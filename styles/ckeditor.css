@@ -1,4 +1,6 @@
 /* Requirements HTML content from CKEditor */
+@reference "./globals.css";
+
 .requirements-content p {
   margin-bottom: 0;
 }

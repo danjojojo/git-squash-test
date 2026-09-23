@@ -1,3 +1,4 @@
+import "@/styles/ckeditor.css";
 import sanitizeHtml from "sanitize-html";
 import { Overline } from "@/components/shared/Overline";
 import type { JobPostingQuery } from "@/lib/graphql/generated/graphql";

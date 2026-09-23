@@ -1,4 +1,6 @@
 "use client";
+
+import "@/styles/map.css";
 import Image from "next/image";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import { useGlobal } from "@/contexts/global.context";

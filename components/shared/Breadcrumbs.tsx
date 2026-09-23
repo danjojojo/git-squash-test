@@ -25,7 +25,7 @@ export function Breadcrumbs({ breadcrumbs }: BreadcrumbsProps) {
               <span key={i} className="flex items-center gap-2">
                 {i > 0 && <span className="font-normal">/</span>}
                 {isLast || !crumb.href ? (
-                  <span>
+                  <span className="text-[#CFCFCF]">
                     {crumb.label}
                   </span>
                 ) : (
@@ -53,7 +53,7 @@ export function Breadcrumbs({ breadcrumbs }: BreadcrumbsProps) {
               <span>Back to {parent.label}</span>
             </Link>
           ) : (
-            <span className="universal-button-l text-ac-white inline-flex items-center gap-1 capitalize opacity-50">
+            <span className="universal-button-l text-[#CFCFCF] inline-flex items-center gap-1 capitalize">
               <ArrowLeftIcon className="size-6 shrink-0" weight="thin" />
               <span>Back to {parent.label}</span>
             </span>

@@ -951,6 +951,11 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                     def replaced = (liveTaskDef == env.NEW_TASK_DEF)
                     def stable   = (waitResult == 'STABLE')
                     env.DEPLOYED = 'true'
+                    // The real verdict, exposed for the downstream QA trigger
+                    // below. env.DEPLOYED is set unconditionally and is NOT a
+                    // success signal.
+                    env.DEPLOY_REPLACED = replaced.toString()
+                    env.DEPLOY_STABLE   = stable.toString()
 
                     def oldRev  = env.OLD_TASK_DEF.tokenize('/').last()
                     def newRev  = env.NEW_TASK_DEF.tokenize('/').last()
@@ -991,6 +996,49 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                             "ts": ${System.currentTimeMillis() / 1000L}
                         }]"""
                     )
+
+                    // ── Hand off to the QA pipeline, but ONLY if the service
+                    //    genuinely rolled over. If it did not, the running tasks
+                    //    are still the OLD revision — testing them would produce
+                    //    a green QA report attributed to this build, which is
+                    //    worse than no report because nothing prompts anyone to
+                    //    look. (Cf. the rev-13 rollback, where runningCount ==
+                    //    desiredCount and HTTP 200 were true throughout.)
+                    //
+                    //    wait:false — QA takes ~10 minutes and must never hold
+                    //    open, or turn red, a deploy that succeeded.
+                    if (replaced && stable) {
+                        echo "Deploy confirmed — triggering QA suite."
+                        build job: 'aclogistics-web-dev-qa',
+                              wait: false,
+                              parameters: [
+                                  string(name: 'ENVIRONMENT',    value: params.ENVIRONMENT),
+                                  string(name: 'SITE_URL',       value: env.SITE_URL),
+                                  string(name: 'UPSTREAM_BUILD', value: env.BUILD_NUMBER),
+                                  string(name: 'TASK_DEF_REV',   value: newRev)
+                              ]
+                    } else {
+                        // Never a silent skip: stage 8's own when{} guard once
+                        // produced a fully green build that deployed nothing.
+                        echo "QA SKIPPED — deploy not confirmed (replaced=${replaced}, stable=${stable})."
+                        slackSend(
+                            channel: "${SLACK_CHANNEL}",
+                            tokenCredentialId: "${SLACK_CRED}",
+                            attachments: """[{
+                                "color": "warning",
+                                "title": ":warning: QA Skipped — Deploy Not Confirmed",
+                                "fields": [
+                                    {"title": "Reason", "value": "Service did not confirm rollover to the new revision, so QA would have tested the OLD running tasks.", "short": false},
+                                    {"title": "Replaced", "value": "${replaced}", "short": true},
+                                    {"title": "Stable", "value": "${stable}", "short": true},
+                                    {"title": "Now Running", "value": "`${liveRev}`", "short": true},
+                                    {"title": "Expected", "value": "`${newRev}`", "short": true}
+                                ],
+                                "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL}) | <${BUILD_URL}|View Build>",
+                                "ts": ${System.currentTimeMillis() / 1000L}
+                            }]"""
+                        )
+                    }
                 }
             }
         }

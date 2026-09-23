@@ -10,7 +10,7 @@ export function OfficerCard({ officer }: OfficerCardProps) {
   const { name, position, profilePicture } = officer;
 
   return (
-    <div className="flex h-full shrink-0 flex-col items-center gap-4 bg-white p-6 lg:h-[414px]">
+    <div className="flex shrink-0 flex-col items-center gap-4 bg-white p-6 lg:min-h-[414px] md:min-h-[400px] h-full">
       <div className="relative size-44 shrink-0 overflow-hidden rounded-full">
         <Image
           src={resolveMediaFormatUrl(profilePicture, "small")}

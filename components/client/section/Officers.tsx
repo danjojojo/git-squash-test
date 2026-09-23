@@ -35,7 +35,7 @@ export function Officers({ data }: OfficersProps) {
                 label={cta.label}
                 variant="secondary"
                 newTab={cta.link.newTab}
-                className="px-5 py-2 !text-[16px] lg:px-6 lg:py-4 lg:text-[18px]"
+                className="px-5 py-2 !text-[16px] lg:px-6 lg:py-4 lg:!text-[18px]"
               />
             )}
           </div>

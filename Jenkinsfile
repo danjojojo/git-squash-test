@@ -88,6 +88,15 @@ def ENVIRONMENTS = [
 
 pipeline {
     agent any
+    options {
+        // Two builds of this job must never overlap. Both write, read and then
+        // `rm -f` the SAME /tmp/new-task-def-*.json: build A's rm can land
+        // between build B's write and read, so a race registers the wrong image
+        // or dies on a missing file. Concurrent runs would also race each other
+        // to update-service on one ECS service, and each triggers its own QA
+        // build downstream.
+        disableConcurrentBuilds()
+    }
     parameters {
         choice(
             name: 'ENVIRONMENT',

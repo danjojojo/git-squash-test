@@ -1,5 +1,6 @@
 "use client";
 
+import "@/styles/ckeditor.css";
 import Image from "next/image";
 import { X } from "lucide-react";
 import sanitizeHtml from "sanitize-html";

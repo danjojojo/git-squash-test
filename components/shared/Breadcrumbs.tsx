@@ -23,9 +23,9 @@ export function Breadcrumbs({ breadcrumbs }: BreadcrumbsProps) {
             const isLast = i === allCrumbs.length - 1;
             return (
               <span key={i} className="flex items-center gap-2">
-                {i > 0 && <span className="font-normal opacity-60">/</span>}
+                {i > 0 && <span className="font-normal">/</span>}
                 {isLast || !crumb.href ? (
-                  <span className={isLast ? "opacity-50" : undefined}>
+                  <span>
                     {crumb.label}
                   </span>
                 ) : (

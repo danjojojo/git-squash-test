@@ -11,7 +11,7 @@ export function PlatformTabs() {
   return (
     <div
       className="fade-to-top flex items-center gap-4"
-      role="tablist"
+      role="group"
       aria-label="Social media platforms"
     >
       {PLATFORM_TABS.map(({ key, label, iconPath }) => {
@@ -25,11 +25,12 @@ export function PlatformTabs() {
             href={getSocialUrl()}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={label}
             className="flex cursor-pointer items-center justify-center rounded-full transition-colors"
           >
             <Image
               src={iconPath}
-              alt={label}
+              alt={key}
               width={48}
               height={48}
               className="size-12"

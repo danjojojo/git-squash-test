@@ -18,6 +18,8 @@ export function FeaturedStories({ data }: FeaturedStoriesProps) {
 
   return (
     <GSAPFade flow="fade-to-top" delay={0.5} stagger={0.2} className="relative">
+      {/* For heading order */}
+      <h2 className="sr-only">Featured Stories</h2>
       <MiddleLine className="h-full" />
       <View className="flex h-full flex-row flex-wrap justify-center md:mr-2 lg:mr-0 xl:mx-auto">
         {stories.map((story, index) => (

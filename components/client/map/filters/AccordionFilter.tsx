@@ -49,7 +49,10 @@ export function AccordionFilter() {
               <span className="lg:!desktop-label-xs mobile-label-xs text-deep-blue">
                 Filter Services
               </span>
-              <AccordionTrigger className="border-ayala-blue w-fit cursor-pointer rounded-full border p-1">
+              <AccordionTrigger
+                aria-label={isOpen ? "Hide filter" : "Show filter"}
+                className="border-ayala-blue w-fit cursor-pointer rounded-full border p-1"
+              >
                 {isOpen ? (
                   <CaretUpIcon
                     weight="thin"

@@ -39,12 +39,12 @@ export function FeaturedStories({ data }: FeaturedStoriesProps) {
             )}
             <div className="flex w-full flex-row justify-between lg:flex-col">
               <div className="flex w-full max-w-[271px] flex-col gap-4 lg:max-w-full">
-                <p className="universal-overline text-ac-white group-hover:text-dark-gray">
+                <h1 className="universal-overline text-ac-white group-hover:text-dark-gray">
                   {story?.category?.name}
-                </p>
-                <h3 className="text-ac-white lg:desktop-label-s mobile-label-s group-hover:text-deep-blue">
+                </h1>
+                <p className="text-ac-white lg:desktop-label-s mobile-label-s group-hover:text-deep-blue">
                   {story?.title}
-                </h3>
+                </p>
               </div>
               <div className="border-ac-white text-ac-white group-hover:bg-ac-white group-hover:border-ayala-blue group-hover:text-ayala-blue mt-auto ml-auto flex size-12 items-center justify-center rounded-full border p-2">
                 <ArrowRightIcon className="size-8" weight="thin" />

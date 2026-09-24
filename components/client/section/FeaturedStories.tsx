@@ -18,6 +18,7 @@ export function FeaturedStories({ data }: FeaturedStoriesProps) {
 
   return (
     <GSAPFade flow="fade-to-top" delay={0.5} stagger={0.2} className="relative">
+      <h2 className="sr-only">Featured Stories</h2>
       <MiddleLine className="h-full" />
       <View className="flex h-full flex-row flex-wrap justify-center md:mr-2 lg:mr-0 xl:mx-auto">
         {stories.map((story, index) => (
@@ -39,12 +40,12 @@ export function FeaturedStories({ data }: FeaturedStoriesProps) {
             )}
             <div className="flex w-full flex-row justify-between lg:flex-col">
               <div className="flex w-full max-w-[271px] flex-col gap-4 lg:max-w-full">
-                <h1 className="universal-overline text-ac-white group-hover:text-dark-gray">
+                <p className="universal-overline text-ac-white group-hover:text-dark-gray">
                   {story?.category?.name}
-                </h1>
-                <p className="text-ac-white lg:desktop-label-s mobile-label-s group-hover:text-deep-blue">
-                  {story?.title}
                 </p>
+                <h3 className="text-ac-white lg:desktop-label-s mobile-label-s group-hover:text-deep-blue">
+                  {story?.title}
+                </h3>
               </div>
               <div className="border-ac-white text-ac-white group-hover:bg-ac-white group-hover:border-ayala-blue group-hover:text-ayala-blue mt-auto ml-auto flex size-12 items-center justify-center rounded-full border p-2">
                 <ArrowRightIcon className="size-8" weight="thin" />

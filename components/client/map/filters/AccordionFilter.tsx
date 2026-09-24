@@ -50,7 +50,7 @@ export function AccordionFilter() {
                 Filter Services
               </span>
               <AccordionTrigger
-                aria-label={isOpen ? "Show filter" : "Hide filter"}
+                aria-label={isOpen ? "Hide filter" : "Show filter"}
                 className="border-ayala-blue w-fit cursor-pointer rounded-full border p-1"
               >
                 {isOpen ? (

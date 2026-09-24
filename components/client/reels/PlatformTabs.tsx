@@ -11,6 +11,7 @@ export function PlatformTabs() {
   return (
     <div
       className="fade-to-top flex items-center gap-4"
+      role="group"
       aria-label="Social media platforms"
     >
       {PLATFORM_TABS.map(({ key, label, iconPath }) => {

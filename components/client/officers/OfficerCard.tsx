@@ -33,8 +33,12 @@ export function OfficerCard({ officer }: OfficerCardProps) {
           <OfficerModal
             officer={officer}
             trigger={
-              <button className="border-ayala-blue hover:bg-ayala-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors [&:hover>svg]:text-white">
+              <button
+                aria-label={`View more about ${name}`}
+                className="border-ayala-blue hover:bg-ayala-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors [&:hover>svg]:text-white"
+              >
                 <ArrowRightIcon
+                  aria-hidden="true"
                   className="text-ayala-blue size-8 transition-colors"
                   weight="thin"
                 />

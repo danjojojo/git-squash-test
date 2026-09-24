@@ -39,9 +39,9 @@ export function DesktopNavigation({ title, link, items }: NavigationProps) {
       >
         <span className="line-clamp-1">{title}</span>
         {megaMenu.title === title ? (
-          <CaretUpIcon className="size-6 shrink-0" />
+          <CaretUpIcon aria-hidden="true" className="size-6 shrink-0" />
         ) : (
-          <CaretDownIcon className="size-6 shrink-0" />
+          <CaretDownIcon aria-hidden="true" className="size-6 shrink-0" />
         )}
         {active && underline}
       </button>

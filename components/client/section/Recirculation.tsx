@@ -82,8 +82,11 @@ export function Recirculation({ type, data }: RecirculationProps) {
                           {excerpt}
                         </p>
                       </div>
-                      <button className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white mt-auto ml-auto flex h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-full border">
-                        <ArrowRight className="size-8" strokeWidth={1} />
+                      <button
+                        aria-label={`View ${title}`}
+                        className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white mt-auto ml-auto flex h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-full border"
+                      >
+                        <ArrowRight aria-hidden className="size-8" strokeWidth={1} />
                       </button>
                     </div>
                   </Link>
@@ -117,8 +120,12 @@ export function Recirculation({ type, data }: RecirculationProps) {
                           {title}
                         </p>
                       </div>
-                      <button className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white ml-auto flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors">
+                      <button
+                        aria-label={`View ${title}`}
+                        className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white ml-auto flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors"
+                      >
                         <ArrowRight
+                          aria-hidden
                           className="size-8 transition-colors"
                           strokeWidth={1}
                         />

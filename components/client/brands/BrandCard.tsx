@@ -51,7 +51,10 @@ export function BrandCard({ brand, className }: BrandCardProps) {
           <BrandsModal
             brand={brand}
             trigger={
-              <button className="border-ayala-blue hover:bg-ayala-blue flex size-15 cursor-pointer items-center justify-center rounded-full border transition-colors [&:hover>svg]:text-white">
+              <button
+                aria-label={`View more about ${title}`}
+                className="border-ayala-blue hover:bg-ayala-blue flex size-15 cursor-pointer items-center justify-center rounded-full border transition-colors [&:hover>svg]:text-white"
+              >
                 <ArrowRightIcon
                   className="text-ayala-blue size-8 transition-colors"
                   weight="thin"

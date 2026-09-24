@@ -65,8 +65,13 @@ export function Resources({ data }: ResourcesProps) {
                       className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white ml-auto flex h-[48px] min-w-[48px] items-center justify-center rounded-full border"
                       onClick={() => downloadFile(fileUrl)}
                       disabled={isDownloading}
+                      aria-label={`Download ${title}`}
                     >
-                      <ArrowLineDownIcon className="size-8" weight="thin" />
+                      <ArrowLineDownIcon
+                        aria-hidden
+                        className="size-8"
+                        weight="thin"
+                      />
                     </button>
                   </div>
                 </div>

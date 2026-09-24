@@ -33,7 +33,7 @@ export function MobileNavigation({ title, link, items }: NavigationProps) {
         >
           {title}
         </span>
-        <CaretDownIcon className="text-deep-blue size-6 shrink-0" />
+        <CaretDownIcon aria-hidden="true" className="text-deep-blue size-6 shrink-0" />
       </button>
     );
   }

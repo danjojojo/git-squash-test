@@ -62,8 +62,11 @@ export function Resources({ data }: ResourcesProps) {
                       </p>
                     </div>
                     <button
-                      className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white focus:bg-ayala-blue focus:text-ac-white ml-auto flex h-[48px] min-w-[48px] items-center justify-center rounded-full border cursor-pointer"
-                      onClick={() => downloadFile(fileUrl)}
+                      className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white focus:bg-ayala-blue focus:text-ac-white ml-auto flex h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-full border"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        downloadFile(fileUrl);
+                      }}
                       disabled={isDownloading}
                       aria-label={`Download ${title}`}
                     >

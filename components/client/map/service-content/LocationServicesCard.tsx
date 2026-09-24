@@ -29,10 +29,12 @@ export function LocationServicesCard() {
             {currentLocation.replace(/_/g, " ")} 
           </h4>
           <button
+            type="button"
+            aria-label="Clear selected location"
             className="text-ayala-blue m-0 flex min-h-8 min-w-8 cursor-pointer items-center justify-center"
             onClick={reset}
           >
-            <XIcon weight="thin" size={32} />
+            <XIcon aria-hidden="true" weight="thin" size={32} />
           </button>
         </div>
         {hasInternationalAgents && (

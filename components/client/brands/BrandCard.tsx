@@ -19,7 +19,7 @@ export function BrandCard({ brand, className }: BrandCardProps) {
     >
       <div className="relative h-[134px] w-full overflow-hidden lg:h-[152px] lg:w-[377px]">
         <Image
-          src={resolveMediaFormatUrl(logo, 'small')}
+          src={resolveMediaFormatUrl(logo, "small")}
           alt={logo.alternativeText ?? title}
           fill
           className="object-contain"
@@ -51,8 +51,12 @@ export function BrandCard({ brand, className }: BrandCardProps) {
           <BrandsModal
             brand={brand}
             trigger={
-              <button className="border-ayala-blue hover:bg-ayala-blue flex size-15 cursor-pointer items-center justify-center rounded-full border transition-colors [&:hover>svg]:text-white">
+              <button
+                aria-label={`View more about ${title}`}
+                className="border-ayala-blue hover:bg-ayala-blue flex size-15 cursor-pointer items-center justify-center rounded-full border transition-colors [&:hover>svg]:text-white"
+              >
                 <ArrowRightIcon
+                  aria-hidden="true"
                   className="text-ayala-blue size-8 transition-colors"
                   weight="thin"
                 />

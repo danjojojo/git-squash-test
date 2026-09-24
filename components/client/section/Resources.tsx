@@ -26,7 +26,7 @@ export function Resources({ data }: ResourcesProps) {
 
   return (
     <GSAPFade flow="fade-to-top" stagger={0.2} delay={0.1} className="w-full">
-      <View className="relative z-3 mx-auto flex w-full flex-col items-center gap-5 pb-10 pl-4 lg:gap-20 md:pl-4 lg:pl-4 xl:px-0 lg:pt-0 lg:pb-20">
+      <View className="relative z-3 mx-auto flex w-full flex-col items-center gap-5 pb-10 pl-4 md:pl-4 lg:gap-20 lg:pt-0 lg:pb-20 lg:pl-4 xl:px-0">
         <Swiper
           modules={[A11y]}
           slidesPerView="auto"
@@ -62,11 +62,19 @@ export function Resources({ data }: ResourcesProps) {
                       </p>
                     </div>
                     <button
-                      className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white ml-auto flex h-[48px] min-w-[48px] items-center justify-center rounded-full border"
-                      onClick={() => downloadFile(fileUrl)}
+                      className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white focus:bg-ayala-blue focus:text-ac-white ml-auto flex h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-full border"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        downloadFile(fileUrl);
+                      }}
                       disabled={isDownloading}
+                      aria-label={`Download ${title}`}
                     >
-                      <ArrowLineDownIcon className="size-8" weight="thin" />
+                      <ArrowLineDownIcon
+                        aria-hidden
+                        className="size-8"
+                        weight="thin"
+                      />
                     </button>
                   </div>
                 </div>

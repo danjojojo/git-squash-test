@@ -30,10 +30,12 @@ export function DrawerFilter() {
   return (
     <>
       <button
+        type="button"
         onClick={() => setDomesticFilterDrawerOpen(true)}
+        aria-label="Open filters"
         className="border-ayala-blue hover:bg-ayala-blue hover:text-ac-white text-ayala-blue absolute top-0 left-0 z-20 ml-4 flex cursor-pointer items-center justify-center gap-2 rounded-full border p-2 transition-colors lg:ml-0 lg:hidden"
       >
-        <FunnelSimpleIcon weight="thin" size={32} />
+        <FunnelSimpleIcon aria-hidden="true" weight="thin" size={32} />
       </button>
 
       <Drawer
@@ -48,10 +50,12 @@ export function DrawerFilter() {
               <DrawerClose
                 render={
                   <button
+                    type="button"
+                    aria-label="Close filters"
                     className="text-dark-blue flex min-h-8 min-w-8 cursor-pointer items-center justify-center"
                     onClick={() => setDomesticFilterDrawerOpen(false)}
                   >
-                    <XIcon weight="thin" size={32} />
+                    <XIcon aria-hidden="true" weight="thin" size={32} />
                   </button>
                 }
               />

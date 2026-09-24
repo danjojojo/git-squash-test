@@ -39,6 +39,7 @@ export function JobCategories({
             <button
               key={category.name}
               onClick={() => onSelect(category.name)}
+              aria-pressed={isActive}
               className={cn(
                 isActive
                   ? pillVariant[variant].active

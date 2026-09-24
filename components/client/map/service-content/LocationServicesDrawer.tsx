@@ -50,10 +50,12 @@ export function LocationServicesDrawer() {
             <DrawerClose
               render={
                 <button
+                  type="button"
+                  aria-label="Close"
                   className="text-dark-blue m-0 flex min-h-8 min-w-8 cursor-pointer items-center justify-center"
                   onClick={() => handleDrawerOpenChange(false)}
                 >
-                  <XIcon weight="thin" size={32} />
+                  <XIcon aria-hidden="true" weight="thin" size={32} />
                 </button>
               }
             />

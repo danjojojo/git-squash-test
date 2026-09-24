@@ -66,7 +66,7 @@ export function Recirculation({ type, data }: RecirculationProps) {
                     <div className="bg-light-blue text-ayala-blue relative flex size-[88px] min-h-[88px] items-center justify-center rounded-full">
                       {featuredImage?.url && (
                         <Image
-                          src={resolveMediaFormatUrl(featuredImage, 'small')}
+                          src={resolveMediaFormatUrl(featuredImage, "small")}
                           alt={title}
                           fill
                           className="overflow-hidden rounded-full object-cover"
@@ -82,12 +82,16 @@ export function Recirculation({ type, data }: RecirculationProps) {
                           {excerpt}
                         </p>
                       </div>
-                      <button
+                      <span
                         aria-label={`View ${title}`}
-                        className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white mt-auto ml-auto flex h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-full border"
+                        className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white group-focus:bg-ayala-blue group-focus:text-ac-white mt-auto ml-auto flex h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-full border"
                       >
-                        <ArrowRight aria-hidden className="size-8" strokeWidth={1} />
-                      </button>
+                        <ArrowRight
+                          aria-hidden
+                          className="size-8"
+                          strokeWidth={1}
+                        />
+                      </span>
                     </div>
                   </Link>
                 </SwiperSlide>
@@ -105,7 +109,7 @@ export function Recirculation({ type, data }: RecirculationProps) {
                     className="bg-ac-white group relative flex h-[212px] w-[269px] flex-col lg:h-[438px] lg:w-[325px]"
                   >
                     <Image
-                      src={resolveMediaFormatUrl(featuredImage, 'small')}
+                      src={resolveMediaFormatUrl(featuredImage, "small")}
                       alt={title}
                       height={183}
                       width={325}
@@ -120,16 +124,16 @@ export function Recirculation({ type, data }: RecirculationProps) {
                           {title}
                         </p>
                       </div>
-                      <button
+                      <span
                         aria-label={`View ${title}`}
-                        className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white ml-auto flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors"
+                        className="border-ayala-blue text-ayala-blue group-hover:bg-ayala-blue group-hover:text-ac-white group-focus:bg-ayala-blue group-focus:text-ac-white ml-auto flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors"
                       >
                         <ArrowRight
                           aria-hidden
                           className="size-8 transition-colors"
                           strokeWidth={1}
                         />
-                      </button>
+                      </span>
                     </div>
                   </Link>
                 </SwiperSlide>

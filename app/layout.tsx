@@ -1,17 +1,11 @@
 import "@/styles/globals.css";
-import {
-  getSiteSettings,
-  getMap,
-  getSocials,
-  getContactInfo,
-  getCookieConsent,
-} from "@/services/global.service";
-import type { Metadata } from "next";
 import { resolveMediaUrl } from "@/lib/url.util";
 import { AppProvider } from "@/providers/app.provider";
 import { Header } from "@/components/server/layout/Header";
 import { Footer } from "@/components/server/layout/Footer";
+import { getSiteSettings, getGlobalData } from "@/services/global.service";
 import { aptosLight, aptos, aptosSemiBold, aptosMono } from "@/lib/fonts.util";
+import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getSiteSettings();
@@ -29,14 +23,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [siteSettings, map, socials, contactInfo, cookieConsent] =
-    await Promise.all([
-      getSiteSettings(),
-      getMap(),
-      getSocials(),
-      getContactInfo(),
-      getCookieConsent(),
-    ]);
+  const globalData = await getGlobalData();
 
   return (
     <html
@@ -45,15 +32,7 @@ export default async function RootLayout({
       className={`${aptosLight.variable} ${aptos.variable} ${aptosSemiBold.variable} ${aptosMono.variable} custom-scrollbar h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <AppProvider
-          global={{
-            siteSettings,
-            map,
-            socials,
-            contactInfo,
-            cookieConsent,
-          }}
-        >
+        <AppProvider globalData={globalData}>
           <Header />
           <main>{children}</main>
           <Footer />

@@ -1,10 +1,17 @@
 import type Lenis from "lenis";
 import type { ReactNode } from "react";
-import type { SiteSettings, Map, ContactInfo, Socials, CookieConsent } from "./global.types";
+import type {
+  SiteSettings,
+  Map,
+  ContactInfo,
+  Socials,
+  CookieConsent,
+  GlobalData,
+} from "./global.types";
 
 export interface AppProviderProps {
   children: ReactNode;
-  global: GlobalProviderValue;
+  globalData: GlobalData;
 }
 
 export interface GlobalProviderValue {
@@ -12,7 +19,6 @@ export interface GlobalProviderValue {
   map: Map;
   socials: Socials;
   contactInfo: ContactInfo;
-  lenis?: Lenis | null;
   cookieConsent: CookieConsent;
 }
 

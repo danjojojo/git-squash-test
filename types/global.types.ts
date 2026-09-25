@@ -4,6 +4,7 @@ import type {
   SocialsQuery,
   ContactInfoQuery,
   CookieConsentQuery,
+  GlobalQuery,
 } from "@/lib/graphql/generated/graphql";
 
 export type SiteSettings = SiteSettingsQuery["siteSetting"];
@@ -11,6 +12,7 @@ export type Map = MapQuery;
 export type Socials = SocialsQuery["social"];
 export type ContactInfo = ContactInfoQuery["contactInfo"];
 export type CookieConsent = CookieConsentQuery["cookieConsent"];
+export type GlobalData = GlobalQuery;
 
 export interface StrapiImageFormat {
   ext: string;

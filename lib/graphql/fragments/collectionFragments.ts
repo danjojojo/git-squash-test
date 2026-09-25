@@ -1,4 +1,5 @@
 import { gql } from "graphql-tag";
+import { TITLE_SUBTITLE_FRAGMENT } from "./textFragments";
 import { MEDIA_FRAGMENT } from "./globalFragments";
 
 export const PAGE_FRAGMENT = gql`
@@ -87,4 +88,89 @@ export const MAP_INTERNATIONAL_LOCATION_FRAGMENT = gql`
     }
     hasInternationalAgents
   }
+`;
+
+export const SITE_SETTINGS_FRAGMENT = gql`
+  fragment SiteSettingsFragment on SiteSetting {
+    homepage {
+      ...PageFragment
+    }
+    favicon {
+      ...MediaFragment
+    }
+    servicesRoute {
+      ...PageFragment
+    }
+    industriesRoute {
+      ...PageFragment
+    }
+    storiesRoute {
+      ...PageFragment
+    }
+    jobPostingsRoute {
+      ...PageFragment
+    }
+  }
+  ${MEDIA_FRAGMENT}
+  ${PAGE_FRAGMENT}
+`;
+
+export const SOCIAL_FRAGMENT = gql`
+  fragment SocialFragment on Social {
+    facebook
+    instagram
+    tiktok
+    linkedIn
+  }
+`;
+
+export const CONTACT_INFO_FRAGMENT = gql`
+  fragment ContactInfoCollectionFragment on ContactInfo {
+    info {
+      ...TitleSubtitleFragment
+    }
+  }
+  ${TITLE_SUBTITLE_FRAGMENT}
+`;
+
+export const MAP_FRAGMENT = gql`
+  fragment MapCollectionFragment on Map {
+    mapGuide {
+      domesticMapGuide
+      internationalMapGuide
+    }
+    featuredServices {
+      title
+      subtitle
+    }
+    domesticLocations(pagination: { limit: 100 }) {
+      ...MapDomesticLocationFragment
+    }
+    internationalLocations(pagination: { limit: 100 }) {
+      ...MapInternationalLocationFragment
+    }
+  }
+  ${MAP_DOMESTIC_LOCATION_FRAGMENT}
+  ${MAP_INTERNATIONAL_LOCATION_FRAGMENT}
+`;
+
+export const MAP_SERVICES_FRAGMENT = gql`
+  fragment MapServicesFragment on Service {
+    title
+    slug
+  }
+`;
+
+export const COOKIE_CONSENT_FRAGMENT = gql`
+  fragment CookieConsentFragment on CookieConsent {
+    title
+    description
+    privacyPolicyLink {
+      ...PageFragment
+    }
+    termsAndConditionLink {
+      ...PageFragment
+    }
+  }
+  ${PAGE_FRAGMENT}
 `;

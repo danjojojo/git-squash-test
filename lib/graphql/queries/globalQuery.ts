@@ -21,7 +21,11 @@ export const GLOBAL_QUERY = gql`
       ...MapCollectionFragment
     }
 
-    mapDomesticServices: services(status: $status) {
+    mapDomesticServices: services(
+      status: $status
+      filters: { offeredAtDomesticLocations: { documentId: { notNull: true } } }
+      sort: ["title:ASC"]
+    ) {
       ...MapServicesFragment
     }
 

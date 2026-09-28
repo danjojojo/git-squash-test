@@ -33,7 +33,7 @@ export function Resources({ data }: ResourcesProps) {
           onSwiper={handleSwiper}
           className={cn(
             resources.length === 1 && "!w-fit",
-            resources.length === 2 && "w-full sm:w-fit md:w-fit lg:w-fit",
+            resources.length === 2 && "w-full [@media(min-width:574px)]:!w-fit",
             "w-full !max-w-[1360px]"
           )}
           spaceBetween="20px"

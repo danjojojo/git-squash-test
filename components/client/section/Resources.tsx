@@ -31,7 +31,11 @@ export function Resources({ data }: ResourcesProps) {
           modules={[A11y]}
           slidesPerView="auto"
           onSwiper={handleSwiper}
-          className="w-full !max-w-[1360px]"
+          className={cn(
+            resources.length === 1 && "!w-fit",
+            resources.length === 2 && "w-full sm:w-fit md:w-fit lg:w-fit",
+            "w-full !max-w-[1360px]"
+          )}
           spaceBetween="20px"
           rewind
         >
@@ -90,15 +94,24 @@ export function Resources({ data }: ResourcesProps) {
               type="button"
               onClick={handlePrev}
               aria-label="Previous resource"
-              className="text-ayala-blue border-ayala-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
+              className={cn(
+                resources.length === 2 &&
+                  "flex [@media(min-width:574px)]:hidden",
+                "text-ayala-blue border-ayala-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
+              )}
             >
               <ArrowLeftIcon size={32} weight="thin" aria-hidden />
             </button>
+
             <button
               type="button"
               onClick={handleNext}
               aria-label="Next resource"
-              className="text-ayala-blue border-ayala-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
+              className={cn(
+                resources.length === 2 &&
+                  "flex [@media(min-width:574px)]:hidden",
+                "text-ayala-blue border-ayala-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
+              )}
             >
               <ArrowRightIcon size={32} weight="thin" aria-hidden />
             </button>

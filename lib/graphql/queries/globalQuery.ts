@@ -1,7 +1,45 @@
 import { gql } from "graphql-tag";
-import * as COLLECTION from "@/lib/graphql/fragments/collectionFragments";
-import * as GLOBAL from "@/lib/graphql/fragments/globalFragments";
 import * as TEXT from "@/lib/graphql/fragments/textFragments";
+import * as GLOBAL from "@/lib/graphql/fragments/globalFragments";
+import * as COLLECTION from "@/lib/graphql/fragments/collectionFragments";
+
+export const GLOBAL_QUERY = gql`
+  query Global($status: PublicationStatus) {
+    socials: social(status: $status) {
+      ...SocialFragment
+    }
+
+    contactInfo(status: $status) {
+      ...ContactInfoCollectionFragment
+    }
+
+    siteSettings: siteSetting(status: $status) {
+      ...SiteSettingsFragment
+    }
+
+    mapInfo: map(status: $status) {
+      ...MapCollectionFragment
+    }
+
+    mapDomesticServices: services(
+      status: $status
+      filters: { offeredAtDomesticLocations: { documentId: { notNull: true } } }
+      sort: ["title:ASC"]
+    ) {
+      ...MapServicesFragment
+    }
+
+    cookieConsent(status: $status) {
+      ...CookieConsentFragment
+    }
+  }
+  ${COLLECTION.SOCIAL_FRAGMENT}
+  ${COLLECTION.CONTACT_INFO_FRAGMENT}
+  ${COLLECTION.SITE_SETTINGS_FRAGMENT}
+  ${COLLECTION.MAP_FRAGMENT}
+  ${COLLECTION.MAP_SERVICES_FRAGMENT}
+  ${COLLECTION.COOKIE_CONSENT_FRAGMENT}
+`;
 
 export const SOCIALS_QUERY = gql`
   query Socials($status: PublicationStatus) {

@@ -11,7 +11,10 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { CookieModal } from "@/components/client/cookies/CookieModal";
 import { GoogleAnalyticsProvider } from "./google-analytics.provider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { AppProviderProps } from "@/types/provider.types";
+import type {
+  AppProviderProps,
+  GlobalProviderValue,
+} from "@/types/provider.types";
 
 if (
   typeof window !== "undefined" &&
@@ -29,7 +32,7 @@ if (
   };
 }
 
-export function AppProvider({ children, global }: AppProviderProps) {
+export function AppProvider({ children, globalData }: AppProviderProps) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -40,6 +43,17 @@ export function AppProvider({ children, global }: AppProviderProps) {
         },
       })
   );
+
+  const globalValue: GlobalProviderValue = {
+    siteSettings: globalData.siteSettings,
+    map: {
+      mapInfo: globalData.mapInfo,
+      mapDomesticServices: globalData.mapDomesticServices,
+    },
+    socials: globalData.socials,
+    contactInfo: globalData.contactInfo,
+    cookieConsent: globalData.cookieConsent,
+  };
 
   return (
     <AppProgressProvider
@@ -52,15 +66,7 @@ export function AppProvider({ children, global }: AppProviderProps) {
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <GoogleAnalyticsProvider>
             <LenisProvider>
-              <GlobalProvider
-                value={{
-                  siteSettings: global.siteSettings,
-                  map: global.map,
-                  socials: global.socials,
-                  contactInfo: global.contactInfo,
-                  cookieConsent: global.cookieConsent,
-                }}
-              >
+              <GlobalProvider value={globalValue}>
                 <HeaderProvider>
                   {children}
                   <CookieModal />

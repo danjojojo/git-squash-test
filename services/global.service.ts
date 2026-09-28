@@ -3,6 +3,23 @@ import { graphql } from "@/lib/graphql/client";
 import * as T from "@/lib/graphql/generated/graphql";
 import * as Q from "@/lib/graphql/queries/globalQuery";
 
+export const getGlobalData = cache(async () => {
+  const data = await graphql.fetch<T.GlobalQuery>({
+    query: Q.GLOBAL_QUERY,
+    next: {
+      revalidate: 3600,
+      tags: [
+        "map",
+        "socials",
+        "contact-info",
+        "site-settings",
+        "cookie-consent",
+      ],
+    },
+  });
+  return data;
+});
+
 export const getSocials = cache(async () => {
   const data = await graphql.fetch<T.SocialsQuery>({
     query: Q.SOCIALS_QUERY,

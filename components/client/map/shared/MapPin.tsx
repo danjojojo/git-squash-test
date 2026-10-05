@@ -36,6 +36,8 @@ export function MapPin({
 
   useTransformEffect(({ state }) => {
     setScale(state.scale);
+    console.log(state.positionX);
+    console.log(state.positionY);
   });
 
   const domesticRefHeight = isMobile
@@ -44,8 +46,12 @@ export function MapPin({
   const domesticRefWidth = isMobile
     ? MAP_CONFIG.DOMESTIC.MOBILE.REF_WIDTH
     : MAP_CONFIG.DOMESTIC.DESKTOP.REF_WIDTH;
-  const intlRefHeight = MAP_CONFIG.INTERNATIONAL.REF_HEIGHT;
-  const intlRefWidth = MAP_CONFIG.INTERNATIONAL.REF_WIDTH;
+  const intlRefHeight = isMobile
+    ? MAP_CONFIG.INTERNATIONAL.MOBILE.REF_HEIGHT
+    : MAP_CONFIG.INTERNATIONAL.DESKTOP.REF_HEIGHT;
+  const intlRefWidth = isMobile
+    ? MAP_CONFIG.INTERNATIONAL.MOBILE.REF_WIDTH
+    : MAP_CONFIG.INTERNATIONAL.DESKTOP.REF_WIDTH;
 
   const refHeight = type === "domestic" ? domesticRefHeight : intlRefHeight;
   const refWidth = type === "domestic" ? domesticRefWidth : intlRefWidth;
@@ -67,7 +73,7 @@ export function MapPin({
     >
       <PopoverTrigger
         className={cn(
-          "group ring-ac-white hover:bg-dark-orange bg-ayala-blue absolute z-20 h-4 w-4 shadow-[0_0_8px_var(--color-ac-gray)] ring-2 transition-transform duration-300 ease-out ring-inset hover:!z-[99] hover:![scale:1.5] cursor-pointer",
+          "group ring-ac-white hover:bg-dark-orange bg-ayala-blue absolute z-20 h-4 w-4 cursor-pointer shadow-[0_0_8px_var(--color-ac-gray)] ring-2 transition-transform duration-300 ease-out ring-inset hover:!z-[99] hover:![scale:1.5]",
           openedPopover && "bg-dark-orange !z-[99] !scale-150"
         )}
         aria-label={`${label.replace(/_/g, " ")}`}
@@ -76,8 +82,8 @@ export function MapPin({
         onMouseEnter={() => setHoveredMapPin(label)}
         onMouseLeave={() => setHoveredMapPin(null)}
         style={{
-          transform: `scale(${1 / scale})`,
           transformOrigin: "center",
+          transform: `scale(${1 / scale})`,
           top: `${getReferenceValue(y, refHeight)}%`,
           left: `${getReferenceValue(x, refWidth)}%`,
         }}

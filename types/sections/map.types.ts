@@ -37,6 +37,8 @@ export interface MapCoordinates {
 
 export interface MapPinsProps {
   type: MapTypes;
+  referenceWidth?: number;
+  referenceHeight?: number;
 }
 
 export interface MapPinProps extends MapCoordinates {
@@ -44,6 +46,8 @@ export interface MapPinProps extends MapCoordinates {
   services: MapLocationServices;
   type: MapTypes;
   hasInternationalAgents: boolean;
+  referenceWidth?: number;
+  referenceHeight?: number;
 }
 
 export type MapDomesticLocations = Partial<

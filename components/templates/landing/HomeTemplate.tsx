@@ -25,37 +25,37 @@ export function HomeTemplate({ data }: LandingPageDataProps) {
       {header && <PrimaryHero data={header} />}
       {data.homeContent.map((section, index) => {
         switch (section?.__typename) {
-          case "ComponentSectionServices":
-            return (
-              <ServicesSection
-                key={index}
-                data={section}
-                showOverline="questionOverline"
-                bgVariant="blue"
-              />
-            );
-          case "ComponentBlockStatistics":
-            return (
-              <StatisticsBlock
-                key={index}
-                data={section}
-                enableLightTrail={true}
-              />
-            );
-          case "ComponentBlockCutoutTextLightTrail":
-            return <CutoutTextLightTrailBlock key={index} data={section} />;
-          case "ComponentSectionFeaturedStories":
-            return <FeaturedStoriesSection key={index} data={section} />;
-          case "ComponentSectionIndustries":
-            return <IndustriesSection key={index} data={section} />;
-          case "ComponentStoriesMoreStories":
-            return <MoreStories key={index} data={section} />;
-          case "ComponentSectionLogos":
-            return <LogosSection key={index} data={section} />;
-          case "ComponentSectionCareers":
-            return <CareersSection key={index} data={section} />;
-          case "ComponentSectionReels":
-            return <ReelsSection key={index} data={section} />;
+          // case "ComponentSectionServices":
+          //   return (
+          //     <ServicesSection
+          //       key={index}
+          //       data={section}
+          //       showOverline="questionOverline"
+          //       bgVariant="blue"
+          //     />
+          //   );
+          // case "ComponentBlockStatistics":
+          //   return (
+          //     <StatisticsBlock
+          //       key={index}
+          //       data={section}
+          //       enableLightTrail={true}
+          //     />
+          //   );
+          // case "ComponentBlockCutoutTextLightTrail":
+          //   return <CutoutTextLightTrailBlock key={index} data={section} />;
+          // case "ComponentSectionFeaturedStories":
+          //   return <FeaturedStoriesSection key={index} data={section} />;
+          // case "ComponentSectionIndustries":
+          //   return <IndustriesSection key={index} data={section} />;
+          // case "ComponentStoriesMoreStories":
+          //   return <MoreStories key={index} data={section} />;
+          // case "ComponentSectionLogos":
+          //   return <LogosSection key={index} data={section} />;
+          // case "ComponentSectionCareers":
+          //   return <CareersSection key={index} data={section} />;
+          // case "ComponentSectionReels":
+          //   return <ReelsSection key={index} data={section} />;
           case "ComponentSectionMap":
             return <MapSection key={index} data={section} />;
           default:

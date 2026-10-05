@@ -39,15 +39,9 @@ export function PhilippineMap() {
 }
 
 function MapContent() {
-  const {
-    zoomValue,
-    handleZoomIn,
-    handleZoomOut,
-    handleResetZoom,
-    isAtDefaultZoom,
-    isAtMaxZoom,
-    isAtMinZoom,
-  } = useMapZoom();
+  const { scale } = useMapPinContext();
+  const { zoomValue, handleZoomIn, handleZoomOut, handleResetZoom } =
+    useMapZoom();
 
   return (
     <div className="relative h-full w-full">
@@ -56,9 +50,9 @@ function MapContent() {
           onZoomIn={handleZoomIn}
           onZoomOut={handleZoomOut}
           onResetZoom={handleResetZoom}
-          isAtDefaultZoom={isAtDefaultZoom}
-          isAtMaxZoom={isAtMaxZoom}
-          isAtMinZoom={isAtMinZoom}
+          isAtDefaultZoom={scale === 1}
+          isAtMaxZoom={scale === 5}
+          isAtMinZoom={scale === 1}
         />
       </div>
       <div className="fade-to-top flex w-full justify-center lg:ml-auto lg:w-[404px]">

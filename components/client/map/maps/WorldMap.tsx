@@ -34,15 +34,9 @@ export function WorldMap() {
 }
 
 function MapContent() {
-  const {
-    zoomValue,
-    handleZoomIn,
-    handleZoomOut,
-    handleResetZoom,
-    isAtDefaultZoom,
-    isAtMaxZoom,
-    isAtMinZoom,
-  } = useMapZoom();
+  const { scale } = useMapPinContext();
+  const { zoomValue, handleZoomIn, handleZoomOut, handleResetZoom } =
+    useMapZoom();
 
   return (
     <div className="relative h-full w-full">
@@ -51,9 +45,9 @@ function MapContent() {
           onZoomIn={handleZoomIn}
           onZoomOut={handleZoomOut}
           onResetZoom={handleResetZoom}
-          isAtDefaultZoom={isAtDefaultZoom}
-          isAtMaxZoom={isAtMaxZoom}
-          isAtMinZoom={isAtMinZoom}
+          isAtDefaultZoom={scale === 1}
+          isAtMaxZoom={scale === 5}
+          isAtMinZoom={scale === 1}
         />
       </div>
       <div className="flex justify-center">
@@ -70,7 +64,7 @@ function MapContent() {
             <Image
               src="/visuals/maps/world_map_highlighted.svg"
               alt="Philippine Map"
-              className="fade-to-top lg:max-w-[1200px]object-cover aspect-[1200/600] h-full w-screen md:w-screen xl:max-h-[600px] xl:max-w-[1200px]"
+              className="fade-to-top aspect-[1200/600] h-full w-screen object-cover md:w-screen lg:max-w-[1200px] xl:max-h-[600px] xl:max-w-[1200px]"
               width={1200}
               height={600}
               loading="eager"

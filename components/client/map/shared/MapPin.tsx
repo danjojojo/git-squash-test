@@ -6,7 +6,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { MAP_CONFIG } from "@/lib/constants/map.constants";
+import { MAP_CONFIG, PIN_HALF_SIZE } from "@/lib/constants/map.constants";
 import { useRef } from "react";
 import { useMapPinContext } from "@/contexts/map-pin.context";
 import { useTransformEffect } from "react-zoom-pan-pinch";
@@ -81,9 +81,10 @@ export function MapPin({
         onMouseLeave={() => setHoveredMapPin(null)}
         style={{
           transformOrigin: "center",
-          transform: `scale(${1 / scale})`,
-          top: `${getReferenceValue(y, refHeight)}%`,
-          left: `${getReferenceValue(x, refWidth)}%`,
+          translate: "-50% -50%",
+          transform: `scale(${1 / scale})`, 
+          top: `${getReferenceValue(y + PIN_HALF_SIZE, refHeight)}%`,
+          left: `${getReferenceValue(x + PIN_HALF_SIZE, refWidth)}%`,
         }}
       ></PopoverTrigger>
       <PopoverContent

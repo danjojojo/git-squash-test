@@ -16,8 +16,8 @@ export const MAP_CONFIG = {
       REF_HEIGHT: 600,
     },
     MOBILE: {
-      REF_WIDTH: 1222, // SPECIFICALLY SET
-      REF_HEIGHT: 635, // SPECIFICALLY SET
+      REF_WIDTH: 1200,
+      REF_HEIGHT: 600,
     },
   },
   DOMESTIC: {
@@ -31,6 +31,9 @@ export const MAP_CONFIG = {
     },
   },
 };
+
+// coordinates are Figma top-left positions of a 16x16 pin; add half (8) to get its center
+export const PIN_HALF_SIZE = 8;
 
 export const MAP_DOMESTIC_LOCATIONS: MapDomesticLocations = {
   // ILOCOS REGION
@@ -208,11 +211,11 @@ export const MAP_INTERNATIONAL_LOCATIONS: MapInternationalLocations = {
     y: 250,
   },
   Taiwan: {
-    x: 954,
+    x: 958,
     y: 299,
   },
   Philippines: {
-    x: 954,
+    x: 958,
     y: 330,
   },
   Hong_Kong: {

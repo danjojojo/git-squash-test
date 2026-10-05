@@ -36,8 +36,6 @@ export function MapPin({
 
   useTransformEffect(({ state }) => {
     setScale(state.scale);
-    console.log(state.positionX);
-    console.log(state.positionY);
   });
 
   const domesticRefHeight = isMobile

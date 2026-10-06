@@ -57,7 +57,7 @@ export function Services({ data, showOverline, bgVariant }: ServicesProps) {
         flow="fade-to-top"
         stagger={0.1}
         delay={0.5}
-        className="relative"
+        className="relative w-full"
       >
         {services && (
           <div className="relative z-3 flex w-full flex-row flex-wrap items-center justify-center gap-6 py-10 lg:py-0">

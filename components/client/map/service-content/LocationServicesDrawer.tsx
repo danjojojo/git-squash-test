@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import { getMapLocationLabel } from "@/lib/map.util";
 import { useLockScroll } from "@/hooks/useLockScroll";
 import { useGlobal } from "@/contexts/global.context";
 import { useMapPinContext } from "@/contexts/map-pin.context";
@@ -45,7 +46,7 @@ export function LocationServicesDrawer() {
               <MapPinIcon weight="thin" size={32} />
             </div>
             <h4 className="mobile-label-l text-deep-blue w-full text-[24px]">
-              {currentLocation?.replace(/_/g, " ")}
+              {currentLocation && getMapLocationLabel(currentLocation)}
             </h4>
             <DrawerClose
               render={

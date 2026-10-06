@@ -24,7 +24,8 @@ export function Statistics({ data, enableLightTrail }: StatisticsProps) {
       )}
       <View
         className={cn(
-          `fade-to-top z-3 grid w-full grid-cols-1 overflow-hidden md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-${statistics.length ?? 4}`,
+          "fade-to-top z-3 grid w-full grid-cols-1 overflow-hidden md:grid-cols-2 lg:grid-cols-2",
+          statistics.length === 2 ? "xl:grid-cols-2" : "xl:grid-cols-4",
           enableLightTrail ? "mr-2 lg:mr-0" : ""
         )}
       >

@@ -3,6 +3,14 @@ import {
   StoriesListingFragmentFragment,
 } from "@/lib/graphql/generated/graphql";
 
+export interface StoryListingQueryParams {
+  category: string | null;
+  type: string | null;
+  exclude?: string | null;
+  limit?: number | null;
+  start?: number | null;
+}
+
 export type Story = NonNullable<StoriesListingQuery["stories"][number]>;
 
 export interface Filter {
@@ -34,4 +42,6 @@ export interface UseStoriesListingProps {
   initialStories: StoriesListingQuery["stories"];
   isMobile: boolean;
   featuredStorySlug: string | null;
+  categoryOptions: Filter[];
+  typesOptions: Filter[];
 }

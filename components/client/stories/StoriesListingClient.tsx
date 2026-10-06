@@ -27,8 +27,15 @@ export function StoriesListingClient({
     selectedType,
     visibleStories,
     hasMore,
-    isFetching,
-  } = useStoriesListing({ initialStories, featuredStorySlug, isMobile });
+    isLoading,
+    isFetchingMore,
+  } = useStoriesListing({
+    initialStories,
+    featuredStorySlug,
+    isMobile,
+    categoryOptions,
+    typesOptions,
+  });
 
   return (
     <>
@@ -66,11 +73,18 @@ export function StoriesListingClient({
       </GSAPFade>
 
       {/* Grid */}
-      {visibleStories && visibleStories.length > 0 ? (
+      {isLoading ? (
+        <div className="flex items-center justify-center py-12">
+          <p className="text-dark-gray animate-pulse text-center">
+            Loading stories...
+          </p>
+        </div>
+      ) : visibleStories.length > 0 ? (
         <GSAPFade
+          key={`${selectedCategory}-${selectedType}`}
           flow="fade-to-top"
           stagger={0.2}
-          className={`grid grid-cols-1 gap-5 lg:grid-cols-3 ${isFetching ? "animate-pulse opacity-60 transition-opacity" : ""}`}
+          className="grid grid-cols-1 gap-5 lg:grid-cols-3"
         >
           {visibleStories.map((story) => (
             <StoryCard
@@ -95,9 +109,10 @@ export function StoriesListingClient({
         <div className="flex justify-center">
           <button
             onClick={handleLoadMore}
-            className="border-ayala-blue text-ayala-blue universal-button-l flex cursor-pointer items-center gap-2 rounded-full border px-6 py-3"
+            disabled={isFetchingMore}
+            className="border-ayala-blue text-ayala-blue universal-button-l flex cursor-pointer items-center gap-2 rounded-full border px-6 py-3 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Load More Stories
+            {isFetchingMore ? "Loading..." : "Load More Stories"}
             <CaretDownIcon className="size-5" />
           </button>
         </div>

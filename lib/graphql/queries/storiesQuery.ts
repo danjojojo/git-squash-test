@@ -10,6 +10,7 @@ export const STORIES_LISTING_QUERY = gql`
     $type: String
     $category: String
     $limit: Int
+    $start: Int
   ) {
     stories(
       status: $status
@@ -18,8 +19,8 @@ export const STORIES_LISTING_QUERY = gql`
         category: { name: { eqi: $category } }
         type: { name: { eqi: $type } }
       }
-      pagination: { limit: $limit }
-      sort: ["publishedDate:DESC"]
+      pagination: { limit: $limit, start: $start }
+      sort: ["updatedAt:DESC"]
     ) {
       title
       slug

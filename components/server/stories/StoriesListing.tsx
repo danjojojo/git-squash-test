@@ -4,6 +4,10 @@ import {
   getStoriesTypes,
 } from "@/services/stories.service";
 import { isMobile } from "@/lib/ssr.util";
+import {
+  LISTING_MOBILE_LIMIT,
+  LISTING_DESKTOP_LIMIT,
+} from "@/lib/constants/stories.constants";
 import { View } from "@/components/layout/View";
 import { FeaturedStory } from "../../client/stories/FeaturedStory";
 import { StoriesListingClient } from "@/components/client/stories/StoriesListingClient";
@@ -13,13 +17,19 @@ export async function StoriesListing({ data }: StoriesListingServerProps) {
   const featuredStorySlug = data.featuredStory?.story?.slug ?? null;
   const openLinkInNewTab = data.openLinkInNewTab ?? false;
 
-  const [stories, categories, types, mobile] = await Promise.all([
-    getStoriesListing(null, null, featuredStorySlug),
+  const mobile = await isMobile();
+
+  const [stories, categories, types] = await Promise.all([
+    getStoriesListing({
+      category: null,
+      type: null,
+      exclude: featuredStorySlug,
+      limit: mobile ? LISTING_MOBILE_LIMIT : LISTING_DESKTOP_LIMIT,
+    }),
     getStoriesCategories(),
     getStoriesTypes(),
-    isMobile(),
   ]);
-
+  
   const categoryOptions = (categories ?? []).filter(Boolean).map((c) => ({
     value: c!.name.toLowerCase(),
     label: c!.name,

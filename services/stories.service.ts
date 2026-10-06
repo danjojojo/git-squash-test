@@ -6,20 +6,16 @@ import {
   STORIES_TYPES_QUERY,
   STORY_QUERY,
 } from "@/lib/graphql/queries/storiesQuery";
-import {
+import type {
   StoriesCategoriesQuery,
   StoriesListingQuery,
   StoriesTypesQuery,
   StoryQuery,
 } from "@/lib/graphql/generated/graphql";
+import type { StoryListingQueryParams } from "@/types/stories/stories-listing.types";
 
 export const getStoriesListing = cache(
-  async (
-    category: string | null,
-    type: string | null,
-    exclude?: string | null,
-    limit?: number | null
-  ) => {
+  async ({ category, type, exclude, limit, start }: StoryListingQueryParams) => {
     const data = await graphql.fetch<StoriesListingQuery>({
       query: STORIES_LISTING_QUERY,
       variables: {
@@ -27,6 +23,7 @@ export const getStoriesListing = cache(
         type: type ?? undefined,
         exclude: exclude ?? undefined,
         limit: limit ?? undefined,
+        start: start ?? undefined,
       },
       next: {
         revalidate: 3600,

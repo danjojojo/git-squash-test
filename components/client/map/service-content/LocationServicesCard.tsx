@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { getMapLocationLabel } from "@/lib/map.util";
 import { useGlobal } from "@/contexts/global.context";
 import { useMapPinContext } from "@/contexts/map-pin.context";
 import {
@@ -26,7 +27,7 @@ export function LocationServicesCard() {
             <MapPinIcon weight="thin" size={32} />
           </div>
           <h4 className="lg:desktop-label-l mobile-label-l text-deep-blue w-full">
-            {currentLocation.replace(/_/g, " ")} 
+            {getMapLocationLabel(currentLocation)}
           </h4>
           <button
             type="button"

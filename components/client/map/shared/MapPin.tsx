@@ -1,18 +1,19 @@
 "use client";
 
+import { useRef } from "react";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { MAP_CONFIG } from "@/lib/constants/map.constants";
-import { useRef } from "react";
-import { useMapPinContext } from "@/contexts/map-pin.context";
-import { useTransformEffect } from "react-zoom-pan-pinch";
+import { useIsMobile } from "@/hooks/useIsMobile";
+import { getMapLocationLabel } from "@/lib/map.util";
 import { PopoverRootActions } from "@base-ui/react";
 import { getReferenceValue } from "@/lib/math.util";
-import { useIsMobile } from "@/hooks/useIsMobile";
+import { useTransformEffect } from "react-zoom-pan-pinch";
+import { MAP_CONFIG } from "@/lib/constants/map.constants";
+import { useMapPinContext } from "@/contexts/map-pin.context";
 import type { MapPinProps } from "@/types/sections/map.types";
 
 export function MapPin({
@@ -70,7 +71,7 @@ export function MapPin({
           "group ring-ac-white hover:bg-dark-orange bg-ayala-blue absolute z-20 h-4 w-4 shadow-[0_0_8px_var(--color-ac-gray)] ring-2 transition-transform duration-300 ease-out ring-inset hover:!z-[99] hover:![scale:1.5] cursor-pointer",
           openedPopover && "bg-dark-orange !z-[99] !scale-150"
         )}
-        aria-label={`${label.replace(/_/g, " ")}`}
+        aria-label={getMapLocationLabel(label)}
         id={label}
         delay={0}
         onMouseEnter={() => setHoveredMapPin(label)}
@@ -86,7 +87,7 @@ export function MapPin({
         side="top"
         className="bg-ac-white border-extra-light-gray text-deep-blue w-fit rounded-none border p-1"
       >
-        {label.replace(/_/g, " ")}
+        {getMapLocationLabel(label)}
       </PopoverContent>
     </Popover>
   );

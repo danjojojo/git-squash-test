@@ -1,4 +1,5 @@
 import type {
+  MapLocations,
   MapDomesticLocations,
   MapInternationalLocations,
   MapInternationalLocationsEnum,
@@ -64,7 +65,7 @@ export const MAP_DOMESTIC_LOCATIONS: MapDomesticLocations = {
     x: 149,
     y: 171,
   },
-  Muntinlupa: {
+  MCX_Muntinlupa: {
     x: 150,
     y: 174,
   },
@@ -194,6 +195,10 @@ export const MAP_INTERNATIONAL_LOCATIONS: MapInternationalLocations = {
     y: 414,
   },
 };
+
+export const MAP_LOCATION_LABEL_OVERRIDES: Record<string, string> = {
+  MCX_Muntinlupa: "MCX-Muntinlupa",
+} satisfies Partial<Record<MapLocations, string>>;
 
 export const INTERNATIONAL_LOCATIONS_LEFT_POSITION: MapInternationalLocationsEnum[] =
   ["Africa", "Asia", "Australia"];

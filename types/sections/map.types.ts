@@ -12,6 +12,9 @@ import type { ReactNode, RefObject } from "react";
 
 export type MapTypes = "domestic" | "international";
 
+export type MapLocations =
+  Enum_Mapdomesticlocation_Location | Enum_Mapinternationallocation_Location;
+
 export interface MapProps {
   data: MapFragmentFragment;
 }

@@ -31,16 +31,16 @@ export function Accreditation({ data }: AccreditationProps) {
         <GSAPFade
           flow="fade-to-top"
           stagger={0.3}
-          className="relative z-3 flex h-full flex-row flex-wrap items-center justify-center "
+          className="relative z-3 flex flex-row flex-wrap items-stretch justify-center"
         >
           {certifications.map((certification, index) => (
             <div
-              className="border-ac-white/75 fade-to-top bg-ayala-blue flex h-full w-full flex-col gap-6 border p-4 lg:w-[453px] lg:p-10 lg:min-h-[398px]"
+              className="border-ac-white/75 fade-to-top bg-ayala-blue flex w-full flex-col gap-6 border p-4 lg:min-h-[398px] lg:w-[453px] lg:p-10"
               key={index}
             >
               {certification?.logo?.url && (
                 <Image
-                  src={resolveMediaFormatUrl(certification.logo, 'small')}
+                  src={resolveMediaFormatUrl(certification.logo, "small")}
                   alt={certification.title}
                   width={120}
                   height={120}

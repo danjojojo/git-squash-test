@@ -11,7 +11,14 @@ export interface StoryListingQueryParams {
   start?: number | null;
 }
 
-export type Story = NonNullable<StoriesListingQuery["stories"][number]>;
+export type Story = NonNullable<
+  StoriesListingQuery["stories_connection"]
+>["nodes"][number];
+
+export interface StoriesPage {
+  stories: Story[];
+  total: number;
+}
 
 export interface Filter {
   value: string;
@@ -30,7 +37,7 @@ export interface StoriesListingServerProps {
 }
 
 export interface StoriesListingProps {
-  initialStories: StoriesListingQuery["stories"];
+  initialPage: StoriesPage;
   featuredStorySlug: string | null;
   categoryOptions: Filter[];
   typesOptions: Filter[];
@@ -39,7 +46,7 @@ export interface StoriesListingProps {
 }
 
 export interface UseStoriesListingProps {
-  initialStories: StoriesListingQuery["stories"];
+  initialPage: StoriesPage;
   isMobile: boolean;
   featuredStorySlug: string | null;
   categoryOptions: Filter[];

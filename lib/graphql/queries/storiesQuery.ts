@@ -12,7 +12,7 @@ export const STORIES_LISTING_QUERY = gql`
     $limit: Int
     $start: Int
   ) {
-    stories(
+    stories_connection(
       status: $status
       filters: {
         not: { slug: { eqi: $exclude } }
@@ -20,15 +20,20 @@ export const STORIES_LISTING_QUERY = gql`
         type: { name: { eqi: $type } }
       }
       pagination: { limit: $limit, start: $start }
-      sort: ["updatedAt:DESC"]
+      sort: ["updatedAt:DESC", "slug:ASC"]
     ) {
-      title
-      slug
-      featuredImage {
-        ...MediaFragment
+      nodes {
+        title
+        slug
+        featuredImage {
+          ...MediaFragment
+        }
+        category {
+          name
+        }
       }
-      category {
-        name
+      pageInfo {
+        total
       }
     }
   }

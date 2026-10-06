@@ -13,12 +13,13 @@ export async function MoreStories({ data, slug }: MoreStoriesProps) {
   if (pullType === "Curated") {
     stories = data.stories.filter(Boolean);
   } else {
-    stories = (await getStoriesListing({
+    const { stories: moreStories } = await getStoriesListing({
       category: null,
       type: null,
       exclude: slug,
       limit: 3,
-    })) as Stories;
+    });
+    stories = moreStories as Stories;
   }
 
   return (

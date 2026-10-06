@@ -9,7 +9,7 @@ import { DropdownFilter } from "@/components/ui/dropdown-filter";
 import type { StoriesListingProps } from "@/types/stories/stories-listing.types";
 
 export function StoriesListingClient({
-  initialStories,
+  initialPage,
   featuredStorySlug,
   categoryOptions,
   typesOptions,
@@ -23,14 +23,17 @@ export function StoriesListingClient({
     handleCategoryChange,
     handleTypeChange,
     handleLoadMore,
+    handleRetry,
     selectedCategory,
     selectedType,
     visibleStories,
     hasMore,
     isLoading,
     isFetchingMore,
+    hasLoadError,
+    hasLoadMoreError,
   } = useStoriesListing({
-    initialStories,
+    initialPage,
     featuredStorySlug,
     isMobile,
     categoryOptions,
@@ -79,6 +82,18 @@ export function StoriesListingClient({
             Loading stories...
           </p>
         </div>
+      ) : hasLoadError ? (
+        <div className="flex flex-col items-center justify-center gap-4 py-12">
+          <p role="alert" className="text-dark-gray text-center">
+            We couldn&apos;t load the stories. Please try again.
+          </p>
+          <button
+            onClick={handleRetry}
+            className="border-ayala-blue text-ayala-blue universal-button-l cursor-pointer rounded-full border px-6 py-3"
+          >
+            Retry
+          </button>
+        </div>
       ) : visibleStories.length > 0 ? (
         <GSAPFade
           key={`${selectedCategory}-${selectedType}`}
@@ -105,14 +120,23 @@ export function StoriesListingClient({
       )}
 
       {/* Load More */}
-      {hasMore && (
-        <div className="flex justify-center">
+      {hasMore && !hasLoadError && (
+        <div className="flex flex-col items-center gap-3">
+          {hasLoadMoreError && (
+            <p role="alert" className="text-dark-gray text-center">
+              We couldn&apos;t load more stories. Please try again.
+            </p>
+          )}
           <button
             onClick={handleLoadMore}
             disabled={isFetchingMore}
             className="border-ayala-blue text-ayala-blue universal-button-l flex cursor-pointer items-center gap-2 rounded-full border px-6 py-3 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isFetchingMore ? "Loading..." : "Load More Stories"}
+            {isFetchingMore
+              ? "Loading..."
+              : hasLoadMoreError
+                ? "Retry"
+                : "Load More Stories"}
             <CaretDownIcon className="size-5" />
           </button>
         </div>

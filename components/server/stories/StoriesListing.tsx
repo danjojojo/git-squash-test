@@ -19,7 +19,7 @@ export async function StoriesListing({ data }: StoriesListingServerProps) {
 
   const mobile = await isMobile();
 
-  const [stories, categories, types] = await Promise.all([
+  const [initialPage, categories, types] = await Promise.all([
     getStoriesListing({
       category: null,
       type: null,
@@ -45,7 +45,7 @@ export async function StoriesListing({ data }: StoriesListingServerProps) {
       <View className="relative mx-auto flex flex-col gap-10 px-4 py-10 lg:gap-16 lg:px-10 lg:py-20">
         <FeaturedStory data={data.featuredStory} />
         <StoriesListingClient
-          initialStories={stories}
+          initialPage={initialPage}
           featuredStorySlug={featuredStorySlug}
           categoryOptions={categoryOptions}
           typesOptions={typesOptions}

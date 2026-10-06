@@ -9,16 +9,21 @@ import {
 } from "@/lib/constants/stories.constants";
 import type {
   Filter,
-  Story,
   UseStoriesListingProps,
 } from "@/types/stories/stories-listing.types";
 import { resolveUrlParams } from "@/lib/url.util";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchStoriesListing } from "@/app/actions/stories.action";
 
+function getValidParam(value: string | null, options: Filter[]) {
+  return value && options.some((option) => option.value === value)
+    ? value
+    : "";
+}
+
 export function useStoriesListing({
   isMobile,
-  initialStories,
+  initialPage,
   featuredStorySlug,
   categoryOptions,
   typesOptions,
@@ -41,8 +46,11 @@ export function useStoriesListing({
     isPending,
     isFetching,
     isFetchingNextPage,
+    isLoadingError,
+    isFetchNextPageError,
     hasNextPage,
     fetchNextPage,
+    refetch,
   } = useInfiniteQuery({
     queryKey: ["stories", activeCategory, activeType, featuredStorySlug, limit],
     queryFn: ({ pageParam }) =>
@@ -54,21 +62,17 @@ export function useStoriesListing({
         pageParam
       ),
     initialPageParam: 0,
-    getNextPageParam: (lastPage, allPages) =>
-      lastPage.length < limit ? undefined : allPages.length * limit,
+    getNextPageParam: (lastPage, allPages) => {
+      const loaded = allPages.reduce((count, page) => count + page.stories.length, 0);
+      return loaded < lastPage.total ? loaded : undefined;
+    },
     initialData:
       activeCategory === null && activeType === null
-        ? { pages: [initialStories], pageParams: [0] }
+        ? { pages: [initialPage], pageParams: [0] }
         : undefined,
   });
 
-  const visibleStories = (data?.pages.flat() ?? []).filter(Boolean) as Story[];
-
-  function getValidParam(value: string | null, options: Filter[]) {
-    return value && options.some((option) => option.value === value)
-      ? value
-      : "";
-  }
+  const visibleStories = data?.pages.flatMap((page) => page.stories) ?? [];
 
   function handleTypeChange(value: string) {
     setSelectedType(value);
@@ -84,8 +88,13 @@ export function useStoriesListing({
     fetchNextPage();
   }
 
+  function handleRetry() {
+    refetch();
+  }
+
   return {
     handleLoadMore,
+    handleRetry,
     handleTypeChange,
     handleCategoryChange,
     visibleStories,
@@ -94,6 +103,8 @@ export function useStoriesListing({
     selectedType,
     isLoading: isPending,
     isFetchingMore: isFetchingNextPage,
+    hasLoadError: isLoadingError,
+    hasLoadMoreError: isFetchNextPageError,
     isFetching,
   };
 }

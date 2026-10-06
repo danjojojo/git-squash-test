@@ -75,8 +75,8 @@ export const MAP_DOMESTIC_LOCATIONS: MapDomesticLocations = {
     y: 199,
   },
   MCX_Muntinlupa: {
-    x: 150,
-    y: 174,
+    x: 165,
+    y: 202,
   },
 
   // CALABARZON

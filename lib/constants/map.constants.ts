@@ -11,160 +11,169 @@ export const MAP_TAB = {
 
 export const MAP_CONFIG = {
   INTERNATIONAL: {
-    REF_WIDTH: 1200,
-    REF_HEIGHT: 600,
+    DESKTOP: {
+      REF_WIDTH: 1200,
+      REF_HEIGHT: 600,
+    },
+    MOBILE: {
+      REF_WIDTH: 1200,
+      REF_HEIGHT: 600,
+    },
   },
   DOMESTIC: {
     DESKTOP: {
-      REF_WIDTH: 369,
-      REF_HEIGHT: 518,
+      REF_WIDTH: 404,
+      REF_HEIGHT: 600,
     },
     MOBILE: {
-      REF_WIDTH: 375,
-      REF_HEIGHT: 518,
+      REF_WIDTH: 404,
+      REF_HEIGHT: 600,
     },
   },
 };
 
+// coordinates are Figma top-left positions of a 16x16 pin; add half (8) to get its center
+export const PIN_HALF_SIZE = 8;
+
 export const MAP_DOMESTIC_LOCATIONS: MapDomesticLocations = {
   // ILOCOS REGION
   Dagupan: {
-    x: 122,
-    y: 112,
+    x: 132,
+    y: 132,
   },
 
   // CENTRAL LUZON
   Clark: {
-    x: 132,
-    y: 138,
+    x: 140,
+    y: 162,
   },
   San_Fernando: {
-    x: 138,
-    y: 145,
+    x: 145,
+    y: 169,
   },
   Subic: {
-    x: 121,
-    y: 159,
+    x: 130,
+    y: 181,
   },
   Bustos: {
-    x: 147,
-    y: 146,
+    x: 159,
+    y: 170,
   },
   Pulilan: {
-    x: 145,
-    y: 149,
+    x: 155,
+    y: 175,
   },
 
   // METRO MANILA
   Taguig: {
-    x: 151,
-    y: 169,
+    x: 165,
+    y: 198,
   },
   Paranaque: {
-    x: 149,
-    y: 171,
+    x: 163,
+    y: 199,
   },
   Muntinlupa: {
-    x: 150,
-    y: 174,
+    x: 165,
+    y: 202,
   },
 
   // CALABARZON
   Binan: {
-    x: 152,
-    y: 176,
+    x: 170,
+    y: 205,
   },
   Silang: {
-    x: 148,
-    y: 182,
+    x: 164,
+    y: 212,
   },
   Calamba: {
-    x: 159,
-    y: 182,
+    x: 176,
+    y: 214,
   },
 
   // BICOL REGION
   Canaman: {
-    x: 228,
-    y: 203,
+    x: 249,
+    y: 234,
   },
   Naga: {
-    x: 232,
-    y: 204,
+    x: 255,
+    y: 235,
   },
   Legazpi: {
-    x: 251,
-    y: 215,
+    x: 273,
+    y: 247,
   },
 
   // MIMAROPA
   Puerto_Princesa: {
-    x: 60,
-    y: 343,
+    x: 66,
+    y: 400,
   },
 
   // VISAYAS
   Kalibo: {
-    x: 202,
-    y: 276,
+    x: 218,
+    y: 320,
   },
   Roxas: {
-    x: 217,
-    y: 281,
+    x: 235,
+    y: 324,
   },
   La_Paz: {
-    x: 210,
-    y: 306,
+    x: 234,
+    y: 353,
   },
   Cabatuan: {
-    x: 207,
-    y: 300,
-  },
-  Silay: {
-    x: 225,
-    y: 303,
-  },
-  Bacolod: {
-    x: 222,
-    y: 309,
-  },
-  Mandaue: {
-    x: 259,
-    y: 317,
-  },
-  Lapu_Lapu: {
-    x: 256,
-    y: 321,
-  },
-  Tagbilaran: {
-    x: 259,
+    x: 230,
     y: 348,
   },
+  Silay: {
+    x: 244,
+    y: 355,
+  },
+  Bacolod: {
+    x: 243,
+    y: 361,
+  },
+  Mandaue: {
+    x: 281,
+    y: 371,
+  },
+  Lapu_Lapu: {
+    x: 285,
+    y: 372,
+  },
+  Tagbilaran: {
+    x: 281,
+    y: 402,
+  },
   Tacloban: {
-    x: 297,
-    y: 289,
+    x: 327,
+    y: 336,
   },
   Calbayog: {
-    x: 278,
-    y: 254,
+    x: 308,
+    y: 299,
   },
 
   // MINDANAO
   Cagayan_De_Oro: {
-    x: 281,
-    y: 389,
+    x: 310,
+    y: 451,
   },
   Zamboanga: {
-    x: 188,
-    y: 444,
+    x: 205,
+    y: 516,
   },
   Panabo: {
-    x: 322,
-    y: 436,
+    x: 355,
+    y: 504,
   },
   Davao: {
-    x: 320,
-    y: 442,
+    x: 349,
+    y: 513,
   },
 };
 
@@ -182,21 +191,168 @@ export const MAP_INTERNATIONAL_LOCATIONS: MapInternationalLocations = {
     y: 471,
   },
   Europe: {
-    x: 572,
-    y: 191,
+    x: 606,
+    y: 204,
   },
   North_America: {
     x: 212,
     y: 210,
   },
   South_America: {
-    x: 389,
+    x: 370,
     y: 414,
+  },
+  Japan: {
+    x: 1015,
+    y: 250,
+  },
+  South_Korea: {
+    x: 978,
+    y: 250,
+  },
+  Taiwan: {
+    x: 958,
+    y: 299,
+  },
+  Philippines: {
+    x: 958,
+    y: 330,
+  },
+  Hong_Kong: {
+    x: 933,
+    y: 301,
+  },
+  Macau: {
+    x: 930,
+    y: 301,
+  },
+  Vietnam: {
+    x: 912,
+    y: 332,
+  },
+  Indonesia: {
+    x: 912,
+    y: 401,
+  },
+  Singapore: {
+    x: 898,
+    y: 373,
+  },
+  Thailand: {
+    x: 886,
+    y: 318,
+  },
+  Malaysia: {
+    x: 886,
+    y: 353,
+  },
+  China: {
+    x: 882,
+    y: 256,
+  },
+  Bangladesh: {
+    x: 855,
+    y: 297,
+  },
+  Nepal: {
+    x: 834,
+    y: 281,
+  },
+  Sri_Lanka: {
+    x: 824,
+    y: 353,
+  },
+  India: {
+    x: 817,
+    y: 306,
+  },
+  Pakistan: {
+    x: 788,
+    y: 270,
+  },
+  Israel: {
+    x: 672,
+    y: 263,
+  },
+  Finland: {
+    x: 644,
+    y: 133,
+  },
+  Denmark: {
+    x: 590,
+    y: 166,
+  },
+  Germany: {
+    x: 588,
+    y: 190,
+  },
+  Netherlands: {
+    x: 572,
+    y: 184,
+  },
+  Belgium: {
+    x: 569,
+    y: 193,
+  },
+  France: {
+    x: 563,
+    y: 212,
+  },
+  United_Kingdom: {
+    x: 548,
+    y: 174,
+  },
+  Argentina: {
+    x: 325,
+    y: 525,
+  },
+  United_States: {
+    x: 212,
+    y: 240,
+  },
+  Canada: {
+    x: 143,
+    y: 195,
   },
 };
 
 export const INTERNATIONAL_LOCATIONS_LEFT_POSITION: MapInternationalLocationsEnum[] =
-  ["Africa", "Asia", "Australia"];
+  [
+    "Africa",
+    "Asia",
+    "Australia",
+    "Japan",
+    "South_Korea",
+    "Taiwan",
+    "Philippines",
+    "Hong_Kong",
+    "Macau",
+    "Vietnam",
+    "Indonesia",
+    "Singapore",
+    "Malaysia",
+    "China",
+    "Thailand",
+    "India",
+    "Bangladesh",
+    "Nepal",
+    "Sri_Lanka",
+    "Pakistan",
+    "Israel",
+    "Finland",
+  ];
 
 export const INTERNATIONAL_LOCATIONS_RIGHT_POSITION: MapInternationalLocationsEnum[] =
-  ["Europe", "North_America", "South_America"];
+  [
+    "Europe",
+    "North_America",
+    "South_America",
+    "Denmark",
+    "Netherlands",
+    "Belgium",
+    "France",
+    "United_Kingdom",
+    "Argentina",
+    "United_States",
+    "Canada",
+  ];

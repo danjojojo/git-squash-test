@@ -1,68 +1,110 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   LISTING_MOBILE_LIMIT,
   LISTING_DESKTOP_LIMIT,
+  ALLOWED_PARAMS,
 } from "@/lib/constants/stories.constants";
 import type {
-  Story,
+  Filter,
   UseStoriesListingProps,
 } from "@/types/stories/stories-listing.types";
-import { useQuery } from "@tanstack/react-query";
+import { resolveUrlParams } from "@/lib/url.util";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchStoriesListing } from "@/app/actions/stories.action";
+
+function getValidParam(value: string | null, options: Filter[]) {
+  return value && options.some((option) => option.value === value)
+    ? value
+    : "";
+}
 
 export function useStoriesListing({
   isMobile,
-  initialStories,
+  initialPage,
   featuredStorySlug,
+  categoryOptions,
+  typesOptions,
 }: UseStoriesListingProps) {
   const limit = isMobile ? LISTING_MOBILE_LIMIT : LISTING_DESKTOP_LIMIT;
+  const searchParams = useSearchParams();
 
-  const [selectedType, setSelectedType] = useState<string>("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("");
-  const [visibleCount, setVisibleCount] = useState<number>(limit);
+  const [selectedType, setSelectedType] = useState<string>(() =>
+    getValidParam(searchParams.get(ALLOWED_PARAMS.TYPE), typesOptions)
+  );
+  const [selectedCategory, setSelectedCategory] = useState<string>(() =>
+    getValidParam(searchParams.get(ALLOWED_PARAMS.CATEGORY), categoryOptions)
+  );
 
   const activeType = selectedType || null;
   const activeCategory = selectedCategory || null;
 
-  const { data: stories = initialStories, isFetching } = useQuery({
-    queryKey: ["stories", activeCategory, activeType],
-    queryFn: () =>
-      fetchStoriesListing(activeCategory, activeType, featuredStorySlug),
+  const {
+    data,
+    isPending,
+    isFetching,
+    isFetchingNextPage,
+    isLoadingError,
+    isFetchNextPageError,
+    hasNextPage,
+    fetchNextPage,
+    refetch,
+  } = useInfiniteQuery({
+    queryKey: ["stories", activeCategory, activeType, featuredStorySlug, limit],
+    queryFn: ({ pageParam }) =>
+      fetchStoriesListing(
+        activeCategory,
+        activeType,
+        featuredStorySlug,
+        limit,
+        pageParam
+      ),
+    initialPageParam: 0,
+    getNextPageParam: (lastPage, allPages) => {
+      const loaded = allPages.reduce((count, page) => count + page.stories.length, 0);
+      return loaded < lastPage.total ? loaded : undefined;
+    },
     initialData:
       activeCategory === null && activeType === null
-        ? initialStories
+        ? { pages: [initialPage], pageParams: [0] }
         : undefined,
   });
 
-  const visibleStories = stories
-    .filter(Boolean)
-    .slice(0, visibleCount) as Story[];
-  const hasMore = visibleCount < stories.filter(Boolean).length;
+  const visibleStories = data?.pages.flatMap((page) => page.stories) ?? [];
 
   function handleTypeChange(value: string) {
     setSelectedType(value);
-    setVisibleCount(limit);
+    resolveUrlParams(ALLOWED_PARAMS.TYPE, value);
   }
 
   function handleCategoryChange(value: string) {
     setSelectedCategory(value);
-    setVisibleCount(limit);
+    resolveUrlParams(ALLOWED_PARAMS.CATEGORY, value);
   }
 
   function handleLoadMore() {
-    setVisibleCount((prev) => prev + limit);
+    fetchNextPage();
+  }
+
+  function handleRetry() {
+    refetch();
   }
 
   return {
     handleLoadMore,
+    handleRetry,
     handleTypeChange,
     handleCategoryChange,
     visibleStories,
-    hasMore,
+    hasMore: hasNextPage,
     selectedCategory,
     selectedType,
+    isLoading: isPending,
+    isFetchingMore: isFetchingNextPage,
+    hasLoadError: isLoadingError,
+    hasLoadMoreError: isFetchNextPageError,
     isFetching,
   };
 }

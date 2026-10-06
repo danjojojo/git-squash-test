@@ -9,7 +9,7 @@ import { DropdownFilter } from "@/components/ui/dropdown-filter";
 import type { StoriesListingProps } from "@/types/stories/stories-listing.types";
 
 export function StoriesListingClient({
-  initialStories,
+  initialPage,
   featuredStorySlug,
   categoryOptions,
   typesOptions,
@@ -23,12 +23,22 @@ export function StoriesListingClient({
     handleCategoryChange,
     handleTypeChange,
     handleLoadMore,
+    handleRetry,
     selectedCategory,
     selectedType,
     visibleStories,
     hasMore,
-    isFetching,
-  } = useStoriesListing({ initialStories, featuredStorySlug, isMobile });
+    isLoading,
+    isFetchingMore,
+    hasLoadError,
+    hasLoadMoreError,
+  } = useStoriesListing({
+    initialPage,
+    featuredStorySlug,
+    isMobile,
+    categoryOptions,
+    typesOptions,
+  });
 
   return (
     <>
@@ -66,11 +76,30 @@ export function StoriesListingClient({
       </GSAPFade>
 
       {/* Grid */}
-      {visibleStories && visibleStories.length > 0 ? (
+      {isLoading ? (
+        <div className="flex items-center justify-center py-12">
+          <p className="text-dark-gray animate-pulse text-center">
+            Loading stories...
+          </p>
+        </div>
+      ) : hasLoadError ? (
+        <div className="flex flex-col items-center justify-center gap-4 py-12">
+          <p role="alert" className="text-dark-gray text-center">
+            We couldn&apos;t load the stories. Please try again.
+          </p>
+          <button
+            onClick={handleRetry}
+            className="border-ayala-blue text-ayala-blue universal-button-l cursor-pointer rounded-full border px-6 py-3"
+          >
+            Retry
+          </button>
+        </div>
+      ) : visibleStories.length > 0 ? (
         <GSAPFade
+          key={`${selectedCategory}-${selectedType}`}
           flow="fade-to-top"
           stagger={0.2}
-          className={`grid grid-cols-1 gap-5 lg:grid-cols-3 ${isFetching ? "animate-pulse opacity-60 transition-opacity" : ""}`}
+          className="grid grid-cols-1 gap-5 lg:grid-cols-3"
         >
           {visibleStories.map((story) => (
             <StoryCard
@@ -91,13 +120,23 @@ export function StoriesListingClient({
       )}
 
       {/* Load More */}
-      {hasMore && (
-        <div className="flex justify-center">
+      {hasMore && !hasLoadError && (
+        <div className="flex flex-col items-center gap-3">
+          {hasLoadMoreError && (
+            <p role="alert" className="text-dark-gray text-center">
+              We couldn&apos;t load more stories. Please try again.
+            </p>
+          )}
           <button
             onClick={handleLoadMore}
-            className="border-ayala-blue text-ayala-blue universal-button-l flex cursor-pointer items-center gap-2 rounded-full border px-6 py-3"
+            disabled={isFetchingMore}
+            className="border-ayala-blue text-ayala-blue universal-button-l flex cursor-pointer items-center gap-2 rounded-full border px-6 py-3 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Load More Stories
+            {isFetchingMore
+              ? "Loading..."
+              : hasLoadMoreError
+                ? "Retry"
+                : "Load More Stories"}
             <CaretDownIcon className="size-5" />
           </button>
         </div>

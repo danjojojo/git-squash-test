@@ -60,7 +60,7 @@ export function LeftCurvedLine({
         <svg
           width="121"
           height="1761"
-          viewBox="0 0 121 1761"
+          viewBox="0.5 0 121 1761"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="w-full"

@@ -4,7 +4,7 @@ import type { ArticleQuoteProps } from "@/types/article/article-quote.types";
 export function ArticleQuote({ data }: ArticleQuoteProps) {
   if (!data) return null;
 
-  const { quote, text, source } = data;
+  const { quote, quoteText, source } = data;
   return (
     <section className="bg-light-blue relative m-4 lg:mx-0 lg:my-6">
       <div className="flex flex-col gap-8 px-4 py-10 lg:flex-row lg:p-10">
@@ -22,9 +22,9 @@ export function ArticleQuote({ data }: ArticleQuoteProps) {
                 {quote}
               </h1>
             )}
-            {text && (
+            {quoteText && (
               <p className="universal-body-l text-charcoal-gray max-w-[580px]">
-                {text}
+                {quoteText}
               </p>
             )}
           </div>

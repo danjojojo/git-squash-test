@@ -25,7 +25,7 @@ export const ARTICLE_QUOTE_FRAGMENT = gql`
   fragment ArticleQuoteFragment on ComponentArticleArticleQuote {
     __typename
     quote
-    text
+    quoteText: text
     source
   }
 `;

@@ -2,6 +2,7 @@ import { gql } from "graphql-tag";
 import { MEDIA_FRAGMENT, SEO_FRAGMENT } from "@/lib/graphql/fragments/globalFragments";
 import { MORE_STORIES_FRAGMENT } from "../fragments/storiesFragments";
 import * as ARTICLE from "@/lib/graphql/fragments/articleFragments";
+import { MAP_FRAGMENT } from "../fragments/sectionFragments";
 
 export const STORIES_LISTING_QUERY = gql`
   query StoriesListing(
@@ -89,6 +90,9 @@ export const STORY_QUERY = gql`
         ... on ComponentStoriesMoreStories {
           ...MoreStoriesFragment
         }
+        ... on ComponentSectionMap {
+          ...MapFragment
+        }
       }
       seoFields {
         ...SEOFragment
@@ -101,5 +105,6 @@ export const STORY_QUERY = gql`
   ${ARTICLE.ARTICLE_QUOTE_FRAGMENT}
   ${ARTICLE.ARTICLE_VIDEO_FRAGMENT}
   ${MORE_STORIES_FRAGMENT}
+  ${MAP_FRAGMENT}
   ${SEO_FRAGMENT}
 `;

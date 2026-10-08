@@ -1,5 +1,8 @@
 import { gql } from "graphql-tag";
-import { MEDIA_FRAGMENT, SEO_FRAGMENT } from "@/lib/graphql/fragments/globalFragments";
+import {
+  MEDIA_FRAGMENT,
+  SEO_FRAGMENT,
+} from "@/lib/graphql/fragments/globalFragments";
 import * as SECTION from "@/lib/graphql/fragments/sectionFragments";
 import {
   IMAGE_TEXT_FRAGMENT,
@@ -63,6 +66,12 @@ export const INDUSTRY_QUERY = gql`
         ... on ComponentSectionBrands {
           ...BrandsFragment
         }
+        ... on ComponentSectionResources {
+          ...ResourcesFragment
+        }
+        ... on ComponentSectionBenefits {
+          ...BenefitsFragment
+        }
       }
       seoFields {
         ...SEOFragment
@@ -77,5 +86,7 @@ export const INDUSTRY_QUERY = gql`
   ${SECTION.RECIRCULATION_FRAGMENT}
   ${SECTION.CASE_STUDY_FEATURES_FRAGMENT}
   ${SECTION.BRANDS_FRAGMENT}
+  ${SECTION.RESOURCES_FRAGMENT}
+  ${SECTION.BENEFITS_FRAGMENT}
   ${SEO_FRAGMENT}
 `;

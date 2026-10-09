@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { MapSection } from "@/components/server/sections/MapSection";
 import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
 import { VideosSection } from "@/components/server/sections/VideosSection";
 import { StoriesListing } from "@/components/server/stories/StoriesListing";
@@ -28,6 +29,8 @@ export function StoriesTemplate({ data }: LandingPageDataProps) {
             return <VideosSection key={index} data={section} />;
           case "ComponentStoriesStoriesListing":
             return <StoriesListing key={index} data={section} />;
+          case "ComponentSectionMap":
+            return <MapSection key={index} data={section} />;
           default:
             return null;
         }

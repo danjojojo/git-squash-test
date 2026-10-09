@@ -112,10 +112,14 @@ export const STORIES_PAGE_CONTENT = gql`
     ... on ComponentStoriesStoriesListing {
       ...StoriesListingFragment
     }
+    ... on ComponentSectionMap {
+      ...MapFragment
+    }
   }
   ${HERO.SECONDARY_HERO_FRAGMENT}
   ${SECTION.VIDEOS_FRAGMENT}
   ${STORIES.STORIES_LISTING_FRAGMENT}
+  ${SECTION.MAP_FRAGMENT}
 `;
 
 export const INDUSTRIES_PAGE_CONTENT = gql`

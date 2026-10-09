@@ -90,9 +90,6 @@ export const STORY_QUERY = gql`
         ... on ComponentStoriesMoreStories {
           ...MoreStoriesFragment
         }
-        ... on ComponentSectionMap {
-          ...MapFragment
-        }
       }
       seoFields {
         ...SEOFragment
@@ -105,6 +102,5 @@ export const STORY_QUERY = gql`
   ${ARTICLE.ARTICLE_QUOTE_FRAGMENT}
   ${ARTICLE.ARTICLE_VIDEO_FRAGMENT}
   ${MORE_STORIES_FRAGMENT}
-  ${MAP_FRAGMENT}
   ${SEO_FRAGMENT}
 `;

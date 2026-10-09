@@ -10,7 +10,9 @@ export function StoryTemplate({ data, title, landing }: StoryTemplateProps) {
   if (!data) return null;
 
   const filteredContent = data.content?.filter(
-    (section) => section?.__typename !== "ComponentStoriesMoreStories"
+    (section) =>
+      !!section?.__typename &&
+      section.__typename !== "ComponentStoriesMoreStories"
   );
 
   const moreStories = data.content?.find(

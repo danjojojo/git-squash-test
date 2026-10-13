@@ -1,11 +1,22 @@
 "use client";
 
+import Clarity from "@microsoft/clarity";
 import {
   COOKIE_CONSENT_KEY,
   COOKIE_CONSENT_TIMESTAMP,
 } from "@/lib/constants/cookie.constants";
 import { sendGAEvent } from "@next/third-parties/google";
 import { useCallback, useEffect, useState } from "react";
+
+const clarityId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
+let isClarityStarted = false;
+
+function startClarity() {
+  if (!clarityId || isClarityStarted) return;
+  Clarity.init(clarityId);
+  Clarity.consentV2({ ad_Storage: "granted", analytics_Storage: "granted" });
+  isClarityStarted = true;
+}
 
 export type CookieConsent = "accepted" | "rejected" | null;
 
@@ -44,6 +55,7 @@ export function useCookieConsent() {
           ad_user_data: stored === "accepted" ? "granted" : "denied",
           ad_personalization: stored === "accepted" ? "granted" : "denied",
         });
+        if (stored === "accepted") startClarity();
       } else {
         if (storedRaw) localStorage.removeItem(COOKIE_CONSENT_KEY);
         setState({
@@ -81,6 +93,7 @@ export function useCookieConsent() {
         ad_user_data: "granted",
         ad_personalization: "granted",
       });
+      startClarity();
     } catch (error) {
       console.error("Failed to save cookie consent:", error);
       setState((prev) => ({ ...prev, isPending: false }));

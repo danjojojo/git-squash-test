@@ -1,5 +1,6 @@
 "use client";
 
+import Clarity from "@microsoft/clarity";
 import {
   COOKIE_CONSENT_KEY,
   COOKIE_CONSENT_TIMESTAMP,
@@ -44,6 +45,10 @@ export function useCookieConsent() {
           ad_user_data: stored === "accepted" ? "granted" : "denied",
           ad_personalization: stored === "accepted" ? "granted" : "denied",
         });
+        Clarity.consentV2({
+          ad_Storage: stored === "accepted" ? "granted" : "denied",
+          analytics_Storage: stored === "accepted" ? "granted" : "denied",
+        });
       } else {
         if (storedRaw) localStorage.removeItem(COOKIE_CONSENT_KEY);
         setState({
@@ -81,6 +86,10 @@ export function useCookieConsent() {
         ad_user_data: "granted",
         ad_personalization: "granted",
       });
+      Clarity.consentV2({
+        ad_Storage: "granted",
+        analytics_Storage: "granted",
+      });
     } catch (error) {
       console.error("Failed to save cookie consent:", error);
       setState((prev) => ({ ...prev, isPending: false }));
@@ -104,6 +113,10 @@ export function useCookieConsent() {
         ad_storage: "denied",
         ad_user_data: "denied",
         ad_personalization: "denied",
+      });
+      Clarity.consentV2({
+        ad_Storage: "denied",
+        analytics_Storage: "denied",
       });
     } catch (error) {
       console.error("Failed to save cookie consent:", error);

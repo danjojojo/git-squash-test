@@ -7,9 +7,9 @@ import { LenisProvider } from "./lenis.provider";
 import { GlobalProvider } from "./global.provider";
 import { HeaderProvider } from "./header.provider";
 import { AppProgressProvider } from "@bprogress/next";
+import { AnalyticsProvider } from "./analytics-provider";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { CookieModal } from "@/components/client/cookies/CookieModal";
-import { GoogleAnalyticsProvider } from "./google-analytics.provider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type {
   AppProviderProps,
@@ -64,7 +64,7 @@ export function AppProvider({ children, globalData }: AppProviderProps) {
     >
       <QueryClientProvider client={queryClient}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <GoogleAnalyticsProvider>
+          <AnalyticsProvider>
             <LenisProvider>
               <GlobalProvider value={globalValue}>
                 <HeaderProvider>
@@ -73,7 +73,7 @@ export function AppProvider({ children, globalData }: AppProviderProps) {
                 </HeaderProvider>
               </GlobalProvider>
             </LenisProvider>
-          </GoogleAnalyticsProvider>
+          </AnalyticsProvider>
           <Toaster richColors closeButton />
         </ThemeProvider>
         <ReactQueryDevtools initialIsOpen={false} />

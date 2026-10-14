@@ -19,11 +19,11 @@ import type {
 } from "@/types/layout/footer.types";
 
 export function FooterClient({ footer }: FooterClientProps) {
-  const { socials } = useGlobal();
+  const { socials, siteSettings } = useGlobal();
 
   return (
     <footer className="bg-dark-blue text-ac-white relative h-full overflow-hidden">
-      <View className="relative mx-auto w-full px-4 py-[60px] lg:py-15 lg:pr-10 xl:pl-[155px] lg:pl-[100px]">
+      <View className="relative mx-auto w-full px-4 py-[60px] lg:py-15 lg:pr-10 lg:pl-[100px] xl:pl-[155px]">
         <VerticalLine />
         <GSAPFade flow="fade-to-top">
           <div className="fade-to-top mb-10 flex max-w-[900px] flex-col gap-6">
@@ -71,7 +71,7 @@ export function FooterClient({ footer }: FooterClientProps) {
             <div className="relative order-3 lg:absolute lg:bottom-0 lg:left-0 lg:order-none">
               <GSAPFade flow="fade-to-top" className="w-full">
                 <Image
-                  src={resolveMediaFormatUrl(footer.logo, 'small')}
+                  src={resolveMediaFormatUrl(footer.logo, "small")}
                   alt={footer.logo.alternativeText ?? "AC Logistics"}
                   height={139}
                   width={438}
@@ -93,7 +93,7 @@ export function FooterClient({ footer }: FooterClientProps) {
               <FooterColumn
                 title={footer.servicesTitle}
                 links={footer.services as FooterServiceItem[]}
-                linkPrefix="/services"
+                linkPrefix={`/${siteSettings?.servicesRoute?.slug ?? "services"}`}
               />
             )}
           </div>

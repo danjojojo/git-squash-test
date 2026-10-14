@@ -26,7 +26,7 @@ export function Resources({ data }: ResourcesProps) {
 
   return (
     <GSAPFade flow="fade-to-top" stagger={0.2} delay={0.1} className="w-full">
-      <View className="relative z-3 mx-auto flex w-full flex-col items-center gap-5 pb-10 pl-4 md:pl-4 lg:gap-20 lg:pt-0 lg:pb-20 lg:pl-4 xl:px-0">
+      <View className="relative z-3 mx-auto flex w-full flex-col items-center gap-5 pb-10 pl-4 md:pl-4 lg:gap-20 lg:pt-0 lg:pb-20 xl:px-0 [@media(max-width:1300px)]:pl-4">
         <Swiper
           modules={[A11y]}
           slidesPerView="auto"
@@ -47,7 +47,7 @@ export function Resources({ data }: ResourcesProps) {
             return (
               <SwiperSlide
                 key={index}
-                className="!w-auto last:!pr-4 lg:last:!pr-0"
+                className="!w-auto last:!pr-4 xl:last:!pr-0 [@media(max-width:1300px)]:last:!pr-4"
               >
                 <div
                   className="group border-light-gray bg-ac-white fade-to-top flex h-[361px] w-[269px] cursor-pointer flex-col justify-between border p-6 lg:h-[300px] lg:w-[440px]"
@@ -97,6 +97,8 @@ export function Resources({ data }: ResourcesProps) {
               className={cn(
                 resources.length === 2 &&
                   "flex [@media(min-width:574px)]:hidden",
+                resources.length === 3 &&
+                  "flex [@media(min-width:1301px)]:hidden",
                 "text-ayala-blue border-ayala-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
               )}
             >
@@ -110,6 +112,8 @@ export function Resources({ data }: ResourcesProps) {
               className={cn(
                 resources.length === 2 &&
                   "flex [@media(min-width:574px)]:hidden",
+                resources.length === 3 &&
+                  "flex [@media(min-width:1301px)]:hidden",
                 "text-ayala-blue border-ayala-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
               )}
             >

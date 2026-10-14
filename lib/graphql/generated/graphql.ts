@@ -147,7 +147,8 @@ export type Enum_Page_Template =
 export type Enum_Resource_Type =
   | 'Document_Checklist'
   | 'Fact_Sheet'
-  | 'Service_Brochure';
+  | 'Service_Brochure'
+  | 'Solution_Brochure';
 
 export type JobApplicationInput = {
   completeName?: string | null | undefined;

@@ -3,12 +3,14 @@
 import { LenisContext } from "@/contexts/lenis.context";
 import type { LenisProviderProps } from "@/types/provider.types";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
 export function LenisProvider({ children }: LenisProviderProps) {
   const lenisRef = useRef<Lenis | null>(null);
   const [isInitialized, setIsInitialized] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -30,6 +32,11 @@ export function LenisProvider({ children }: LenisProviderProps) {
       lenis.destroy();
     };
   }, []);
+
+  useEffect(() => {
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+  }, [pathname]);
+
   return (
     <LenisContext.Provider
       value={{ lenis: isInitialized ? lenisRef.current : null }}

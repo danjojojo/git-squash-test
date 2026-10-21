@@ -32,10 +32,18 @@ export function Offices({ data }: OfficesProps) {
           flow="fade-to-top"
           stagger={0.2}
           delay={0.2}
-          className="relative z-3 flex h-full w-full flex-row flex-wrap items-center justify-center gap-5"
+          className="relative z-3 flex h-full w-full flex-row flex-wrap items-stretch justify-center gap-5"
         >
           {offices.map((office, index) => {
             if (!office) return null;
+
+            const contactNumbers = office.contactNumber
+              ? office.contactNumber
+                  .split(",")
+                  .map((c) => c.trim())
+                  .filter(Boolean)
+              : null;
+
             return (
               <div
                 key={index}
@@ -54,7 +62,13 @@ export function Offices({ data }: OfficesProps) {
                 <p className="universal-body-s text-charcoal-gray">
                   {office.location}
                 </p>
-                <CopyPhoneButton phoneNumber={office.contactNumber} />
+                {contactNumbers && (
+                  <div className="flex flex-col">
+                    {contactNumbers.map((number, idx) => (
+                      <CopyPhoneButton phoneNumber={number} key={idx} />
+                    ))}
+                  </div>
+                )}
               </div>
             );
           })}

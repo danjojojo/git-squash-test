@@ -34,9 +34,9 @@ export function LenisProvider({ children }: LenisProviderProps) {
   }, []);
 
   useEffect(() => {
-    lenisRef.current?.scrollTo(0, { immediate: true });
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
   }, [pathname]);
-  
+
   return (
     <LenisContext.Provider
       value={{ lenis: isInitialized ? lenisRef.current : null }}

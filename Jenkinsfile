@@ -53,6 +53,9 @@ def ENVIRONMENTS = [
         // script finds its ticket by label, so renaming this would
         // orphan the existing open DEVOPS ticket and open a duplicate.
         jiraLabel:      'trivy-aclogistics-web',
+        // Downstream QA suite, run as a stage of this build. '' = no suite
+        // for that environment, so the Site testing stage skips.
+        qaJob:          'aclogistics-web-dev-qa',
         gateOnCritical: 'off',
         gateOnHigh:     'off',
     ],
@@ -67,6 +70,7 @@ def ENVIRONMENTS = [
         taskDefFile:    '/tmp/new-task-def-web-staging.json',
         slackChannel:   'C0BL226P65V',
         jiraLabel:      'trivy-aclogistics-web-staging',
+        qaJob:          '',
         gateOnCritical: 'off',
         gateOnHigh:     'off',
     ],
@@ -81,10 +85,261 @@ def ENVIRONMENTS = [
         taskDefFile:    '/tmp/new-task-def-web-uat.json',
         slackChannel:   'C0BL226P65V',
         jiraLabel:      'trivy-aclogistics-web-uat',
+        qaJob:          '',
         gateOnCritical: 'on',
         gateOnHigh:     'off',
     ],
 ]
+
+// ============================================================
+//  SLACK — ported from the acen pipeline (Acen/acen/Jenkinsfile)
+//  2026-10-21, with a sixth checklist row for the QA suite, which
+//  runs here as a real stage rather than a fire-and-forget trigger.
+//  Helpers only — nothing calls them until the stages are rewired.
+// ============================================================
+// ============================================================
+//  SLACK NOTIFICATION HELPER
+//
+//  Posts the FIRST card to the channel and every later one as a
+//  reply in that card's thread, so a build is one conversation
+//  instead of five separate channel messages.
+//
+//  How it works: with a bot token, slackSend returns a response
+//  carrying a threadId of the form "<channelId>:<messageTs>".
+//  Passing that string back as `channel` posts into that thread.
+//
+//  broadcast: true would ALSO surface a reply at channel level.
+//  Nothing uses it now — the parent card is rewritten at each
+//  milestone (see slackParent) and already carries the outcome, so
+//  broadcasting would just duplicate what the channel shows. Kept
+//  because it is the right escape hatch for a one-off card that
+//  must interrupt, and costs nothing unused.
+//
+//  Two failure modes this deliberately guards against:
+//
+//  1. botUser is set explicitly rather than inherited from global
+//     Jenkins config. Threading requires a bot token; if a global
+//     change turned it off, slackSend would return null and every
+//     card would silently go back to being a separate message
+//     with nothing in the log to say why.
+//
+//  2. resp?.threadId, not resp.threadId. If the first post fails,
+//     there is no thread to reply to — the fallback to
+//     SLACK_CHANNEL keeps the remaining cards visible instead of
+//     sending them nowhere. A failed parent degrades to today's
+//     behaviour rather than to silence.
+//
+//  env is used rather than a Groovy variable because the value has
+//  to survive across stages and into the post{} blocks.
+// ============================================================
+def slackNotify(Map args) {
+    def target = env.SLACK_THREAD?.trim() ? env.SLACK_THREAD : env.SLACK_CHANNEL
+
+    def resp = slackSend(
+        channel:           target,
+        tokenCredentialId: env.SLACK_CRED,
+        botUser:           true,
+        attachments:       args.attachments,
+        replyBroadcast:    args.get('broadcast', false)
+    )
+
+    if (!env.SLACK_THREAD?.trim() && resp?.threadId) {
+        env.SLACK_THREAD = resp.threadId
+        // threadId is "<channelId>:<ts>" — keep both halves so the parent
+        // message can be rewritten in place later (see slackParent).
+        env.SLACK_CH = resp.channelId
+        env.SLACK_TS = resp.ts
+        echo "Slack thread started: ${env.SLACK_THREAD}"
+    }
+
+    return resp
+}
+
+// ============================================================
+//  PARENT CARD — ONE MESSAGE THAT TRACKS THE BUILD
+//
+//  The channel sees a single message that is REWRITTEN as the
+//  build progresses: Building -> Scanned -> Pushed -> Deployed
+//  (or Failed). Passing `timestamp` to slackSend edits that
+//  message rather than posting a new one, which is how the Forge
+//  Deploy app's card changes from "deploying" to "Deploy Success".
+//
+//  This is why no card needs replyBroadcast any more: the parent
+//  IS the outcome and is always current. A build that dies at the
+//  security gate shows "Failed" in the channel rather than a
+//  "Build Started" card that has been wrong for an hour.
+//
+//  Trade-off accepted: the earlier text is gone, because this is a
+//  real edit (Slack marks it "edited"). The per-stage history
+//  lives in the thread, each reply with its own timestamp.
+// ============================================================
+//  The parent card has exactly FOUR titles. Everything else about
+//  the build's progress lives in the Status line, so the card reads
+//  as one thing advancing rather than as a series of different
+//  cards. Same shape the Forge Deploy app uses.
+//
+//    :rocket: Deploy Started      from checkout until the outcome
+//    :white_check_mark: Deploy Success
+//    :x: Deploy Failed
+//    :warning: Deploy Skipped     ECS service does not exist
+//
+//  "Deploy" is a slight overclaim for the first two minutes — the
+//  build has to pass Trivy before anything is deployed, and the gate
+//  can stop it. Accepted deliberately: it is what people care about,
+//  the Status line says what is actually happening, and the Skipped
+//  title covers the case where no deploy ever happens.
+//  NOTE: these are written inline at each call site rather than held
+//  in constants. A `def X = ...` at Jenkinsfile top level is a local
+//  in the script body, not a field, so the `def` methods below cannot
+//  see it — referencing one throws "No such property" at runtime.
+
+// ------------------------------------------------------------
+//  PIPELINE CHECKLIST
+//
+//  The six stages worth reporting, in execution order. Declared
+//  inside the methods rather than as a script-level `def`: a
+//  top-level def is a local in the script body, not a field, so a
+//  `def` method cannot see it.
+//
+//  State per stage lives in env as ST_<NAME>, because env is the
+//  only thing that survives across stages AND into post{}.
+//    (unset) ⬜ not reached     run 🔄 in progress
+//    done    ✅                 fail ❌              skip ⏭️
+//
+//  A stage left at `run` means the build died inside it. post{}
+//  converts whichever stage is still `run` into `fail`, so the
+//  failed stage identifies itself — more reliable than
+//  env.CURRENT_STAGE, which reads "Declarative: Post Actions"
+//  from inside a post block.
+// ------------------------------------------------------------
+//  IMPORTANT: no dynamic map or array subscripts anywhere below.
+//  The Jenkins Groovy sandbox rejects env[someVar] and map[someVar] —
+//  they compile to DefaultGroovyMethods.getAt(Object, String), which
+//  is not whitelisted, and the build dies with RejectedAccessException
+//  on the first card. Static access (env.ST_CHECKOUT) is fine. Hence
+//  five named variables and if/else chains rather than a keyed map.
+
+// One row: "<icon>  <label> — <detail>". `raw` is "state" or
+// "state|detail"; split with indexOf/substring rather than split()[n]
+// to keep clear of array subscripts too.
+def slackRow(String raw, String label) {
+    def value  = raw ?: ''
+    def bar    = value.indexOf('|')
+    def state  = bar >= 0 ? value.substring(0, bar) : value
+    def detail = bar >= 0 ? value.substring(bar + 1) : ''
+
+    def icon = ':white_large_square:'
+    if      (state == 'done') { icon = ':white_check_mark:' }
+    else if (state == 'run')  { icon = ':arrows_counterclockwise:' }
+    else if (state == 'fail') { icon = ':x:' }
+    else if (state == 'skip') { icon = ':track_next:' }
+
+    return icon + '  ' + label + (detail ? ' — ' + detail : '')
+}
+
+def slackChecklist() {
+    return [
+        slackRow(env.ST_CHECKOUT, 'Checkout'),
+        slackRow(env.ST_BUILD,    'Build Image'),
+        slackRow(env.ST_TRIVY,    'Trivy Scan'),
+        slackRow(env.ST_PUSH,     'Push to ECR'),
+        slackRow(env.ST_DEPLOY,   'Deploy to ECS'),
+        slackRow(env.ST_QA,       'Site testing')
+    ].join('\\n')
+}
+
+// Promote any earlier stage still marked 'run' to 'done'. Stages run
+// in order, so entering one means the ones before it finished — which
+// is why each stage only has to announce itself entering, rather than
+// needing a matching "done" call at an exit point that is awkward to
+// locate and easy to put in the wrong stage.
+def slackPromote(int index) {
+    if (index > 0 && (env.ST_CHECKOUT ?: '').startsWith('run')) { env.ST_CHECKOUT = 'done' }
+    if (index > 1 && (env.ST_BUILD    ?: '').startsWith('run')) { env.ST_BUILD    = 'done' }
+    if (index > 2 && (env.ST_TRIVY    ?: '').startsWith('run')) { env.ST_TRIVY    = 'done' }
+    if (index > 3 && (env.ST_PUSH     ?: '').startsWith('run')) { env.ST_PUSH     = 'done' }
+    if (index > 4 && (env.ST_DEPLOY   ?: '').startsWith('run')) { env.ST_DEPLOY   = 'done' }
+}
+
+// Record a stage's state and repaint the parent card.
+//   slackStage('Trivy Scan', 'run')
+//   slackStage('Trivy Scan', 'done', '6 CRITICAL / 338 HIGH')
+def slackStage(String name, String state, String detail = '') {
+    def value = detail ? state + '|' + detail : state
+
+    if (name == 'Checkout')           { if (state == 'run') { slackPromote(0) }; env.ST_CHECKOUT = value }
+    else if (name == 'Build Image')   { if (state == 'run') { slackPromote(1) }; env.ST_BUILD    = value }
+    else if (name == 'Trivy Scan')    { if (state == 'run') { slackPromote(2) }; env.ST_TRIVY    = value }
+    else if (name == 'Push to ECR')   { if (state == 'run') { slackPromote(3) }; env.ST_PUSH     = value }
+    else if (name == 'Deploy to ECS') { if (state == 'run') { slackPromote(4) }; env.ST_DEPLOY   = value }
+    else if (name == 'Site testing')  { if (state == 'run') { slackPromote(5) }; env.ST_QA       = value }
+    else { echo "slackStage: unknown stage '${name}' — ignored" }
+
+    // Before the verdict the title is "Deploy Started"; after it, only the
+    // checklist rows may change.
+    if (env.PARENT_TITLE?.trim() && env.PARENT_TITLE != ':rocket: Deploy Started') {
+        slackParent(env.PARENT_COLOR, env.PARENT_TITLE, env.PARENT_STATUS ?: '')
+    } else {
+        slackParent('#439FE0', ':rocket: Deploy Started', '')
+    }
+}
+
+// Whichever stage entered and never left is where the build died.
+def slackMarkFailedStage(String detail) {
+    def v = detail ? 'fail|' + detail : 'fail'
+    if      ((env.ST_CHECKOUT ?: '').startsWith('run')) { env.ST_CHECKOUT = v }
+    else if ((env.ST_BUILD    ?: '').startsWith('run')) { env.ST_BUILD    = v }
+    else if ((env.ST_TRIVY    ?: '').startsWith('run')) { env.ST_TRIVY    = v }
+    else if ((env.ST_PUSH     ?: '').startsWith('run')) { env.ST_PUSH     = v }
+    else if ((env.ST_DEPLOY   ?: '').startsWith('run')) { env.ST_DEPLOY   = v }
+    else if ((env.ST_QA       ?: '').startsWith('run')) { env.ST_QA       = v }
+}
+
+def slackParentCard(String color, String title, String status) {
+    // Commit metadata is captured in Prepare, one stage after the card
+    // is first posted — so these are blank on the very first render and
+    // fill in from the next update onward.
+    return """[{
+        "color": "${color}",
+        "title": "${title} — aclogistics-web (${env.ENV_LABEL})",
+        "fields": [
+            {"title": "Build", "value": "#${env.BUILD_NUMBER}", "short": true},
+            {"title": "Commit", "value": "`${env.SHORT_SHA ?: '…'}`", "short": true},
+            {"title": "Site", "value": "${env.SITE_URL}", "short": false},
+            {"title": "Author", "value": "${env.GIT_AUTHOR ?: '…'}", "short": true},
+            {"title": "Duration", "value": "${currentBuild.durationString.replace(' and counting', '')}", "short": true},
+            {"title": "Pipeline", "value": "${slackChecklist()}", "short": false}${status ? """,
+            {"title": "Status", "value": "${status}", "short": false}""" : ''}
+        ],
+        "footer": "Jenkins CI | aclogistics-web (${env.ENV_LABEL}) | <${env.BUILD_URL}|View Build>",
+        "ts": ${System.currentTimeMillis() / 1000L}
+    }]"""
+}
+
+def slackParent(String color, String title, String status) {
+    // Remembered so a later slackStage() repaint cannot drag the card back to
+    // "Deploy Started": the QA stage runs AFTER the deploy verdict, and its
+    // row updates must leave the terminal title alone.
+    env.PARENT_COLOR  = color
+    env.PARENT_TITLE  = title
+    env.PARENT_STATUS = status
+
+    // No parent to edit — the first post failed, or this ran before
+    // Checkout. Skip quietly rather than throwing; the thread cards
+    // still carry the detail.
+    if (!env.SLACK_TS?.trim() || !env.SLACK_CH?.trim()) {
+        echo "Slack parent not available — skipping update (${title})"
+        return
+    }
+
+    slackSend(
+        channel:           env.SLACK_CH,
+        timestamp:         env.SLACK_TS,
+        tokenCredentialId: env.SLACK_CRED,
+        botUser:           true,
+        attachments:       slackParentCard(color, title, status)
+    )
+}
 
 pipeline {
     agent any
@@ -123,6 +378,8 @@ pipeline {
         TASK_DEF_FILE  = "${ENVIRONMENTS[params.ENVIRONMENT].taskDefFile}"
         // ─── Slack ─────────────────────────────────────
         SLACK_CHANNEL  = "${ENVIRONMENTS[params.ENVIRONMENT].slackChannel}"
+        // ─── Downstream QA (empty = skip) ──────────────
+        QA_JOB         = "${ENVIRONMENTS[params.ENVIRONMENT].qaJob}"
         // Shared across all projects using the "Jenkins CI" Slack app.
         // Only the channel above is project-specific.
         SLACK_CRED     = 'slack-jenkins-ci-token'
@@ -162,23 +419,24 @@ pipeline {
         // ══════════════════════════════════════════════════
         stage('Checkout') {
             steps {
-                script { env.CURRENT_STAGE = env.STAGE_NAME }
-                slackSend(
-                    channel: "${SLACK_CHANNEL}",
-                    tokenCredentialId: "${SLACK_CRED}",
-                    attachments: """[{
-                        "color": "#439FE0",
-                        "title": ":building_construction: Build Started",
-                        "fields": [
-                            {"title": "Environment", "value": "${ENV_LABEL}", "short": true},
-                            {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
-                            {"title": "Site", "value": "${SITE_URL}", "short": false},
-                            {"title": "Triggered by", "value": "${currentBuild.getBuildCauses()[0]?.shortDescription ?: 'Unknown'}", "short": false}
-                        ],
-                        "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL})",
-                        "ts": ${System.currentTimeMillis() / 1000L}
-                    }]"""
+                script {
+                    env.CURRENT_STAGE = env.STAGE_NAME
+                    // Captured once so every later rewrite of the parent card
+                    // can repeat it — getBuildCauses() is not available from
+                    // the helper's scope.
+                    env.BUILD_TRIGGER = currentBuild.getBuildCauses()[0]?.shortDescription ?: 'Unknown'
+                }
+                // This first card becomes the PARENT. Every later notification
+                // is a reply in its thread, and the card itself is rewritten at
+                // each milestone — so the channel shows one always-current line.
+                slackNotify(
+                    attachments: slackParentCard(
+                        '#439FE0',
+                        ':rocket: Deploy Started',
+                        ''
+                    )
                 )
+                script { slackStage('Checkout', 'run') }
                 git branch: "${GIT_BRANCH}",
                     credentialsId: 'aclogistics-fe-github-deploy-key',
                     url: "${GIT_REPO}"
@@ -289,6 +547,7 @@ print('Fetched ' + str(len(lines)) + ' parameters from SSM')
             steps {
                 script {
                     env.CURRENT_STAGE = env.STAGE_NAME
+                    slackStage('Build Image', 'run')
                     def buildStart = System.currentTimeMillis()
                     sh """
                         docker build \
@@ -317,6 +576,7 @@ print('Fetched ' + str(len(lines)) + ' parameters from SSM')
             steps {
                 script {
                     env.CURRENT_STAGE = env.STAGE_NAME
+                    slackStage('Trivy Scan', 'run')
                     withCredentials([string(credentialsId: 'jira-api-token', variable: 'JIRA_TOKEN')]) {
                         sh """
                             trivy image \
@@ -603,10 +863,10 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                             env.TRIVY_HIGH     = parts[1]
                             echo "Trivy: ${env.TRIVY_CRITICAL} CRITICAL, ${env.TRIVY_HIGH} HIGH"
 
+                            slackStage('Trivy Scan', 'done', "${env.TRIVY_CRITICAL} CRITICAL / ${env.TRIVY_HIGH} HIGH")
+
                             def attachment = readFile('trivy-slack.txt').trim()
-                            slackSend(
-                                channel: "${SLACK_CHANNEL}",
-                                tokenCredentialId: "${SLACK_CRED}",
+                            slackNotify(
                                 attachments: attachment
                             )
                         }
@@ -657,9 +917,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                     }
                     env.GATE_REASON = reasons.join(' + ')
 
-                    slackSend(
-                        channel: "${SLACK_CHANNEL}",
-                        tokenCredentialId: "${SLACK_CRED}",
+                    slackNotify(
                         attachments: """[{
                             "color": "danger",
                             "title": ":no_entry: Security Gate — Approval Required",
@@ -704,9 +962,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                         def why = timedOut
                             ? "No response within ${TRIVY_GATE_TIMEOUT_MIN} minutes — auto-aborted."
                             : "Aborted at the security gate by the reviewer."
-                        slackSend(
-                            channel: "${SLACK_CHANNEL}",
-                            tokenCredentialId: "${SLACK_CRED}",
+                        slackNotify(
                             attachments: """[{
                                 "color": "danger",
                                 "title": ":octagonal_sign: Security Gate — Build Stopped",
@@ -723,9 +979,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                         error("Security gate: ${why} (${env.GATE_REASON})")
                     }
 
-                    slackSend(
-                        channel: "${SLACK_CHANNEL}",
-                        tokenCredentialId: "${SLACK_CRED}",
+                    slackNotify(
                         attachments: """[{
                             "color": "warning",
                             "title": ":unlock: Security Gate — Override Approved",
@@ -749,9 +1003,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
         stage('Image Report') {
             steps {
                 script { env.CURRENT_STAGE = env.STAGE_NAME }
-                slackSend(
-                    channel: "${SLACK_CHANNEL}",
-                    tokenCredentialId: "${SLACK_CRED}",
+                slackNotify(
                     attachments: """[{
                         "color": "#439FE0",
                         "title": ":hammer_and_wrench: Image Built",
@@ -775,6 +1027,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
             steps {
                 script {
                     env.CURRENT_STAGE = env.STAGE_NAME
+                    slackStage('Push to ECR', 'run')
                     sh """
                         docker tag  ${IMAGE_NAME}:${env.IMAGE_TAG} ${env.FULL_IMAGE}
                         docker push ${env.FULL_IMAGE}
@@ -794,9 +1047,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                         """,
                         returnStdout: true
                     ).trim()
-                    slackSend(
-                        channel: "${SLACK_CHANNEL}",
-                        tokenCredentialId: "${SLACK_CRED}",
+                    slackNotify(
                         attachments: """[{
                             "color": "#439FE0",
                             "title": ":package: Pushed to ECR",
@@ -840,9 +1091,13 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                     // reported a fully green build having deployed nothing.
                     // Say so loudly instead.
                     echo "ECS service ${ECS_SERVICE} not found — skipping deploy."
-                    slackSend(
-                        channel: "${SLACK_CHANNEL}",
-                        tokenCredentialId: "${SLACK_CRED}",
+                    slackStage('Deploy to ECS', 'skip', 'service does not exist')
+                    slackParent(
+                        'warning',
+                        ':warning: Deploy Skipped',
+                        "ECS service `${ECS_SERVICE}` does not exist. The image is in ECR but nothing was deployed."
+                    )
+                    slackNotify(
                         attachments: """[{
                             "color": "warning",
                             "title": ":warning: Deploy Skipped — ECS Service Not Found",
@@ -863,6 +1118,8 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
             steps {
                 script {
                     env.CURRENT_STAGE = env.STAGE_NAME
+                    // ── Capture the task definition running BEFORE we touch anything
+                    slackStage('Deploy to ECS', 'run')
                     // ── Capture the task definition running BEFORE we touch anything
                     env.OLD_TASK_DEF = sh(
                         script: """
@@ -986,9 +1243,18 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                     }
                     echo "ECS verify — wait=${waitResult} replaced=${replaced} live=${liveRev} running=${runningCount}/${desiredCount}"
 
-                    slackSend(
-                        channel: "${SLACK_CHANNEL}",
-                        tokenCredentialId: "${SLACK_CRED}",
+                    // The stage already decided good/warning; translate that into
+                    // the parent's terminal titles rather than inventing a third.
+                    slackStage('Deploy to ECS',
+                               color == 'good' ? 'done' : 'fail',
+                               color == 'good' ? "${ECS_SERVICE}:${newRev}" : "stopped at revision ${liveRev}")
+                    slackParent(
+                        color,
+                        color == 'good' ? ':white_check_mark: Deploy Success' : ':x: Deploy Failed',
+                        verdict
+                    )
+
+                    slackNotify(
                         attachments: """[{
                             "color": "${color}",
                             "title": "${title}",
@@ -1014,25 +1280,22 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                     //    look. (Cf. the rev-13 rollback, where runningCount ==
                     //    desiredCount and HTTP 200 were true throughout.)
                     //
-                    //    wait:false — QA takes ~10 minutes and must never hold
-                    //    open, or turn red, a deploy that succeeded.
+                    //    QA used to run fire-and-forget (wait:false) to keep
+                    //    the deploy build short. It is now a real stage, so the
+                    //    result reaches the card's checklist — at the cost of
+                    //    holding an executor for the ~10 minute suite.
+                    //    propagate:false there keeps a failing suite from
+                    //    turning a successful deploy red.
                     if (replaced && stable) {
-                        echo "Deploy confirmed — triggering QA suite."
-                        build job: 'aclogistics-web-dev-qa',
-                              wait: false,
-                              parameters: [
-                                  string(name: 'ENVIRONMENT',    value: params.ENVIRONMENT),
-                                  string(name: 'SITE_URL',       value: env.SITE_URL),
-                                  string(name: 'UPSTREAM_BUILD', value: env.BUILD_NUMBER),
-                                  string(name: 'TASK_DEF_REV',   value: newRev)
-                              ]
+                        echo "Deploy confirmed — QA runs as the next stage."
+                        env.QA_READY         = 'true'
+                        env.NEW_TASK_DEF_REV = newRev
                     } else {
                         // Never a silent skip: stage 8's own when{} guard once
                         // produced a fully green build that deployed nothing.
                         echo "QA SKIPPED — deploy not confirmed (replaced=${replaced}, stable=${stable})."
-                        slackSend(
-                            channel: "${SLACK_CHANNEL}",
-                            tokenCredentialId: "${SLACK_CRED}",
+                        slackStage('Site testing', 'skip', 'deploy not confirmed')
+                        slackNotify(
                             attachments: """[{
                                 "color": "warning",
                                 "title": ":warning: QA Skipped — Deploy Not Confirmed",
@@ -1052,7 +1315,61 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
             }
         }
         // ══════════════════════════════════════════════════
-        //  STAGE 9 — LOCAL CLEANUP
+        //  STAGE 9 — SITE TESTING                [SLACK 6/6]
+        //
+        //  Runs the QA suite as part of THIS build so its verdict lands on
+        //  the deploy card. Skipped entirely when the deploy did not confirm
+        //  rollover — testing the OLD running tasks would produce a green
+        //  report attributed to this build, which is worse than no report.
+        // ══════════════════════════════════════════════════
+        stage('Site testing') {
+            when { expression { env.QA_READY == 'true' && env.QA_JOB?.trim() } }
+            steps {
+                script {
+                    env.CURRENT_STAGE = env.STAGE_NAME
+                    slackStage('Site testing', 'run', 'suite running (~10 min)')
+
+                    // propagate:false — a failing suite must not turn a
+                    // successful DEPLOY red. The checklist row carries the
+                    // verdict, and the QA job posts its own detail card.
+                    def qa = build job: env.QA_JOB,
+                                   wait: true,
+                                   propagate: false,
+                                   parameters: [
+                                       string(name: 'ENVIRONMENT',    value: params.ENVIRONMENT),
+                                       string(name: 'SITE_URL',       value: env.SITE_URL),
+                                       string(name: 'UPSTREAM_BUILD', value: env.BUILD_NUMBER),
+                                       string(name: 'TASK_DEF_REV',   value: env.NEW_TASK_DEF_REV)
+                                   ]
+
+                    def qaResult = qa.result ?: 'UNKNOWN'
+                    def qaPassed = (qaResult == 'SUCCESS')
+                    def qaLink   = "<${qa.absoluteUrl}|QA #${qa.number}>"
+                    echo "QA suite finished: ${qaResult} (build #${qa.number})"
+
+                    slackStage('Site testing',
+                               qaPassed ? 'done' : 'fail',
+                               qaPassed ? "passed — QA #${qa.number}"
+                                        : "${qaResult} — QA #${qa.number}")
+
+                    slackNotify(
+                        attachments: """[{
+                            "color": "${qaPassed ? 'good' : 'danger'}",
+                            "title": "${qaPassed ? ':white_check_mark: Site Testing Passed' : ':x: Site Testing Failed'}",
+                            "fields": [
+                                {"title": "Suite", "value": "${env.QA_JOB}", "short": true},
+                                {"title": "Result", "value": "${qaResult}", "short": true},
+                                {"title": "Site", "value": "${SITE_URL}", "short": false}
+                            ],
+                            "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL}) | ${qaLink}",
+                            "ts": ${System.currentTimeMillis() / 1000L}
+                        }]"""
+                    )
+                }
+            }
+        }
+        // ══════════════════════════════════════════════════
+        //  STAGE 10 — LOCAL CLEANUP
         // ══════════════════════════════════════════════════
         stage('Local Cleanup') {
             steps {
@@ -1076,14 +1393,25 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
         }
         failure {
             script {
+                // The parent card is rewritten either way. Whichever stage
+                // never reported 'done' is where it died — more reliable than
+                // env.CURRENT_STAGE, which reads "Declarative: Post Actions"
+                // from inside a post block.
+                slackMarkFailedStage(env.GATE_ABORTED == 'true' ? 'stopped at security gate' : '')
+                slackParent(
+                    'danger',
+                    ':x: Deploy Failed',
+                    env.GATE_ABORTED == 'true'
+                        ? "Stopped by the security gate. Nothing was pushed or deployed."
+                        : "Failed at *${env.CURRENT_STAGE ?: 'Unknown'}*. ECS unaffected."
+                )
+
                 // The Security Gate already posted its own explanatory card —
                 // don't double-notify for the same stop.
                 if (env.GATE_ABORTED == 'true') {
                     echo "Build stopped at the security gate; failure card suppressed."
                 } else {
-                    slackSend(
-                        channel: "${SLACK_CHANNEL}",
-                        tokenCredentialId: "${SLACK_CRED}",
+                    slackNotify(
                         attachments: """[{
                             "color": "danger",
                             "title": ":x: Build Failed",

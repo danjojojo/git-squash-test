@@ -1339,7 +1339,10 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                        string(name: 'ENVIRONMENT',    value: params.ENVIRONMENT),
                                        string(name: 'SITE_URL',       value: env.SITE_URL),
                                        string(name: 'UPSTREAM_BUILD', value: env.BUILD_NUMBER),
-                                       string(name: 'TASK_DEF_REV',   value: env.NEW_TASK_DEF_REV)
+                                       string(name: 'TASK_DEF_REV',   value: env.NEW_TASK_DEF_REV),
+                                       // the QA job posts its own start and
+                                       // result cards into THIS build's thread
+                                       string(name: 'SLACK_THREAD',   value: env.SLACK_THREAD ?: '')
                                    ]
 
                     def qaResult = qa.result ?: 'UNKNOWN'
@@ -1352,19 +1355,10 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                qaPassed ? "passed — QA #${qa.number}"
                                         : "${qaResult} — QA #${qa.number}")
 
-                    slackNotify(
-                        attachments: """[{
-                            "color": "${qaPassed ? 'good' : 'danger'}",
-                            "title": "${qaPassed ? ':white_check_mark: Site Testing Passed' : ':x: Site Testing Failed'}",
-                            "fields": [
-                                {"title": "Suite", "value": "${env.QA_JOB}", "short": true},
-                                {"title": "Result", "value": "${qaResult}", "short": true},
-                                {"title": "Site", "value": "${SITE_URL}", "short": false}
-                            ],
-                            "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL}) | ${qaLink}",
-                            "ts": ${System.currentTimeMillis() / 1000L}
-                        }]"""
-                    )
+                    // No result card here: the QA job posts its own, with the
+                    // counts and report links this build does not have, into
+                    // this same thread. Only the checklist row is ours.
+                    echo "QA detail card posted by ${env.QA_JOB} — ${qaLink}"
                 }
             }
         }

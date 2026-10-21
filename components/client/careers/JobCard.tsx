@@ -43,12 +43,11 @@ export function JobCard({ job, href, className }: JobCardProps) {
           </div>
         </div>
 
-        {/* Learn more */}
         <Link
           href={href}
           className="universal-button-s text-ayala-blue flex shrink-0 items-center gap-1 self-end md:self-auto"
         >
-          Learn More
+          View Role
           <ArrowRightIcon weight="thin" className="size-6" />
         </Link>
       </div>

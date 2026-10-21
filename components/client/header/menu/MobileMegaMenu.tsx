@@ -28,7 +28,7 @@ export function MobileMegaMenu() {
           <Link
             href={mobileHeader.menu.url}
             onClick={closeMobileHeader}
-            className="bg-ac-white group focus-visible:ring-ayala-blue flex items-center justify-between gap-4 p-4 transition-colors duration-150 outline-none hover:bg-[#f5f7ff] focus-visible:ring-2 focus-visible:ring-inset"
+            className="bg-ac-white group focus-visible:ring-ayala-blue flex items-center justify-between gap-4 p-4 pr-[28px] transition-colors duration-150 outline-none hover:bg-[#f5f7ff] focus-visible:ring-2 focus-visible:ring-inset"
           >
             <span className="desktop-heading-xxs text-deep-blue min-w-0 flex-1">
               {mobileHeader.menu?.title}

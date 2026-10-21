@@ -20,12 +20,16 @@ export function Accreditation({ data }: AccreditationProps) {
         className="relative z-3 flex w-full flex-col items-center justify-center gap-6 lg:max-w-[690px] xl:max-w-[900px]"
       >
         <Overline text={text?.overline} className="fade-to-top" />
-        <h2 className="lg:desktop-heading-m mobile-heading-m fade-to-top w-full text-center">
-          {text?.title}
-        </h2>
-        <p className="fade-to-top lg:desktop-label-s mobile-label-s w-full max-w-[554px] text-center">
-          {text?.subtitle}
-        </p>
+        {text?.title && (
+          <h2 className="lg:desktop-heading-m mobile-heading-m fade-to-top text-ac-white w-full text-center">
+            {text.title}
+          </h2>
+        )}
+        {text?.subtitle && (
+          <p className="fade-to-top lg:desktop-label-s mobile-label-s text-ac-white w-full max-w-[554px] text-center">
+            {text.subtitle}
+          </p>
+        )}
       </GSAPFade>
       {certifications && certifications.length > 0 && (
         <GSAPFade

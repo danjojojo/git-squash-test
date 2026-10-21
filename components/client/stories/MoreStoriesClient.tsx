@@ -2,14 +2,17 @@
 
 import { StoryCard } from "./StoryCard";
 import { CTA } from "@/components/shared/CTA";
+import { getCtaHref } from "@/lib/route.util";
 import { View } from "@/components/layout/View";
 import { useGlobal } from "@/contexts/global.context";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
-import type { MoreStoriesClientProps } from "@/types/stories/more-stories.types";
 import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
+import type { MoreStoriesClientProps } from "@/types/stories/more-stories.types";
 
 export function MoreStoriesClient({
+  text,
+  cta,
   stories,
   openLinkInNewTab,
 }: MoreStoriesClientProps) {
@@ -19,15 +22,18 @@ export function MoreStoriesClient({
       <LeftCurvedLine variant="dark" />
       <GSAPFade flow="fade-to-top">
         <div className="fade-to-top relative z-3 flex flex-col items-center justify-center gap-6 lg:max-w-[690px] xl:max-w-[900px]">
-          <Overline text="Stories" variant="dark" />
+          <Overline text={text?.overline ?? "Stories"} variant="dark" />
           <h1 className="text-deep-blue lg:desktop-heading-m mobile-heading-m">
-            Insights & Updates
+            {text?.title ?? "Insights & Updates"}
           </h1>
           <CTA
             as="link"
             type="Page"
-            href={`/${siteSettings?.storiesRoute?.slug}`}
-            label="View All Stories"
+            href={
+              cta ? getCtaHref(cta) : `/${siteSettings?.storiesRoute?.slug}`
+            }
+            label={cta?.label ?? "View All Stories"}
+            newTab={cta?.link.newTab}
             variant="primary"
             className="w-fit"
           />

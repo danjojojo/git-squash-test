@@ -13,4 +13,6 @@ export type Stories = Exclude<
 export interface MoreStoriesClientProps {
   stories: Stories;
   openLinkInNewTab: boolean;
+  text: MoreStoriesFragmentFragment["text"];
+  cta: MoreStoriesFragmentFragment["cta"];
 }

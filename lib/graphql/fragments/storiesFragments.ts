@@ -1,5 +1,7 @@
 import { gql } from "graphql-tag";
 import { STORY_FRAGMENT } from "./collectionFragments";
+import { OVERLINE_TITLE_FRAGMENT } from "./textFragments";
+import { CTA_FRAGMENT } from "./globalFragments";
 
 export const FEATURED_STORY_FRAGMENT = gql`
   fragment FeaturedStoryFragment on ComponentStoriesFeaturedStory {
@@ -30,6 +32,14 @@ export const MORE_STORIES_FRAGMENT = gql`
       ...StoryFragment
     }
     openLinkInNewTab
+    text {
+      ...OverlineTitleFragment
+    }
+    cta {
+      ...CTAFragment
+    }
   }
   ${STORY_FRAGMENT}
+  ${OVERLINE_TITLE_FRAGMENT}
+  ${CTA_FRAGMENT}
 `;

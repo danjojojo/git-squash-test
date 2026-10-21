@@ -1,11 +1,14 @@
 import { getStoriesListing } from "@/services/stories.service";
 import { MoreStoriesClient } from "@/components/client/stories/MoreStoriesClient";
-import type { MoreStoriesProps, Stories } from "@/types/stories/more-stories.types";
+import type {
+  MoreStoriesProps,
+  Stories,
+} from "@/types/stories/more-stories.types";
 
 export async function MoreStories({ data, slug }: MoreStoriesProps) {
   if (!data) return null;
 
-  const { openLinkInNewTab } = data;
+  const { openLinkInNewTab, text, cta } = data;
   const pullType = data?.pullType;
 
   let stories: Stories;
@@ -25,6 +28,8 @@ export async function MoreStories({ data, slug }: MoreStoriesProps) {
   return (
     <section className="bg-ac-white w-full overflow-hidden">
       <MoreStoriesClient
+        text={text}
+        cta={cta}
         stories={stories}
         openLinkInNewTab={openLinkInNewTab}
       />

@@ -31,6 +31,7 @@ export interface MapButtonsProps {
   isAtDefaultZoom: boolean;
   isAtMaxZoom: boolean;
   isAtMinZoom: boolean;
+  triggerOnMount?: boolean;
 }
 
 export interface MapCoordinates {

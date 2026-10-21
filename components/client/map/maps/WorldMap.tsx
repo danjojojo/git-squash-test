@@ -48,6 +48,7 @@ function MapContent() {
           isAtDefaultZoom={scale === 1}
           isAtMaxZoom={scale === 5}
           isAtMinZoom={scale === 1}
+          triggerOnMount
         />
       </div>
       <div className="flex justify-center">

@@ -11,6 +11,7 @@ export function MapButtons({
   isAtDefaultZoom,
   isAtMaxZoom,
   isAtMinZoom,
+  triggerOnMount = false,
 }: MapButtonsProps) {
   const button = {
     className:
@@ -22,7 +23,7 @@ export function MapButtons({
   };
 
   return (
-    <GSAPFade flow="fade-to-top" stagger={0.1}>
+    <GSAPFade flow="fade-to-top" stagger={0.1} triggerOnMount={triggerOnMount}>
       <div className="mr-4 flex flex-col gap-2 md:mr-0 lg:mr-0 lg:gap-4">
         <button
           className={cn(button.className, isAtDefaultZoom && button.disabled)}

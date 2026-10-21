@@ -45,7 +45,7 @@ export function ImageTextFeaturedImage({ data }: ImageTextSectionProps) {
           )}
         >
           <Image
-            src={resolveMediaFormatUrl(featuredImage, 'medium')}
+            src={resolveMediaFormatUrl(featuredImage, "medium")}
             alt={featuredImage.alternativeText ?? ""}
             fill
             className={cn(imagePadding, "fade-to-top object-cover")}
@@ -74,7 +74,7 @@ export function ImageTextFeaturedImage({ data }: ImageTextSectionProps) {
                 </h2>
               )}
               {text.subtitle && (
-                <p className="mobile-label-s lg:desktop-label-s text-charcoal-gray fade-to-top">
+                <p className="mobile-label-s lg:desktop-label-s text-charcoal-gray fade-to-top whitespace-pre-line">
                   {text.subtitle}
                 </p>
               )}

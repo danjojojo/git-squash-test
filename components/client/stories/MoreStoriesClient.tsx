@@ -29,8 +29,11 @@ export function MoreStoriesClient({
           <CTA
             as="link"
             type="Page"
-            href={getCtaHref(cta) ?? `/${siteSettings?.storiesRoute?.slug}`}
+            href={
+              cta ? getCtaHref(cta) : `/${siteSettings?.storiesRoute?.slug}`
+            }
             label={cta?.label ?? "View All Stories"}
+            newTab={cta?.link.newTab}
             variant="primary"
             className="w-fit"
           />

@@ -94,7 +94,7 @@ type Documents = {
     "\n  fragment ReelFragment on ComponentSocialsReel {\n    url\n    title\n  }\n": typeof types.ReelFragmentFragmentDoc,
     "\n  fragment FeaturedStoryFragment on ComponentStoriesFeaturedStory {\n    story {\n      ...StoryFragment\n    }\n    newTab\n  }\n  \n": typeof types.FeaturedStoryFragmentFragmentDoc,
     "\n  fragment StoriesListingFragment on ComponentStoriesStoriesListing {\n    __typename\n    featuredStory {\n      ...FeaturedStoryFragment\n    }\n    openLinkInNewTab\n  }\n  \n": typeof types.StoriesListingFragmentFragmentDoc,
-    "\n  fragment MoreStoriesFragment on ComponentStoriesMoreStories {\n    __typename\n    pullType\n    stories(pagination: { limit: 3 }) {\n      ...StoryFragment\n    }\n    openLinkInNewTab\n  }\n  \n": typeof types.MoreStoriesFragmentFragmentDoc,
+    "\n  fragment MoreStoriesFragment on ComponentStoriesMoreStories {\n    __typename\n    pullType\n    stories(pagination: { limit: 3 }) {\n      ...StoryFragment\n    }\n    openLinkInNewTab\n    text {\n      ...OverlineTitleFragment\n    }\n    cta {\n      ...CTAFragment\n    }\n  }\n  \n  \n  \n": typeof types.MoreStoriesFragmentFragmentDoc,
     "\n  fragment OptionalOverlineTitleSubtitleFragment on ComponentTextOptionalOverlineTitleSubtitle {\n    addOverline\n    overline\n    title\n    subtitle\n  }\n": typeof types.OptionalOverlineTitleSubtitleFragmentFragmentDoc,
     "\n  fragment OverlineTitleFragment on ComponentTextOverlineTitle {\n    overline\n    title\n  }\n": typeof types.OverlineTitleFragmentFragmentDoc,
     "\n  fragment OverlineTitleSubtitleFragment on ComponentTextOverlineTitleSubtitle {\n    overline\n    title\n    subtitle\n  }\n": typeof types.OverlineTitleSubtitleFragmentFragmentDoc,
@@ -211,7 +211,7 @@ const documents: Documents = {
     "\n  fragment ReelFragment on ComponentSocialsReel {\n    url\n    title\n  }\n": types.ReelFragmentFragmentDoc,
     "\n  fragment FeaturedStoryFragment on ComponentStoriesFeaturedStory {\n    story {\n      ...StoryFragment\n    }\n    newTab\n  }\n  \n": types.FeaturedStoryFragmentFragmentDoc,
     "\n  fragment StoriesListingFragment on ComponentStoriesStoriesListing {\n    __typename\n    featuredStory {\n      ...FeaturedStoryFragment\n    }\n    openLinkInNewTab\n  }\n  \n": types.StoriesListingFragmentFragmentDoc,
-    "\n  fragment MoreStoriesFragment on ComponentStoriesMoreStories {\n    __typename\n    pullType\n    stories(pagination: { limit: 3 }) {\n      ...StoryFragment\n    }\n    openLinkInNewTab\n  }\n  \n": types.MoreStoriesFragmentFragmentDoc,
+    "\n  fragment MoreStoriesFragment on ComponentStoriesMoreStories {\n    __typename\n    pullType\n    stories(pagination: { limit: 3 }) {\n      ...StoryFragment\n    }\n    openLinkInNewTab\n    text {\n      ...OverlineTitleFragment\n    }\n    cta {\n      ...CTAFragment\n    }\n  }\n  \n  \n  \n": types.MoreStoriesFragmentFragmentDoc,
     "\n  fragment OptionalOverlineTitleSubtitleFragment on ComponentTextOptionalOverlineTitleSubtitle {\n    addOverline\n    overline\n    title\n    subtitle\n  }\n": types.OptionalOverlineTitleSubtitleFragmentFragmentDoc,
     "\n  fragment OverlineTitleFragment on ComponentTextOverlineTitle {\n    overline\n    title\n  }\n": types.OverlineTitleFragmentFragmentDoc,
     "\n  fragment OverlineTitleSubtitleFragment on ComponentTextOverlineTitleSubtitle {\n    overline\n    title\n    subtitle\n  }\n": types.OverlineTitleSubtitleFragmentFragmentDoc,
@@ -585,7 +585,7 @@ export function gql(source: "\n  fragment StoriesListingFragment on ComponentSto
 /**
  * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function gql(source: "\n  fragment MoreStoriesFragment on ComponentStoriesMoreStories {\n    __typename\n    pullType\n    stories(pagination: { limit: 3 }) {\n      ...StoryFragment\n    }\n    openLinkInNewTab\n  }\n  \n"): (typeof documents)["\n  fragment MoreStoriesFragment on ComponentStoriesMoreStories {\n    __typename\n    pullType\n    stories(pagination: { limit: 3 }) {\n      ...StoryFragment\n    }\n    openLinkInNewTab\n  }\n  \n"];
+export function gql(source: "\n  fragment MoreStoriesFragment on ComponentStoriesMoreStories {\n    __typename\n    pullType\n    stories(pagination: { limit: 3 }) {\n      ...StoryFragment\n    }\n    openLinkInNewTab\n    text {\n      ...OverlineTitleFragment\n    }\n    cta {\n      ...CTAFragment\n    }\n  }\n  \n  \n  \n"): (typeof documents)["\n  fragment MoreStoriesFragment on ComponentStoriesMoreStories {\n    __typename\n    pullType\n    stories(pagination: { limit: 3 }) {\n      ...StoryFragment\n    }\n    openLinkInNewTab\n    text {\n      ...OverlineTitleFragment\n    }\n    cta {\n      ...CTAFragment\n    }\n  }\n  \n  \n  \n"];
 /**
  * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

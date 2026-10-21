@@ -17,7 +17,7 @@ export function ImageTextFullImage({ data }: ImageTextSectionProps) {
       {/* Background image */}
       <div className="absolute inset-0">
         <Image
-          src={resolveMediaFormatUrl(featuredImage, 'large')}
+          src={resolveMediaFormatUrl(featuredImage, "large")}
           alt={featuredImage.alternativeText ?? ""}
           fill
           className="object-cover"
@@ -67,7 +67,7 @@ export function ImageTextFullImage({ data }: ImageTextSectionProps) {
                   </h2>
                 )}
                 {text.subtitle && (
-                  <p className="mobile-label-s lg:desktop-label-s text-ac-white fade-to-top">
+                  <p className="mobile-label-s lg:desktop-label-s text-ac-white fade-to-top whitespace-pre-line">
                     {text.subtitle}
                   </p>
                 )}

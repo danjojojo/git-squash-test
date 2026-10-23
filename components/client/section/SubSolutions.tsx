@@ -7,8 +7,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
 import { View } from "@/components/layout/View";
+import { CaretDownIcon } from "@phosphor-icons/react";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
@@ -21,7 +22,7 @@ export function SubSolutions({ data }: SubSolutionsProps) {
     <View className="relative mx-auto flex w-full flex-col-reverse lg:flex-row">
       <LeftCurvedLine variant="dark" />
       <Image
-        src={resolveMediaFormatUrl(featuredImage, 'large')}
+        src={resolveMediaFormatUrl(featuredImage, "large")}
         alt={featuredImage?.alternativeText || "Sub Solutions"}
         width={595}
         height={599}
@@ -53,10 +54,11 @@ export function SubSolutions({ data }: SubSolutionsProps) {
                 key={index}
                 className="border-b-light-gray border-b py-6 lg:py-8"
               >
-                <AccordionTrigger className="!no-underline">
+                <AccordionTrigger className="flex items-center justify-between !no-underline">
                   <span className="lg:!desktop-heading-xxs mobile-heading-xxs text-deep-blue fade-to-top cursor-pointer">
                     {solution?.title}
                   </span>
+                  <CaretDownIcon className="text-ayala-blue ml-auto h-auto w-[32px] transition-transform duration-300 group-aria-expanded/accordion-trigger:rotate-180" />
                 </AccordionTrigger>
                 <AccordionContent>
                   <span className="lg:desktop-label-s mobile-label-s text-charcoal-gray">

@@ -56,3 +56,10 @@ export const NUMBER_CAPTION_FRAGMENT = gql`
   }
   ${NUMBER_FRAGMENT}
 `;
+
+export const TITLE_WYSIWYG_FRAGMENT = gql`
+  fragment TitleWysiwygFragment on ComponentTextTitleWysiwyg {
+    title
+    wysiwyg
+  }
+`;

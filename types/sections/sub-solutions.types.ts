@@ -1,5 +1,12 @@
-import type { SubSolutionsFragmentFragment } from "@/lib/graphql/generated/graphql";
+import type {
+  SubSolutionsFragmentFragment,
+  SubSolutionsWysiwygFragmentFragment,
+} from "@/lib/graphql/generated/graphql";
 
 export interface SubSolutionsProps {
   data: SubSolutionsFragmentFragment;
+}
+
+export interface SubSolutionsWysiwygProps {
+  data: SubSolutionsWysiwygFragmentFragment;
 }

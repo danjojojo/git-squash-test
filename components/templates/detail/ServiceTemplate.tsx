@@ -13,6 +13,7 @@ import { CaseStudiesSection } from "@/components/server/sections/CaseStudiesSect
 import { SubSolutionsSection } from "@/components/server/sections/SubSolutionsSection";
 import { AccreditationSection } from "@/components/server/sections/AccreditationSection";
 import { RecirculationSection } from "@/components/server/sections/RecirculationSection";
+import { SubSolutionsWysiwygSection } from "@/components/server/sections/SubSolutionsWysiwygSection";
 import type { ServiceTemplateProps } from "@/types/pages/detail.types";
 
 export function ServiceTemplate({
@@ -79,6 +80,10 @@ export function ServiceTemplate({
                 return <MoreStories key={index} data={section} />;
               case "ComponentBlockStatistics":
                 return <StatisticsBlock key={index} data={section} />;
+              case "ComponentSectionSubSolutionsWysiwyg":
+                return (
+                  <SubSolutionsWysiwygSection key={index} data={section} />
+                );
               default:
                 return null;
             }

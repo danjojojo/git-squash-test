@@ -5,7 +5,7 @@ import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { BrandCard } from "@/components/client/brands/BrandCard";
 import type { BrandsProps } from "@/types/sections/brands.types";
-import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 
 export function Brands({ data }: BrandsProps) {
   const { text, brands } = data;
@@ -13,7 +13,7 @@ export function Brands({ data }: BrandsProps) {
   return (
     <section className="bg-ac-white relative w-full overflow-hidden">
       <View className="relative z-3 mx-auto flex flex-col items-center gap-10 px-4 py-16 lg:py-20">
-        <LeftCurvedLine variant="dark" />
+        <VerticalLine className="border-deep-blue" />
         <GSAPFade flow="fade-to-top">
           <div className="fade-to-top relative z-3 flex xl:max-w-[900px] lg:max-w-[690px] flex-col items-center gap-6 text-center">
             <Overline text={text?.overline} variant="dark" />

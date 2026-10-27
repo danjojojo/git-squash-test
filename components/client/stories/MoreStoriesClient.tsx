@@ -7,7 +7,7 @@ import { View } from "@/components/layout/View";
 import { useGlobal } from "@/contexts/global.context";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
-import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { MoreStoriesClientProps } from "@/types/stories/more-stories.types";
 
 export function MoreStoriesClient({
@@ -19,7 +19,7 @@ export function MoreStoriesClient({
   const { siteSettings } = useGlobal();
   return (
     <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-16 px-4 py-10 lg:px-10 lg:py-20">
-      <LeftCurvedLine variant="dark" />
+      <VerticalLine className="border-deep-blue" />
       <GSAPFade flow="fade-to-top">
         <div className="fade-to-top relative z-3 flex flex-col items-center justify-center gap-6 lg:max-w-[690px] xl:max-w-[900px]">
           <Overline text={text?.overline ?? "Stories"} variant="dark" />

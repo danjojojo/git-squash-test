@@ -5,7 +5,7 @@ import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
 import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
-import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { AccreditationProps } from "@/types/sections/accreditation.types";
 
 export function Accreditation({ data }: AccreditationProps) {
@@ -13,7 +13,7 @@ export function Accreditation({ data }: AccreditationProps) {
 
   return (
     <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-16 px-4 py-10 lg:px-0 lg:py-20">
-      <LeftCurvedLine />
+      <VerticalLine />
       <GSAPFade
         flow="fade-to-top"
         stagger={0.2}

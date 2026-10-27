@@ -14,7 +14,7 @@ import { ReelModal } from "@/components/client/reels/ReelModal";
 import { ReelSlide } from "@/components/client/reels/ReelSlide";
 import type { ReelsClientProps } from "@/types/sections/reels.types";
 import { PlatformTabs } from "@/components/client/reels/PlatformTabs";
-import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 
 export function Reels({ text, reels }: ReelsClientProps) {
   const {
@@ -36,7 +36,7 @@ export function Reels({ text, reels }: ReelsClientProps) {
     <>
       <section className="bg-ayala-blue relative w-full overflow-hidden">
         <View className="relative mx-auto flex w-full flex-col items-center justify-center gap-10 py-16 lg:gap-16 lg:py-24">
-          <LeftCurvedLine />
+          <VerticalLine />
           {/* Header */}
           <GSAPFade flow="fade-to-top">
             <div className="fade-to-top flex flex-col items-center gap-6 pr-4 lg:max-w-[690px] lg:px-0 xl:max-w-[900px]">

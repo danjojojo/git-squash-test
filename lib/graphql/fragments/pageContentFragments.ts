@@ -179,6 +179,9 @@ export const SERVICES_PAGE_CONTENT = gql`
     ... on ComponentSectionMap {
       ...MapFragment
     }
+    ... on ComponentSectionBenefits {
+      ...BenefitsFragment 
+    }
   }
   ${HERO.SECONDARY_HERO_FRAGMENT}
   ${BLOCK.STATISTICS_FRAGMENT}
@@ -188,6 +191,7 @@ export const SERVICES_PAGE_CONTENT = gql`
   ${SECTION.VIDEOS_FRAGMENT}
   ${SECTION.SERVICES_FRAGMENT}
   ${SECTION.MAP_FRAGMENT}
+  ${SECTION.BENEFITS_FRAGMENT}
 `;
 
 export const HOME_PAGE_CONTENT = gql`

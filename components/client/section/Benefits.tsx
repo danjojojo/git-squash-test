@@ -6,7 +6,7 @@ import { hasOrphanedCard } from "@/lib/math.util";
 import { BenefitCard } from "../benefits/BenefitCard";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
-import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { BenefitsProps } from "@/types/sections/benefits.types";
 
 export function Benefits({ data, cardOrientation }: BenefitsProps) {
@@ -17,7 +17,7 @@ export function Benefits({ data, cardOrientation }: BenefitsProps) {
   return (
     <section className="bg-ac-white relative w-full overflow-hidden">
       <View className="relative z-3 mx-auto flex flex-col items-center gap-10 px-4 py-16 lg:px-0 lg:py-20">
-        <LeftCurvedLine variant="dark" />
+        <VerticalLine className="border-deep-blue" />
         {text && (
           <GSAPFade flow="fade-to-top">
             <div className="fade-to-top relative z-3 flex flex-col items-center gap-6 text-center lg:max-w-[690px] xl:max-w-[900px]">

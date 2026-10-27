@@ -5,6 +5,7 @@ import { ImageTextBlock } from "@/components/server/blocks/ImageTextBlock";
 import { VideosSection } from "@/components/server/sections/VideosSection";
 import { StatisticsBlock } from "@/components/server/blocks/StatisticsBlock";
 import { ServicesSection } from "@/components/server/sections/ServicesSection";
+import { BenefitsSection } from "@/components/server/sections/BenefitsSection";
 import { ResourcesSection } from "@/components/server/sections/ResourcesSection";
 import { RedirectionSection } from "@/components/server/sections/RedirectionSection";
 import type { LandingPageDataProps } from "@/types/pages/landing.types";
@@ -49,6 +50,8 @@ export function ServicesTemplate({ data }: LandingPageDataProps) {
             return <ResourcesSection key={index} data={section} />;
           case "ComponentSectionMap":
             return <MapSection key={index} data={section} />;
+          case "ComponentSectionBenefits":
+            return <BenefitsSection key={index} data={section} />;
           default:
             return null;
         }

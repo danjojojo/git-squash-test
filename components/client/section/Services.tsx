@@ -9,6 +9,7 @@ import { Overline } from "@/components/shared/Overline";
 import { ServiceCard } from "@/components/client/services/ServiceCard";
 import { ZigzagLine, ZigzagMobileLine } from "@/lib/lines/zigzag-line.util";
 import type { ServicesProps } from "@/types/sections/services.types";
+import { hasOrphanedCard } from "@/lib/math.util";
 
 export function Services({ data, showOverline, bgVariant }: ServicesProps) {
   const { text, cta, services, openLinkInNewTab } = data;
@@ -59,8 +60,13 @@ export function Services({ data, showOverline, bgVariant }: ServicesProps) {
         delay={0.5}
         className="relative w-full"
       >
-        {services && (
-          <div className="relative z-3 flex w-full flex-row flex-wrap items-center justify-center gap-6 py-10 lg:py-0">
+        {services && services.length > 0 && (
+          <div
+            className={cn(
+              "relative z-3 mx-auto flex w-full flex-row flex-wrap items-center justify-center gap-6 py-10 lg:py-0",
+              hasOrphanedCard(services.length) && "lg:!max-w-[1280px]"
+            )}
+          >
             {services?.map((service, index) => (
               <ServiceCard
                 data={service}

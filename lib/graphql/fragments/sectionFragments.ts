@@ -172,7 +172,7 @@ export const LOGOS_FRAGMENT = gql`
     text {
       ...OverlineTitleFragment
     }
-    brands {
+    brands(pagination: { limit: 20 }) {
       logo {
         ...MediaFragment
       }

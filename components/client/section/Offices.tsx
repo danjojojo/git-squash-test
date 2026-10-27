@@ -1,4 +1,6 @@
+import { cn } from "@/lib/utils";
 import { View } from "@/components/layout/View";
+import { hasOrphanedCard } from "@/lib/math.util";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { VerticalLine } from "@/lib/lines/vertical-line-util";
@@ -32,7 +34,10 @@ export function Offices({ data }: OfficesProps) {
           flow="fade-to-top"
           stagger={0.2}
           delay={0.2}
-          className="relative z-3 flex h-full w-full flex-row flex-wrap items-stretch justify-center gap-5"
+          className={cn(
+            "relative z-3 flex h-full w-full flex-row flex-wrap items-stretch justify-center gap-5",
+            hasOrphanedCard(offices.length) && "lg:!max-w-[1280px]"
+          )}
         >
           {offices.map((office, index) => {
             if (!office) return null;

@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { View } from "@/components/layout/View";
+import { hasOrphanedCard } from "@/lib/math.util";
 import { BenefitCard } from "../benefits/BenefitCard";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
@@ -33,30 +34,39 @@ export function Benefits({ data, cardOrientation }: BenefitsProps) {
           </GSAPFade>
         )}
 
-        <GSAPFade flow="fade-to-top" stagger={0.2}>
-          <div className="relative z-3 flex w-full flex-wrap justify-center gap-5">
-            {cards.map((card, index) => {
-              if (!card?.text) return null;
-              return (
-                <div
-                  key={card.id ?? index}
-                  className={cn(
-                    cardOrientation === "portrait"
-                      ? "lg:w-[325px]"
-                      : "lg:w-[440px]",
-                    "border-light-gray bg-ac-white fade-to-top h-auto w-full border sm:w-[calc(50%-10px)]"
-                  )}
-                >
-                  <BenefitCard
-                    icon={card.icon}
-                    title={card.text.title}
-                    subtitle={card.text.subtitle}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </GSAPFade>
+        {cards && cards.length > 0 && (
+          <GSAPFade flow="fade-to-top" stagger={0.2}>
+            <div
+              className={cn(
+                "relative z-3 mx-auto flex w-full flex-wrap justify-center gap-5",
+                cardOrientation === "portrait" &&
+                  hasOrphanedCard(cards.length) &&
+                  "lg:!max-w-[1280px]"
+              )}
+            >
+              {cards.map((card, index) => {
+                if (!card?.text) return null;
+                return (
+                  <div
+                    key={card.id ?? index}
+                    className={cn(
+                      cardOrientation === "portrait"
+                        ? "lg:w-[325px]"
+                        : "lg:w-[440px]",
+                      "border-light-gray bg-ac-white fade-to-top h-auto w-full border sm:w-[calc(50%-10px)]"
+                    )}
+                  >
+                    <BenefitCard
+                      icon={card.icon}
+                      title={card.text.title}
+                      subtitle={card.text.subtitle}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </GSAPFade>
+        )}
       </View>
     </section>
   );

@@ -1,8 +1,10 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { CTA } from "@/components/shared/CTA";
 import { getCtaHref } from "@/lib/route.util";
 import { View } from "@/components/layout/View";
+import { hasOrphanedCard } from "@/lib/math.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { IndustryCard } from "../industries/IndustryCard";
@@ -38,7 +40,10 @@ export function Industries({ data }: IndustriesProps) {
           flow="fade-to-top"
           stagger={0.1}
           delay={0.3}
-          className="relative z-3 flex w-full flex-row flex-wrap items-center justify-center gap-6"
+          className={cn(
+            "relative z-3 flex w-full flex-row flex-wrap items-center justify-center gap-6",
+            hasOrphanedCard(industries.length) && "lg:!max-w-[1280px]" 
+          )}
         >
           {industries.map((industry, index) => {
             if (!industry) return null;

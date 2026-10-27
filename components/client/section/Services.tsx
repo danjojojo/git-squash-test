@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 import { CTA } from "@/components/shared/CTA";
 import { getCtaHref } from "@/lib/route.util";
 import { View } from "@/components/layout/View";
+import { hasOrphanedCard } from "@/lib/math.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { ServiceCard } from "@/components/client/services/ServiceCard";
 import { ZigzagLine, ZigzagMobileLine } from "@/lib/lines/zigzag-line.util";
 import type { ServicesProps } from "@/types/sections/services.types";
-import { hasOrphanedCard } from "@/lib/math.util";
 
 export function Services({ data, showOverline, bgVariant }: ServicesProps) {
   const { text, cta, services, openLinkInNewTab } = data;

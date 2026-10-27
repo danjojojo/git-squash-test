@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 import { CTA } from "@/components/shared/CTA";
 import { getCtaHref } from "@/lib/route.util";
 import { View } from "@/components/layout/View";
+import { hasOrphanedCard } from "@/lib/math.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { IndustryCard } from "../industries/IndustryCard";
 import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
 import type { IndustriesProps } from "@/types/sections/industries.types";
-import { hasOrphanedCard } from "@/lib/math.util";
 
 export function Industries({ data }: IndustriesProps) {
   const { text, cta, industries } = data;

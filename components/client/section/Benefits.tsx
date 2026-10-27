@@ -2,12 +2,12 @@
 
 import { cn } from "@/lib/utils";
 import { View } from "@/components/layout/View";
+import { hasOrphanedCard } from "@/lib/math.util";
 import { BenefitCard } from "../benefits/BenefitCard";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
 import type { BenefitsProps } from "@/types/sections/benefits.types";
-import { hasOrphanedCard } from "@/lib/math.util";
 
 export function Benefits({ data, cardOrientation }: BenefitsProps) {
   const { text, cards } = data;

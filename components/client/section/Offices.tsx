@@ -1,11 +1,11 @@
 import { cn } from "@/lib/utils";
 import { View } from "@/components/layout/View";
+import { hasOrphanedCard } from "@/lib/math.util";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import { CopyPhoneButton } from "@/components/client/contact-us/CopyPhoneButton";
 import type { OfficesProps } from "@/types/sections/offices.types";
-import { hasOrphanedCard } from "@/lib/math.util";
 
 export function Offices({ data }: OfficesProps) {
   const { text, offices } = data;

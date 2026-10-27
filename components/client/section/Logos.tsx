@@ -4,12 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { View } from "@/components/layout/View";
+import { hasOrphanedCard } from "@/lib/math.util";
 import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { LogosProps } from "@/types/sections/logos.types";
-import { hasOrphanedCard } from "@/lib/math.util";
 
 export function Logos({ data }: LogosProps) {
   const { text, brands } = data;

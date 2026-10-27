@@ -12,7 +12,7 @@ import { CaretDownIcon } from "@phosphor-icons/react";
 import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
-import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { SubSolutionsProps } from "@/types/sections/sub-solutions.types";
 
 export function SubSolutions({ data }: SubSolutionsProps) {
@@ -20,7 +20,7 @@ export function SubSolutions({ data }: SubSolutionsProps) {
 
   return (
     <View className="relative mx-auto flex w-full flex-col-reverse lg:flex-row">
-      <LeftCurvedLine variant="dark" />
+      <VerticalLine className="border-deep-blue" />
       <Image
         src={resolveMediaFormatUrl(featuredImage, "large")}
         alt={featuredImage?.alternativeText || "Sub Solutions"}

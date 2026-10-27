@@ -6,7 +6,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { useVideoCarousel } from "@/hooks/useVideoCarousel";
-import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";
+import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import type { VideoCarouselSectionProps } from "@/types/sections/videos.types";
 
@@ -24,7 +24,7 @@ export function Videos({ data }: VideoCarouselSectionProps) {
     <section className="bg-ayala-blue relative w-full overflow-hidden">
       <View className="relative mx-auto flex w-full flex-col items-center gap-16 py-20">
         {/* Header */}
-        <LeftCurvedLine />
+        <VerticalLine />
         <GSAPFade flow="fade-to-top">
           {text && (
             <div className="fade-to-top relative z-3 flex flex-col items-center gap-6 text-center lg:max-w-[690px] xl:max-w-[900px]">

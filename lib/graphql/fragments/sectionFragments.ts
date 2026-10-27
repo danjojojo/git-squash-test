@@ -291,6 +291,24 @@ export const SUB_SOLUTIONS_FRAGMENT = gql`
   ${TEXT.TITLE_SUBTITLE_FRAGMENT}
 `;
 
+export const SUB_SOLUTIONS_WYSIWYG_FRAGMENT = gql`
+  fragment SubSolutionsWysiwygFragment on ComponentSectionSubSolutionsWysiwyg {
+    __typename
+    text {
+      ...OverlineTitleSubtitleFragment
+    }
+    featuredImage {
+      ...MediaFragment
+    }
+    solutions {
+      ...TitleWysiwygFragment
+    }
+  }
+  ${TEXT.OVERLINE_TITLE_SUBTITLE_FRAGMENT}
+  ${GLOBAL.MEDIA_FRAGMENT}
+  ${TEXT.TITLE_WYSIWYG_FRAGMENT}
+`;
+
 export const INDUSTRIES_FRAGMENT = gql`
   fragment IndustriesFragment on ComponentSectionIndustries {
     __typename

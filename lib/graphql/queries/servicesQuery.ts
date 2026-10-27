@@ -84,6 +84,9 @@ export const SERVICE_QUERY = gql`
         ... on ComponentBlockStatistics {
           ...StatisticsFragment
         }
+        ... on ComponentSectionSubSolutionsWysiwyg {
+          ...SubSolutionsWysiwygFragment
+        }
       }
       seoFields {
         ...SEOFragment
@@ -105,5 +108,6 @@ export const SERVICE_QUERY = gql`
   ${SECTION.MAP_FRAGMENT}
   ${MORE_STORIES_FRAGMENT}
   ${BLOCK.STATISTICS_FRAGMENT}
+  ${SECTION.SUB_SOLUTIONS_WYSIWYG_FRAGMENT}
   ${SEO_FRAGMENT}
 `;

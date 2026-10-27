@@ -57,7 +57,7 @@ export function ImageTextFeaturedImage({ data }: ImageTextSectionProps) {
         <GSAPFade
           flow="fade-to-top"
           stagger={0.3}
-          className="flex flex-1 flex-col items-center gap-6 text-center lg:items-start lg:text-left"
+          className="flex flex-1 flex-col gap-6 items-start text-left"
         >
           {text && (
             <>

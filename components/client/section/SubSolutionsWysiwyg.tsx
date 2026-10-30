@@ -14,8 +14,8 @@ import { CaretDownIcon } from "@phosphor-icons/react";
 import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
-import type { SubSolutionsWysiwygProps } from "@/types/sections/sub-solutions.types";
 import { VerticalLine } from "@/lib/lines/vertical-line-util";
+import type { SubSolutionsWysiwygProps } from "@/types/sections/sub-solutions.types";
 
 export function SubSolutionsWysiwyg({ data }: SubSolutionsWysiwygProps) {
   const { text, featuredImage, solutions } = data;

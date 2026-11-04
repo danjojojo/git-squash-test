@@ -316,7 +316,7 @@ def slackParentCard(String color, String title, String status) {
             {"title": "Pipeline", "value": "${slackChecklist()}", "short": false}${status ? """,
             {"title": "Status", "value": "${status}", "short": false}""" : ''}
         ],
-        "footer": "Jenkins CI | aclogistics-web (${env.ENV_LABEL}) | <${env.BUILD_URL}|View Build>",
+        "footer": "Make DevOps | aclogistics-web (${env.ENV_LABEL}) | <${env.BUILD_URL}|View Build>",
         "ts": ${System.currentTimeMillis() / 1000L}
     }]"""
 }
@@ -859,7 +859,7 @@ if existing_ticket and (new_cve_ids_detected or resolved_cve_ids_detected or rem
 if resolved_subtasks:
     slack_fields.append({'title':'Resolved Sub-tasks','value':chr(10).join(f':white_check_mark: <{JIRA_BASE_URL}/browse/{sk}|{sk}> — {cve_id}' for cve_id,sk in sorted(resolved_subtasks.items())),'short':False})
 with open('trivy-slack.txt','w') as f:
-    f.write(json.dumps([{'color':scan_color,'title':scan_title,'fields':slack_fields,'footer':f'Jenkins CI | aclogistics-web (${ENV_LABEL}) | <{BUILD_URL}artifact/trivy-report.txt|Download Report>'}]))
+    f.write(json.dumps([{'color':scan_color,'title':scan_title,'fields':slack_fields,'footer':f'Make DevOps | aclogistics-web (${ENV_LABEL}) | <{BUILD_URL}artifact/trivy-report.txt|Download Report>'}]))
 # Hand the counts back to Groovy so the Security Gate stage knows whether to fire.
 with open('trivy-counts.txt','w') as f:
     f.write(f'{critical_count} {high_count}')
@@ -940,7 +940,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                 {"title": "Auto-abort in", "value": "${TRIVY_GATE_TIMEOUT_MIN} min", "short": true},
                                 {"title": "Action Required", "value": "<${BUILD_URL}input|Approve or abort this build in Jenkins>", "short": false}
                             ],
-                            "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL}) | Nothing pushed to ECR yet",
+                            "footer": "Make DevOps | aclogistics-web (${ENV_LABEL}) | Nothing pushed to ECR yet",
                             "ts": ${System.currentTimeMillis() / 1000L}
                         }]"""
                     )
@@ -1000,7 +1000,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                 {"title": "Build", "value": "#${BUILD_NUMBER}", "short": true},
                                 {"title": "Decision", "value": "Proceeding to ECR and ECS despite CRITICAL findings.", "short": false}
                             ],
-                            "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL}) | <${BUILD_URL}|View Build>",
+                            "footer": "Make DevOps | aclogistics-web (${ENV_LABEL}) | <${BUILD_URL}|View Build>",
                             "ts": ${System.currentTimeMillis() / 1000L}
                         }]"""
                     )
@@ -1025,7 +1025,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                             {"title": "Author", "value": "${env.GIT_AUTHOR}", "short": true},
                             {"title": "Commit", "value": "`${env.SHORT_SHA}` ${env.COMMIT_MSG}", "short": false}
                         ],
-                        "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL})",
+                        "footer": "Make DevOps | aclogistics-web (${ENV_LABEL})",
                         "ts": ${System.currentTimeMillis() / 1000L}
                     }]"""
                 )
@@ -1069,7 +1069,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                 {"title": "Size (compressed in ECR)", "value": "${env.ECR_SIZE}", "short": true},
                                 {"title": "Size (local uncompressed)", "value": "${env.IMAGE_SIZE}", "short": true}
                             ],
-                            "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL})",
+                            "footer": "Make DevOps | aclogistics-web (${ENV_LABEL})",
                             "ts": ${System.currentTimeMillis() / 1000L}
                         }]"""
                     )
@@ -1119,7 +1119,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                 {"title": "Cluster", "value": "${ECS_CLUSTER}", "short": false},
                                 {"title": "Impact", "value": "Image was pushed to ECR but nothing was deployed.", "short": false}
                             ],
-                            "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL}) | <${BUILD_URL}|View Build>",
+                            "footer": "Make DevOps | aclogistics-web (${ENV_LABEL}) | <${BUILD_URL}|View Build>",
                             "ts": ${System.currentTimeMillis() / 1000L}
                         }]"""
                     )
@@ -1278,7 +1278,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                 {"title": "Site", "value": "${SITE_URL}", "short": false},
                                 {"title": "Status", "value": "${verdict}", "short": false}
                             ],
-                            "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL}) | <${BUILD_URL}|View Build>",
+                            "footer": "Make DevOps | aclogistics-web (${ENV_LABEL}) | <${BUILD_URL}|View Build>",
                             "ts": ${System.currentTimeMillis() / 1000L}
                         }]"""
                     )
@@ -1317,7 +1317,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                     {"title": "Now Running", "value": "`${liveRev}`", "short": true},
                                     {"title": "Expected", "value": "`${newRev}`", "short": true}
                                 ],
-                                "footer": "Jenkins CI | aclogistics-web (${ENV_LABEL}) | <${BUILD_URL}|View Build>",
+                                "footer": "Make DevOps | aclogistics-web (${ENV_LABEL}) | <${BUILD_URL}|View Build>",
                                 "ts": ${System.currentTimeMillis() / 1000L}
                             }]"""
                         )

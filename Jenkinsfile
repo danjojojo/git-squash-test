@@ -387,9 +387,13 @@ pipeline {
         QA_JOB         = "${ENVIRONMENTS[params.ENVIRONMENT].qaJob}"
         // The QA template names this environment differently; see qaEnv.
         QA_ENV         = "${ENVIRONMENTS[params.ENVIRONMENT].qaEnv}"
-        // Shared across all projects using the "Jenkins CI" Slack app.
-        // Only the channel above is project-specific.
-        SLACK_CRED     = 'slack-jenkins-ci-token'
+        // Shared across all projects. Only the channel above is
+        // project-specific.
+        // One Slack app posts every deploy card now -- Make DevOps --
+        // so a card can always be edited by whoever posted it, whatever
+        // platform ran the deploy. See slack-make-devops-token in
+        // Manage Jenkins -> Credentials.
+        SLACK_CRED     = 'slack-make-devops-token'
         // ─── Jira ──────────────────────────────────────
         JIRA_BASE_URL  = 'https://make-tech.atlassian.net'
         JIRA_EMAIL     = 'dexter.chavez@make.technology'

@@ -1,20 +1,15 @@
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useLenis } from "@/contexts/lenis.context";
 
-interface UseAnchorScrollOptions {
-  offset?: number;
-}
-
-export function useAnchorScroll(options: UseAnchorScrollOptions = {}) {
-  const { offset = 0 } = options;
+export function useAnchorScroll() {
   const { lenis } = useLenis();
   const { isMobile } = useIsMobile();
   
-  const scrollToSection = (sectionId: string) => {
+  const scrollToSection = (sectionId: string, offset?: number) => {
     const section = document.getElementById(sectionId);
     if (!section) return;
-
-    const offsetValue = offset ? offset : isMobile ? 64 : 95;
+    const headerOffset = isMobile ? 64 : 95;
+    const offsetValue = offset ? headerOffset + offset: headerOffset;
 
     if (lenis) {
       lenis.scrollTo(section, { offset: -offsetValue });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type FieldErrors } from "react-hook-form";
 import { useAnchorScroll } from "./useAnchorScroll";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -11,6 +11,15 @@ import {
 import { useRecaptchaV3 } from "@/contexts/recaptcha-v3.context";
 import { submitContactUs } from "@/app/actions/contact-us.action";
 import { CONTACT_US_ACTION } from "@/lib/constants/recaptcha.constants";
+
+const FIELD_ORDER: (keyof ContactUsFormValues)[] = [
+  "completeName",
+  "emailAddress",
+  "mobileNumber",
+  "inquiryType",
+  "message",
+  "consent",
+];
 
 export function useContactForm() {
   const { scrollToSection } = useAnchorScroll();
@@ -27,7 +36,13 @@ export function useContactForm() {
   } = useForm<ContactUsFormValues>({
     resolver: zodResolver(contactUsSchema),
     defaultValues: { consent: false },
+    shouldFocusError: false,
   });
+
+  function onInvalid(fieldErrors: FieldErrors<ContactUsFormValues>) {
+    const firstInvalid = FIELD_ORDER.find((field) => fieldErrors[field]);
+    if (firstInvalid) scrollToSection(`contact-field-${firstInvalid}`, 24);
+  }
 
   async function validateRecaptcha(): Promise<boolean> {
     const token = await executeRecaptcha(CONTACT_US_ACTION);
@@ -74,6 +89,7 @@ export function useContactForm() {
     isSubmitting,
     register,
     onSubmit,
+    onInvalid,
     handleSubmit,
     handleSendAnother,
   };

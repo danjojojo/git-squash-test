@@ -25,6 +25,7 @@ export function JobApplicationForm({
     register,
     errors,
     control,
+    onInvalid,
     submitError,
     isSubmitting,
   } = useJobApplication(jobPostingId);
@@ -49,10 +50,10 @@ export function JobApplicationForm({
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-5 lg:gap-y-8">
         {/* Complete Name */}
-        <div className="flex flex-col gap-2">
+        <div id="job-field-completeName" className="flex flex-col gap-2">
           <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
             Complete Name{" "}
             <span className="text-ac-orange" aria-hidden>
@@ -71,7 +72,7 @@ export function JobApplicationForm({
         </div>
 
         {/* Email Address */}
-        <div className="flex flex-col gap-2">
+        <div id="job-field-emailAddress" className="flex flex-col gap-2">
           <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
             Email Address{" "}
             <span className="text-ac-orange" aria-hidden>
@@ -90,7 +91,7 @@ export function JobApplicationForm({
         </div>
 
         {/* Mobile Number */}
-        <div className="flex flex-col gap-2">
+        <div id="job-field-mobileNumber" className="flex flex-col gap-2">
           <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
             Mobile Number{" "}
             <span className="text-ac-orange" aria-hidden>
@@ -124,20 +125,22 @@ export function JobApplicationForm({
         </div>
 
         {/* Resume */}
-        <Controller
-          control={control}
-          name="resume"
-          render={({ field }) => (
-            <FileUpload
-              label="Resume"
-              required
-              error={errors.resume?.message}
-              value={field.value as File | undefined}
-              onChange={field.onChange}
-              disabled={isSubmitting}
-            />
-          )}
-        />
+        <div id="job-field-resume">
+          <Controller
+            control={control}
+            name="resume"
+            render={({ field }) => (
+              <FileUpload
+                label="Resume"
+                required
+                error={errors.resume?.message}
+                value={field.value as File | undefined}
+                onChange={field.onChange}
+                disabled={isSubmitting}
+              />
+            )}
+          />
+        </div>
 
         {/* Cover Letter */}
         <Controller
@@ -155,7 +158,7 @@ export function JobApplicationForm({
         />
 
         {/* Consent: Privacy Policy */}
-        <div className="lg:col-span-2">
+        <div id="job-field-consentPrivacy" className="lg:col-span-2">
           <label className="flex cursor-pointer items-start gap-4">
             <div className="relative mt-[3px] size-4 shrink-0">
               <input
@@ -206,7 +209,7 @@ export function JobApplicationForm({
         </div>
 
         {/* Consent: Accuracy */}
-        <div className="lg:col-span-2">
+        <div id="job-field-consentAccuracy" className="lg:col-span-2">
           <label className="flex cursor-pointer items-start gap-4">
             <div className="relative mt-[3px] size-4 shrink-0">
               <input

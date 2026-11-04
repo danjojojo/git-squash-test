@@ -125,7 +125,7 @@ export function JobApplicationForm({
         </div>
 
         {/* Resume */}
-        <div id="job-field-resume">
+        <div id="job-field-resume" className="col-span-2">
           <Controller
             control={control}
             name="resume"
@@ -143,19 +143,21 @@ export function JobApplicationForm({
         </div>
 
         {/* Cover Letter */}
-        <Controller
-          control={control}
-          name="coverLetter"
-          render={({ field }) => (
-            <FileUpload
-              label="Cover Letter"
-              error={errors.coverLetter?.message}
-              value={field.value as File | undefined}
-              onChange={field.onChange}
-              disabled={isSubmitting}
-            />
-          )}
-        />
+        <div id="job-field-coverLetter" className="col-span-2">
+          <Controller
+            control={control}
+            name="coverLetter"
+            render={({ field }) => (
+              <FileUpload
+                label="Cover Letter"
+                error={errors.coverLetter?.message}
+                value={field.value as File | undefined}
+                onChange={field.onChange}
+                disabled={isSubmitting}
+              />
+            )}
+          />
+        </div>
 
         {/* Consent: Privacy Policy */}
         <div id="job-field-consentPrivacy" className="lg:col-span-2">

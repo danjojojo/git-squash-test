@@ -1,9 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useForm, type FieldErrors } from "react-hook-form";
-import { useAnchorScroll } from "./useAnchorScroll";
-import { zodResolver } from "@hookform/resolvers/zod";
 import {
   jobApplicationSchema,
   type JobApplicationFormValues,
@@ -12,6 +9,9 @@ import {
   submitJobApplication,
   checkJobPostingOpen,
 } from "@/app/actions/job-application.action";
+import { useAnchorScroll } from "./useAnchorScroll";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, type FieldErrors } from "react-hook-form";
 import { uploadJobApplication } from "@/services/upload.service";
 import { useRecaptchaV3 } from "@/contexts/recaptcha-v3.context";
 import { JOB_APPLICATION_ACTION } from "@/lib/constants/recaptcha.constants";
@@ -21,6 +21,7 @@ const FIELD_ORDER: (keyof JobApplicationFormValues)[] = [
   "emailAddress",
   "mobileNumber",
   "resume",
+  "coverLetter",
   "consentPrivacy",
   "consentAccuracy",
 ];
@@ -42,12 +43,14 @@ export function useJobApplication(jobPostingId: string) {
       consentPrivacy: false,
       consentAccuracy: false,
     },
-    shouldFocusError: false,
+    shouldFocusError: true,
   });
 
   function onInvalid(fieldErrors: FieldErrors<JobApplicationFormValues>) {
     const firstInvalid = FIELD_ORDER.find((field) => fieldErrors[field]);
-    if (firstInvalid) scrollToSection(`job-field-${firstInvalid}`, 24);
+    if (!firstInvalid) return;
+    const sectionId = `job-field-${firstInvalid}`;
+    scrollToSection(sectionId, 24);
   }
 
   async function validateRecaptcha(): Promise<boolean> {

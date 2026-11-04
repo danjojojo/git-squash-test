@@ -55,7 +55,10 @@ def ENVIRONMENTS = [
         jiraLabel:      'trivy-aclogistics-web',
         // Downstream QA suite, run as a stage of this build. '' = no suite
         // for that environment, so the Site testing stage skips.
-        qaJob:          'aclogistics-web-dev-qa',
+        qaJob:          'QA-ACLogistics',
+        // The template's ENVIRONMENT choices are prod/staging/uat/dev.
+        // This environment is called 'develop' here, so map it.
+        qaEnv:          'dev',
         gateOnCritical: 'off',
         gateOnHigh:     'off',
     ],
@@ -71,6 +74,7 @@ def ENVIRONMENTS = [
         slackChannel:   'C0BL226P65V',
         jiraLabel:      'trivy-aclogistics-web-staging',
         qaJob:          '',
+        qaEnv:          'staging',
         gateOnCritical: 'off',
         gateOnHigh:     'off',
     ],
@@ -86,6 +90,7 @@ def ENVIRONMENTS = [
         slackChannel:   'C0BL226P65V',
         jiraLabel:      'trivy-aclogistics-web-uat',
         qaJob:          '',
+        qaEnv:          'uat',
         gateOnCritical: 'on',
         gateOnHigh:     'off',
     ],
@@ -380,6 +385,8 @@ pipeline {
         SLACK_CHANNEL  = "${ENVIRONMENTS[params.ENVIRONMENT].slackChannel}"
         // ─── Downstream QA (empty = skip) ──────────────
         QA_JOB         = "${ENVIRONMENTS[params.ENVIRONMENT].qaJob}"
+        // The QA template names this environment differently; see qaEnv.
+        QA_ENV         = "${ENVIRONMENTS[params.ENVIRONMENT].qaEnv}"
         // Shared across all projects using the "Jenkins CI" Slack app.
         // Only the channel above is project-specific.
         SLACK_CRED     = 'slack-jenkins-ci-token'
@@ -1336,13 +1343,23 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                                    wait: true,
                                    propagate: false,
                                    parameters: [
-                                       string(name: 'ENVIRONMENT',    value: params.ENVIRONMENT),
-                                       string(name: 'SITE_URL',       value: env.SITE_URL),
-                                       string(name: 'UPSTREAM_BUILD', value: env.BUILD_NUMBER),
-                                       string(name: 'TASK_DEF_REV',   value: env.NEW_TASK_DEF_REV),
-                                       // the QA job posts its own start and
-                                       // result cards into THIS build's thread
-                                       string(name: 'SLACK_THREAD',   value: env.SLACK_THREAD ?: '')
+                                       // QA_ENV, not params.ENVIRONMENT: this job
+                                       // calls it 'develop', the template 'dev'.
+                                       string(name: 'ENVIRONMENT',     value: env.QA_ENV),
+                                       string(name: 'TEST_SITE',       value: 'all'),
+                                       string(name: 'SPECIFIC_TEST',   value: '-- whole site --'),
+                                       // Passing SITE_URL also makes the template
+                                       // assert the RAR's baked URL matches it.
+                                       string(name: 'SITE_URL',        value: env.SITE_URL),
+                                       // The template joins these two itself into
+                                       // "channel:ts". env.SLACK_THREAD is ALREADY
+                                       // joined -- passing that would give
+                                       // "ch:ch:ts" and the reply would go nowhere.
+                                       string(name: 'SLACK_CHANNEL',   value: env.SLACK_CH ?: ''),
+                                       string(name: 'SLACK_THREAD_TS', value: env.SLACK_TS ?: ''),
+                                       // Without these the QA card reads "Manual run".
+                                       string(name: 'DEPLOY_COMMIT',   value: env.SHORT_SHA ?: ''),
+                                       string(name: 'DEPLOY_AUTHOR',   value: env.GIT_AUTHOR ?: '')
                                    ]
 
                     def qaResult = qa.result ?: 'UNKNOWN'

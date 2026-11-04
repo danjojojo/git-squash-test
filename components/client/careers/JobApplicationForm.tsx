@@ -53,7 +53,10 @@ export function JobApplicationForm({
     <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-5 lg:gap-y-8">
         {/* Complete Name */}
-        <div id="job-field-completeName" className="flex flex-col gap-2">
+        <div
+          id="job-field-completeName"
+          className="col-span-2 flex flex-col gap-2 lg:col-span-1"
+        >
           <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
             Complete Name{" "}
             <span className="text-ac-orange" aria-hidden>
@@ -72,7 +75,10 @@ export function JobApplicationForm({
         </div>
 
         {/* Email Address */}
-        <div id="job-field-emailAddress" className="flex flex-col gap-2">
+        <div
+          id="job-field-emailAddress"
+          className="col-span-2 flex flex-col gap-2 lg:col-span-1"
+        >
           <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
             Email Address{" "}
             <span className="text-ac-orange" aria-hidden>
@@ -91,7 +97,10 @@ export function JobApplicationForm({
         </div>
 
         {/* Mobile Number */}
-        <div id="job-field-mobileNumber" className="flex flex-col gap-2">
+        <div
+          id="job-field-mobileNumber"
+          className="col-span-2 flex flex-col gap-2 lg:col-span-1"
+        >
           <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
             Mobile Number{" "}
             <span className="text-ac-orange" aria-hidden>
@@ -110,7 +119,7 @@ export function JobApplicationForm({
         </div>
 
         {/* LinkedIn Profile */}
-        <div className="flex flex-col gap-2">
+        <div className="col-span-2 flex flex-col gap-2 lg:col-span-1">
           <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
             LinkedIn Profile
           </label>
@@ -160,7 +169,7 @@ export function JobApplicationForm({
         </div>
 
         {/* Consent: Privacy Policy */}
-        <div id="job-field-consentPrivacy" className="lg:col-span-2">
+        <div id="job-field-consentPrivacy" className="col-span-2">
           <label className="flex cursor-pointer items-start gap-4">
             <div className="relative mt-[3px] size-4 shrink-0">
               <input
@@ -211,7 +220,7 @@ export function JobApplicationForm({
         </div>
 
         {/* Consent: Accuracy */}
-        <div id="job-field-consentAccuracy" className="lg:col-span-2">
+        <div id="job-field-consentAccuracy" className="col-span-2">
           <label className="flex cursor-pointer items-start gap-4">
             <div className="relative mt-[3px] size-4 shrink-0">
               <input
@@ -248,7 +257,7 @@ export function JobApplicationForm({
         </div>
 
         {/* Submit */}
-        <div className="flex flex-col items-end gap-3 lg:col-span-2">
+        <div className="col-span-2 flex flex-col items-end gap-3">
           {submitError && (
             <p
               className="universal-body-s text-dark-orange w-full"

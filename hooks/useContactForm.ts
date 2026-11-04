@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useAnchorScroll } from "./useAnchorScroll";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   contactUsSchema,
@@ -12,6 +13,7 @@ import { submitContactUs } from "@/app/actions/contact-us.action";
 import { CONTACT_US_ACTION } from "@/lib/constants/recaptcha.constants";
 
 export function useContactForm() {
+  const { scrollToSection } = useAnchorScroll();
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const { executeRecaptcha, verifyRecaptcha } = useRecaptchaV3();
@@ -54,12 +56,14 @@ export function useContactForm() {
     } else {
       setSubmitError(result.error ?? "Something went wrong. Please try again.");
     }
+    scrollToSection("contact-us");
   }
 
   function handleSendAnother() {
     reset();
     setSubmitted(false);
     setSubmitError(null);
+    scrollToSection("contact-us");
   }
 
   return {

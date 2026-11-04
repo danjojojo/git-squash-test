@@ -8,7 +8,7 @@ export function ContactSection({ data }: ContactSectionProps) {
   const { contactUsForm } = data;
 
   return (
-    <section className="relative flex flex-col lg:flex-row">
+    <section className="relative flex flex-col lg:flex-row" id="contact-us">
       {/* Contact Info Panel — rendered below form on mobile, left on desktop */}
       <View className="relative z-3 mx-auto flex w-full flex-col lg:flex-row">
         <ContactInfo data={data} />

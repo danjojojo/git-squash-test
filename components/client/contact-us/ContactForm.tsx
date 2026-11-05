@@ -31,6 +31,7 @@ export function ContactForm({
     onSubmit,
     register,
     handleSubmit,
+    onInvalid,
     handleSendAnother,
   } = useContactForm();
 
@@ -79,13 +80,13 @@ export function ContactForm({
 
       {/* Form */}
       <form
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit, onInvalid)}
         className="fade-to-top"
         noValidate
       >
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-5 lg:gap-y-8">
           {/* Complete Name */}
-          <div className="flex flex-col gap-2">
+          <div id="contact-field-completeName" className="flex flex-col gap-2">
             <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
               Complete Name{" "}
               <span className="text-ac-orange" aria-hidden>
@@ -104,7 +105,7 @@ export function ContactForm({
           </div>
 
           {/* Email Address */}
-          <div className="flex flex-col gap-2">
+          <div id="contact-field-emailAddress" className="flex flex-col gap-2">
             <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
               Email Address{" "}
               <span className="text-ac-orange" aria-hidden>
@@ -123,7 +124,7 @@ export function ContactForm({
           </div>
 
           {/* Mobile Number */}
-          <div className="flex flex-col gap-2">
+          <div id="contact-field-mobileNumber" className="flex flex-col gap-2">
             <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
               Mobile Number{" "}
               <span className="text-ac-orange" aria-hidden>
@@ -156,7 +157,7 @@ export function ContactForm({
           </div>
 
           {/* Inquiry Type */}
-          <div className="lg:col-span-2">
+          <div id="contact-field-inquiryType" className="lg:col-span-2">
             <Controller
               control={control}
               name="inquiryType"
@@ -183,7 +184,10 @@ export function ContactForm({
           </div>
 
           {/* Message */}
-          <div className="flex flex-col gap-2 lg:col-span-2">
+          <div
+            id="contact-field-message"
+            className="flex flex-col gap-2 lg:col-span-2"
+          >
             <label className="text-deep-blue text-[18px] leading-[1.4] font-[var(--font-aptos)] lg:text-[20px]">
               Message{" "}
               <span className="text-ac-orange" aria-hidden>
@@ -202,7 +206,7 @@ export function ContactForm({
           </div>
 
           {/* Consent */}
-          <div className="lg:col-span-2">
+          <div id="contact-field-consent" className="lg:col-span-2">
             <label className="flex cursor-pointer items-start gap-4">
               <div className="relative mt-[3px] size-4 shrink-0">
                 <input

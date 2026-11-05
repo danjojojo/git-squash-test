@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import {
   jobApplicationSchema,
   type JobApplicationFormValues,
@@ -11,11 +9,25 @@ import {
   submitJobApplication,
   checkJobPostingOpen,
 } from "@/app/actions/job-application.action";
+import { useAnchorScroll } from "./useAnchorScroll";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, type FieldErrors } from "react-hook-form";
 import { uploadJobApplication } from "@/services/upload.service";
 import { useRecaptchaV3 } from "@/contexts/recaptcha-v3.context";
 import { JOB_APPLICATION_ACTION } from "@/lib/constants/recaptcha.constants";
 
+const FIELD_ORDER: (keyof JobApplicationFormValues)[] = [
+  "completeName",
+  "emailAddress",
+  "mobileNumber",
+  "resume",
+  "coverLetter",
+  "consentPrivacy",
+  "consentAccuracy",
+];
+
 export function useJobApplication(jobPostingId: string) {
+  const { scrollToSection } = useAnchorScroll();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<boolean>(false);
   const { executeRecaptcha, verifyRecaptcha } = useRecaptchaV3();
@@ -31,7 +43,15 @@ export function useJobApplication(jobPostingId: string) {
       consentPrivacy: false,
       consentAccuracy: false,
     },
+    shouldFocusError: true,
   });
+
+  function onInvalid(fieldErrors: FieldErrors<JobApplicationFormValues>) {
+    const firstInvalid = FIELD_ORDER.find((field) => fieldErrors[field]);
+    if (!firstInvalid) return;
+    const sectionId = `job-field-${firstInvalid}`;
+    scrollToSection(sectionId, 24);
+  }
 
   async function validateRecaptcha(): Promise<boolean> {
     const token = await executeRecaptcha(JOB_APPLICATION_ACTION);
@@ -88,6 +108,7 @@ export function useJobApplication(jobPostingId: string) {
     } else {
       setSubmitError(result.error);
     }
+    scrollToSection("form");
   }
 
   return {
@@ -97,6 +118,7 @@ export function useJobApplication(jobPostingId: string) {
     control,
     handleSubmit,
     onSubmit,
+    onInvalid,
     submitError,
     submitted,
   };

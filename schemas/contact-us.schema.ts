@@ -12,15 +12,12 @@ export const contactUsSchema = z.object({
   emailAddress: z
     .string()
     .min(1, "Email address is required")
-    .email("Invalid email address"),
+    .pipe(z.email("Invalid email address")),
   mobileNumber: z.string().min(1, "Mobile number is required"),
   linkedInProfile: z.string().optional(),
-  inquiryType: z.preprocess(
-    (val) => (val === "" ? undefined : val),
-    z.enum(inquiryTypeValues, {
-      required_error: "Inquiry type is required",
-    })
-  ),
+  inquiryType: z.enum(inquiryTypeValues, {
+    error: () => "Inquiry type is required",
+  }),
   message: z.string().min(1, "Message is required"),
   consent: z
     .boolean()

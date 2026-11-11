@@ -21,7 +21,7 @@ export const jobApplicationSchema = z.object({
   emailAddress: z
     .string()
     .min(1, "Email address is required")
-    .email("Invalid email address"),
+    .pipe(z.email("Invalid email address")),
   mobileNumber: z.string().min(1, "Mobile number is required"),
   linkedInProfile: z.string().optional(),
   resume: fileSchema,

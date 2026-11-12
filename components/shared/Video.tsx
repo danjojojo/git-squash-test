@@ -1,28 +1,43 @@
 "use client";
 
+import Image from "next/image";
 import { Play } from "lucide-react";
-import { XIcon } from "@phosphor-icons/react";
 import { useModal } from "@/hooks/useModal";
-import { resolveMediaUrl } from "@/lib/url.util";
+import { XIcon } from "@phosphor-icons/react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
 import { Dialog, DialogPortal, DialogOverlay } from "@/components/ui/dialog";
+import type { VideoProps } from "@/types/sections/videos.types";
 
-export function Video({ url }: { url: string }) {
+export function Video({ url, thumbnail, altText }: VideoProps) {
   const { isOpen, setIsOpen } = useModal();
   const videoUrl = resolveMediaUrl(url);
+  const thumbnailUrl = thumbnail
+    ? resolveMediaFormatUrl(thumbnail, "large")
+    : null;
 
   return (
     <>
       {/* Thumbnail with play button */}
       <div className="w-full flex-none">
         <div className="relative aspect-video w-full">
-          <video
-            src={`${videoUrl}#t=0.1`}
-            className="size-full object-cover"
-            preload="metadata"
-            muted
-            playsInline
-          />
+          {thumbnailUrl ? (
+            <Image
+              src={thumbnailUrl}
+              alt={altText ?? "Play video"}
+              fill
+              className="size-full object-cover"
+              sizes="(min-width: 1024px) 898px, calc(100vw - 4rem)"
+            />
+          ) : (
+            <video
+              src={`${videoUrl}#t=0.1`}
+              className="size-full object-cover"
+              preload="metadata"
+              muted
+              playsInline
+            />
+          )}
           <div className="bg-deep-blue/20 pointer-events-none absolute inset-0" />
           <button
             type="button"
@@ -53,7 +68,12 @@ export function Video({ url }: { url: string }) {
                 className="absolute -top-10 -right-2 flex cursor-pointer items-center justify-center text-white transition-colors"
                 aria-label="Close video"
               >
-                <XIcon width={40} height={40} weight="thin" className="!m-0 !p-0"/>
+                <XIcon
+                  width={40}
+                  height={40}
+                  weight="thin"
+                  className="!m-0 !p-0"
+                />
                 <span className="sr-only">Close video</span>
               </DialogPrimitive.Close>
               <div className="aspect-video w-full overflow-hidden bg-black">

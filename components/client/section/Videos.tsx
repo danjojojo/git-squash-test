@@ -55,7 +55,11 @@ export function Videos({ data }: VideoCarouselSectionProps) {
                         className="mr-6 w-[min(898px,calc(100vw-4rem))] flex-none"
                       >
                         <div className="flex flex-col items-center justify-center gap-4">
-                          <Video url={video.url} />
+                          <Video
+                            url={video.url}
+                            thumbnail={item?.thumbnail}
+                            altText={cardText?.title}
+                          />
 
                           {/* Card text */}
                           {cardText && (

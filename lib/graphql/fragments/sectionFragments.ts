@@ -92,6 +92,9 @@ export const VIDEOS_FRAGMENT = gql`
       text {
         ...TitleSubtitleFragment
       }
+      thumbnail {
+        ...MediaFragment
+      }
     }
   }
   ${TEXT.OVERLINE_TITLE_FRAGMENT}

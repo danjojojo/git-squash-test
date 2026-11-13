@@ -48,18 +48,16 @@ const RELATED_TAGS: Partial<Record<TagName, readonly TagName[]>> = {
   certifications: ["services", "pages"],
   resources: ["services", "industries", "pages"],
   testimonials: ["industries", "pages"],
-
-  services: ["industries", "pages"],
-  industries: ["services", "pages"],
+  services: ["industries", "pages", "header", "footer", "map"],
+  industries: ["services", "pages", "header"],
   stories: ["services", "industries", "pages"],
   "stories-types": ["stories", "pages"],
-  "stories-categories": ["stories", "pages"],
-
+  "stories-categories": ["stories", "services", "industries", "pages"],
   "job-postings": ["pages"],
   "job-postings-employment-types": ["job-postings", "pages"],
   "job-postings-seniority-levels": ["job-postings", "pages"],
   "job-posting-categories": ["job-postings", "pages"],
-
+  map: ["services", "pages"],
   offices: ["pages"],
   officers: ["pages"],
   "offices-types": ["pages"],

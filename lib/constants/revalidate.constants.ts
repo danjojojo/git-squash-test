@@ -10,7 +10,7 @@ export const TAG_MAP = {
   "api::industry.industry": "industries",
   "api::job-posting.job-posting": "job-postings",
   "api::testimonial.testimonial": "testimonials",
-  "api::offices-type:offices-type": "offices-types",
+  "api::offices-type.offices-type": "offices-types",
   "api::stories-type.stories-type": "stories-types",
   "api::certification.certification": "certifications",
   "api::map-domestic-location.map-domestic-location": "map",

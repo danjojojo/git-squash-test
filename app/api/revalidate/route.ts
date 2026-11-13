@@ -27,36 +27,8 @@ export async function POST(req: NextRequest) {
   const tag: TagName | undefined = TAG_MAP[uid];
 
   if (tag) {
-    switch (tag) {
-      case "brands":
-        maxRevalidateTag("services");
-        maxRevalidateTag("industries");
-        break;
-      case "certifications":
-        maxRevalidateTag("pages");
-        maxRevalidateTag("services");
-        break;
-      case "job-postings-employment-types":
-      case "job-postings-seniority-levels":
-        maxRevalidateTag("job-postings");
-        break;
-      case "job-posting-categories":
-        maxRevalidateTag("job-postings");
-        maxRevalidateTag(tag);
-        break;
-      case "testimonials":
-        maxRevalidateTag("industries");
-        maxRevalidateTag("pages");
-        break;
-      case "offices":
-      case "officers":
-      case "offices-types":
-        maxRevalidateTag("pages");
-        break;
-      default:
-        break;
-    }
     maxRevalidateTag(tag);
+    RELATED_TAGS[tag]?.forEach(maxRevalidateTag);
     return NextResponse.json({ revalidated: true, tag });
   }
 
@@ -70,3 +42,25 @@ function isValidTagMapUid(uid: unknown): uid is TagMapUid {
 function maxRevalidateTag(tag: TagName) {
   return revalidateTag(tag, "max");
 }
+
+const RELATED_TAGS: Partial<Record<TagName, readonly TagName[]>> = {
+  brands: ["services", "industries", "pages"],
+  certifications: ["services", "pages"],
+  resources: ["services", "industries", "pages"],
+  testimonials: ["industries", "pages"],
+
+  services: ["industries", "pages"],
+  industries: ["services", "pages"],
+  stories: ["services", "industries", "pages"],
+  "stories-types": ["stories", "pages"],
+  "stories-categories": ["stories", "pages"],
+
+  "job-postings": ["pages"],
+  "job-postings-employment-types": ["job-postings", "pages"],
+  "job-postings-seniority-levels": ["job-postings", "pages"],
+  "job-posting-categories": ["job-postings", "pages"],
+
+  offices: ["pages"],
+  officers: ["pages"],
+  "offices-types": ["pages"],
+};

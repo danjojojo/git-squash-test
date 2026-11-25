@@ -55,10 +55,12 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
         stagger={0.1}
         className="fade-to-top relative z-3 mx-auto flex h-full w-full max-w-[1440px] flex-1 flex-col justify-between gap-10 pt-[80px] lg:pt-[140px]"
       >
-        <div className="flex flex-col gap-10 px-4 lg:px-10">
-          <h1 className="text-ac-white xl:desktop-heading-l lg:desktop-heading-m mobile-heading-l fade-to-top">
-            {text?.title}
-          </h1>
+        <div className="flex flex-col gap-10 px-4 lg:px-10 lg:min-h-[208px]">
+          {text?.title && (
+            <h1 className="text-ac-white xl:desktop-heading-l lg:desktop-heading-m mobile-heading-l fade-to-top">
+              {text.title}
+            </h1>
+          )}
           <div className="flex flex-col items-center gap-[54px] lg:flex-row lg:justify-between">
             <div className="flex flex-row gap-6 lg:gap-[70px]">
               {certifications &&
@@ -71,31 +73,37 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
                       alt={certification?.title ?? `Certification ${index + 1}`}
                       width={100}
                       height={100}
-                      className="fade-to-top w-auto h-[80px] lg:h-[100px]"
+                      className="fade-to-top h-[80px] w-auto lg:h-[100px]"
                       key={index}
                     />
                   );
                 })}
             </div>
-            <div className="flex flex-col gap-6 lg:max-w-[440px]">
-              <p className="text-ac-white universal-body-l fade-to-top">
-                {text?.subtitle}
-              </p>
-              <CTA
-                as="link"
-                variant="primary"
-                label={cta?.label || "Get in Touch"}
-                newTab={cta?.link?.newTab}
-                href={ctaHref}
-                className="fade-to-top w-fit"
-              />
+            <div className="flex flex-col gap-6 lg:min-h-[167px] lg:max-w-[440px]">
+              {text?.subtitle && (
+                <p className="text-ac-white universal-body-l fade-to-top">
+                  {text.subtitle}
+                </p>
+              )}
+              {cta && (
+                <CTA
+                  as="link"
+                  variant="primary"
+                  label={cta?.label || "Get in Touch"}
+                  newTab={cta?.link?.newTab}
+                  href={ctaHref}
+                  className="fade-to-top w-fit"
+                />
+              )}
             </div>
           </div>
         </div>
         <div className="relative flex h-[100px] w-full flex-row gap-y-[35px] pl-4 lg:flex-1 lg:flex-col lg:px-10">
-          <p className="text-ac-white universal-body-l fade-to-top max-w-[250px] pb-[35px] text-left lg:mx-auto lg:max-w-[209px] lg:pb-0 lg:text-center">
-            {text?.tagline}
-          </p>
+          {text?.tagline && (
+            <p className="text-ac-white universal-body-l fade-to-top max-w-[250px] pb-[35px] text-left lg:mx-auto lg:max-w-[209px] lg:pb-0 lg:text-center">
+              {text.tagline}
+            </p>
+          )}
           <PrimaryHeroLine className="fade-to-top flex-1" />
         </div>
       </GSAPFade>

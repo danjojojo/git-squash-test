@@ -239,14 +239,19 @@ export function ContactForm({
                   className="text-ayala-blue underline underline-offset-2 hover:opacity-80"
                 >
                   Privacy Policy
-                </Link>{" "}
-                and{" "}
-                <Link
-                  href={termsHref}
-                  className="text-ayala-blue underline underline-offset-2 hover:opacity-80"
-                >
-                  Terms and Conditions
                 </Link>
+                {termsHref !== "#" && (
+                  <>
+                    {" "}
+                    and{" "}
+                    <Link
+                      href={termsHref}
+                      className="text-ayala-blue underline underline-offset-2 hover:opacity-80"
+                    >
+                      Terms and Conditions
+                    </Link>
+                  </>
+                )}
                 .{" "}
                 <span className="text-ac-orange" aria-hidden>
                   *

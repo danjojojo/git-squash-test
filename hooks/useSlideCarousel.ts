@@ -2,7 +2,7 @@
 import { useCallback, useState, useEffect } from "react";
 import type { EmblaCarouselType } from "embla-carousel";
 
-export function useVideoCarousel(emblaApi: EmblaCarouselType | undefined) {
+export function useSlideCarousel(emblaApi: EmblaCarouselType | undefined) {
   const [prevBtnDisabled, setPrevBtnDisabled] = useState(true);
   const [nextBtnDisabled, setNextBtnDisabled] = useState(true);
 

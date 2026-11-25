@@ -4,6 +4,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { cva } from "class-variance-authority";
 import { handleCTARoute } from "@/lib/route.util";
+import { resolveLinkUrl, resolveMediaUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import type { CtaProps } from "../../types/shared/cta.types";
@@ -65,7 +66,64 @@ export function CTA({
   ) : null;
   const { siteSettings } = useGlobal();
 
-  if ("as" in rest && rest.as === "link") {
+  if (rest.as === "full") {
+    const { data, confirmMessage } = rest;
+    const shared = {
+      label: label ?? data.label,
+      variant,
+      size,
+      showIcon,
+      className,
+      type,
+    };
+
+    if (data.link.redirectionType === "Download") {
+      return data.link.downloadUrl ? (
+        <CTA
+          {...shared}
+          as="download"
+          href={resolveMediaUrl(data.link.downloadUrl)}
+          confirmMessage={confirmMessage}
+        />
+      ) : (
+        <CTA {...shared} as="button" disabled />
+      );
+    }
+
+    return (
+      <CTA
+        {...shared}
+        as="link"
+        href={resolveLinkUrl(data.link)}
+        newTab={data.link.newTab}
+      />
+    );
+  }
+
+  if (rest.as === "download") {
+    const {
+      href,
+      confirmMessage = "Are you sure you want to download the file?",
+    } = rest;
+
+    return (
+      <a
+        href={href}
+        download
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={(event) => {
+          if (!window.confirm(confirmMessage)) event.preventDefault();
+        }}
+        className={classes}
+      >
+        <span>{label}</span>
+        {icon}
+      </a>
+    );
+  }
+
+  if (rest.as === "link") {
     const newHref = handleCTARoute({
       settings: siteSettings,
       type,

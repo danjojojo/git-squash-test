@@ -4,7 +4,7 @@ import { CTA } from "@/components/shared/CTA";
 import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
-import { resolveLinkUrl, resolveMediaFormatUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import type { ImageTextSectionProps } from "@/types/blocks/image-text.types";
 
 export function ImageTextFullImage({ data }: ImageTextSectionProps) {
@@ -75,16 +75,12 @@ export function ImageTextFullImage({ data }: ImageTextSectionProps) {
             )}
 
             {addCta && cta && (
-              <div>
-                <CTA
-                  as="link"
-                  href={resolveLinkUrl(cta.link)}
-                  label={cta.label}
-                  variant="secondary"
-                  newTab={cta.link.newTab}
-                  className="fade-to-top border-transparent"
-                />
-              </div>
+              <CTA
+                as="full"
+                data={cta}
+                variant="secondary"
+                className="fade-to-top w-fit border-transparent"
+              />
             )}
           </div>
         </View>

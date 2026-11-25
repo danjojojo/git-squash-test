@@ -55,9 +55,9 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
         stagger={0.1}
         className="fade-to-top relative z-3 mx-auto flex h-full w-full max-w-[1440px] flex-1 flex-col justify-between gap-10 pt-[80px] lg:pt-[140px]"
       >
-        <div className="flex flex-col gap-10 px-4 lg:px-10 lg:min-h-[208px]">
+        <div className="flex flex-col gap-10 px-4 lg:px-10">
           {text?.title && (
-            <h1 className="text-ac-white xl:desktop-heading-l lg:desktop-heading-m mobile-heading-l fade-to-top">
+            <h1 className="text-ac-white xl:desktop-heading-l lg:desktop-heading-m mobile-heading-l fade-to-top lg:min-h-[208px]">
               {text.title}
             </h1>
           )}

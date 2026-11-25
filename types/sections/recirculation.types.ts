@@ -17,5 +17,6 @@ export interface RecirculationSectionProps {
 
 export interface RecirculationProps {
   type: RecirculationFragmentFragment["content"];
-  data: RecirculationSectionProps["content"];
+  data: RecirculationFragmentFragment;
+  recirculation: RecirculationSectionProps["content"];
 }

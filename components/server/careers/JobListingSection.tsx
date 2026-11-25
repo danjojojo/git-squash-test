@@ -17,11 +17,9 @@ export async function JobListingSection({
     type: "main-listing",
   },
 }: JobListingProps) {
-  const [jobs, categories, mobile] = await Promise.all([
-    getJobPostings(null),
-    getJobPostingCategories(),
-    isMobile(),
-  ]);
+  const [jobs, mobile] = await Promise.all([getJobPostings(null), isMobile()]);
+
+  const categories = data?.shownCategories ?? (await getJobPostingCategories());
 
   const { text } = data;
 

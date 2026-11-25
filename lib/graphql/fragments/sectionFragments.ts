@@ -196,7 +196,7 @@ export const OFFICERS_FRAGMENT = gql`
     cta {
       ...CTAFragment
     }
-    officers {
+    officers(pagination: { limit: 25 }) {
       ...OfficerFragment
     }
   }
@@ -475,4 +475,18 @@ export const MAP_FRAGMENT = gql`
     }
   }
   ${TEXT.OVERLINE_TITLE_SUBTITLE_FRAGMENT}
+`;
+
+export const IMAGE_SLIDES_FRAGMENT = gql`
+  fragment ImageSlidesFragment on ComponentSectionImageSlides {
+    __typename
+    text {
+      ...OverlineTitleFragment
+    }
+    imageSlides {
+      ...ImageSlideFragment
+    }
+  }
+  ${TEXT.OVERLINE_TITLE_FRAGMENT}
+  ${CONTENT.IMAGE_SLIDE_FRAGMENT}
 `;

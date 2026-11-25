@@ -52,6 +52,9 @@ export const CAREERS_PAGE_CONTENT = gql`
     ... on ComponentSectionRedirection {
       ...RedirectionFragment
     }
+    ... on ComponentSectionImageSlides {
+      ...ImageSlidesFragment
+    }
   }
   ${HERO.SECONDARY_HERO_FRAGMENT}
   ${BLOCK.IMAGE_TEXT_ITEMS_FRAGMENT}
@@ -60,6 +63,7 @@ export const CAREERS_PAGE_CONTENT = gql`
   ${SECTION.TESTIMONIAL_CAROUSEL_FRAGMENT}
   ${SECTION.VIDEOS_FRAGMENT}
   ${SECTION.REDIRECTION_FRAGMENT}
+  ${SECTION.IMAGE_SLIDES_FRAGMENT}
 `;
 
 export const ABOUT_US_PAGE_CONTENT = gql`
@@ -251,7 +255,15 @@ export const UTILITY_PAGE_CONTENT = gql`
     ... on ComponentArticleArticleContent {
       ...ArticleContentFragment
     }
+    ... on ComponentBlockImageText {
+      ...ImageTextFragment
+    }
+    ... on ComponentSectionResources {
+      ...ResourcesFragment
+    }
   }
   ${ARTICLE_CONTENT_FRAGMENT}
   ${HERO.UTILITY_HERO_FRAGMENT}
+  ${BLOCK.IMAGE_TEXT_FRAGMENT}
+  ${SECTION.RESOURCES_FRAGMENT}
 `;

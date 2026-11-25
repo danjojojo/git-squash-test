@@ -57,3 +57,17 @@ export const QUICK_LINK = gql`
   }
   ${COLLECTION.PAGE_FRAGMENT}
 `;
+
+export const IMAGE_SLIDE_FRAGMENT = gql`
+  fragment ImageSlideFragment on ComponentContentImageSlide {
+    __typename
+    id
+    image {
+      ...MediaFragment
+    }
+    title
+    caption
+    imageFit
+  }
+  ${GLOBAL.MEDIA_FRAGMENT}
+`

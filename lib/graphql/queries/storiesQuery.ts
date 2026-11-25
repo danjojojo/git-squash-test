@@ -21,7 +21,7 @@ export const STORIES_LISTING_QUERY = gql`
         type: { name: { eqi: $type } }
       }
       pagination: { limit: $limit, start: $start }
-      sort: ["updatedAt:DESC", "slug:ASC"]
+      sort: ["publishedDate:DESC", "publishedAt:DESC"]
     ) {
       nodes {
         title

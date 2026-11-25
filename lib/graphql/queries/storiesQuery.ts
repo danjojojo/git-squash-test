@@ -2,7 +2,6 @@ import { gql } from "graphql-tag";
 import { MEDIA_FRAGMENT, SEO_FRAGMENT } from "@/lib/graphql/fragments/globalFragments";
 import { MORE_STORIES_FRAGMENT } from "../fragments/storiesFragments";
 import * as ARTICLE from "@/lib/graphql/fragments/articleFragments";
-import { MAP_FRAGMENT } from "../fragments/sectionFragments";
 
 export const STORIES_LISTING_QUERY = gql`
   query StoriesListing(
@@ -21,7 +20,7 @@ export const STORIES_LISTING_QUERY = gql`
         type: { name: { eqi: $type } }
       }
       pagination: { limit: $limit, start: $start }
-      sort: ["publishedDate:DESC", "publishedAt:DESC"]
+      sort: ["publishedDate:DESC", "publishedAt:DESC", "slug:ASC"]
     ) {
       nodes {
         title

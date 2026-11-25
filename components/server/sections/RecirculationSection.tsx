@@ -1,7 +1,6 @@
 import { getServicesListing } from "@/services/services.service";
 import { getIndustriesListing } from "@/services/industries.service";
 import { Recirculation } from "@/components/client/section/Recirculation";
-import { RecirculationTextBlock } from "@/components/client/recirculation/RecirculationTextBlock";
 import type { RecirculationSectionProps } from "@/types/sections/recirculation.types";
 
 export async function RecirculationSection({

@@ -102,7 +102,7 @@ export function ImageSlides({ data }: ImageSlidesProps) {
                     type="button"
                     onClick={handlePrev}
                     disabled={prevBtnDisabled}
-                    aria-label="Previous video"
+                    aria-label="Previous image"
                     className="border-deep-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
                   >
                     <ArrowLeftIcon
@@ -116,7 +116,7 @@ export function ImageSlides({ data }: ImageSlidesProps) {
                     type="button"
                     onClick={handleNext}
                     disabled={nextBtnDisabled}
-                    aria-label="Next video"
+                    aria-label="Next image"
                     className="border-deep-blue flex size-12 cursor-pointer items-center justify-center rounded-full border transition-colors hover:bg-white/10"
                   >
                     <ArrowRightIcon

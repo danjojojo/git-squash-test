@@ -31,7 +31,25 @@ type CtaAsButton = CtaBase & {
   disabled?: boolean;
 };
 
-export type CtaProps = CtaAsLink | CtaAsButton;
+/** Renders as an <a download> that asks for confirmation before downloading */
+type CtaAsDownload = CtaBase & {
+  as: "download";
+  href: string;
+  confirmMessage?: string;
+};
+
+/**
+ * Renders from CMS CTA data — resolves to a link or download based on
+ * `data.link.redirectionType`. `label` defaults to `data.label`.
+ */
+export type FullCta = Omit<CtaBase, "label"> & {
+  as: "full";
+  data: Cta;
+  label?: string;
+  confirmMessage?: string;
+};
+
+export type CtaProps = CtaAsLink | CtaAsButton | CtaAsDownload | FullCta;
 
 export interface CtaRouteProps {
   settings: SiteSettings | undefined;

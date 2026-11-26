@@ -57,7 +57,7 @@ export function ImageTextFeaturedImage({ data }: ImageTextSectionProps) {
         <GSAPFade
           flow="fade-to-top"
           stagger={0.3}
-          className="flex flex-1 flex-col gap-6 items-start text-left"
+          className="flex flex-1 flex-col items-start gap-6 text-left"
         >
           {text && (
             <>
@@ -82,16 +82,12 @@ export function ImageTextFeaturedImage({ data }: ImageTextSectionProps) {
           )}
 
           {addCta && cta && (
-            <div>
-              <CTA
-                as="link"
-                href={resolveLinkUrl(cta.link)}
-                label={cta.label}
-                variant="secondary"
-                newTab={cta.link.newTab}
-                className="fade-to-top bg-transparent"
-              />
-            </div>
+            <CTA
+              as="full"
+              data={cta}
+              variant="secondary"
+              className="fade-to-top w-fit bg-transparent"
+            />
           )}
         </GSAPFade>
       </View>

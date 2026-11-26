@@ -17,13 +17,13 @@ export async function JobListingSection({
     type: "main-listing",
   },
 }: JobListingProps) {
-  const [jobs, categories, mobile] = await Promise.all([
-    getJobPostings(null),
-    getJobPostingCategories(),
-    isMobile(),
-  ]);
+  const [jobs, mobile] = await Promise.all([getJobPostings(null), isMobile()]);
 
-  const { text } = data;
+  const { text, shownCategories } = data;
+
+  const categories = shownCategories?.length
+    ? shownCategories
+    : await getJobPostingCategories();
 
   const limit = (() => {
     switch (config?.type) {

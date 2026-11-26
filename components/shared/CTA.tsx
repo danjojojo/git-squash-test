@@ -4,7 +4,9 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { cva } from "class-variance-authority";
 import { handleCTARoute } from "@/lib/route.util";
+import { resolveLinkUrl, resolveMediaUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
+import { useDownloadFile } from "@/hooks/useDownloadFile";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import type { CtaProps } from "../../types/shared/cta.types";
 
@@ -64,8 +66,69 @@ export function CTA({
     <ArrowRightIcon className="shrink-0" weight="thin" />
   ) : null;
   const { siteSettings } = useGlobal();
+  const { downloadFile, isDownloading } = useDownloadFile();
 
-  if ("as" in rest && rest.as === "link") {
+  if (rest.as === "full") {
+    const { data, confirmMessage } = rest;
+    const shared = {
+      label: label ?? data.label,
+      variant,
+      size,
+      showIcon,
+      className,
+      type,
+    };
+
+    if (data.link.redirectionType === "Download") {
+      return data.link.downloadUrl ? (
+        <CTA
+          {...shared}
+          as="download"
+          href={resolveMediaUrl(data.link.downloadUrl)}
+          confirmMessage={confirmMessage}
+        />
+      ) : (
+        <CTA {...shared} as="button" disabled />
+      );
+    }
+
+    return (
+      <CTA
+        {...shared}
+        as="link"
+        href={resolveLinkUrl(data.link)}
+        newTab={data.link.newTab}
+      />
+    );
+  }
+
+  if (rest.as === "download") {
+    const {
+      href,
+      confirmMessage = "Are you sure you want to download the file?",
+    } = rest;
+
+    return (
+      <a
+        href={href}
+        download
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-disabled={isDownloading}
+        onClick={(event) => {
+          event.preventDefault();
+          if (isDownloading || !window.confirm(confirmMessage)) return;
+          void downloadFile(href);
+        }}
+        className={cn(classes, isDownloading && "pointer-events-none")}
+      >
+        <span>{label}</span>
+        {icon}
+      </a>
+    );
+  }
+
+  if (rest.as === "link") {
     const newHref = handleCTARoute({
       settings: siteSettings,
       type,

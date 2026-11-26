@@ -1,4 +1,3 @@
-import type Lenis from "lenis";
 import type { ReactNode } from "react";
 import type {
   SiteSettings,

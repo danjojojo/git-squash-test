@@ -2,7 +2,7 @@ import Image from "next/image";
 import { CTA } from "@/components/shared/CTA";
 import { getCtaHref } from "@/lib/route.util";
 import { View } from "@/components/layout/View";
-import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { LeftCurvedLine } from "@/lib/lines/left-curved-line.util";

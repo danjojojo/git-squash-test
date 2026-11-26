@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
+import type { Swiper as SwiperType } from "swiper";
 import type { ReelItem } from "@/types/sections/reels.types";
 
 interface UseReelsProps {
@@ -11,11 +12,11 @@ export function useReels({ reels }: UseReelsProps) {
   const [modalReel, setModalReel] = useState<ReelItem | null>(null);
   const [isModalLoading, setIsModalLoading] = useState(false);
   const lastModalTimeRef = useRef<number>(0);
-  const swiperRef = useRef<any>(null);
+  const swiperRef = useRef<SwiperType | null>(null);
   const [canGoPrev, setCanGoPrev] = useState(false);
   const [canGoNext, setCanGoNext] = useState(true);
 
-  const handleSwiper = useCallback((swiper: any) => {
+  const handleSwiper = useCallback((swiper: SwiperType) => {
     swiperRef.current = swiper;
     setCanGoPrev(swiper.isBeginning === false);
     setCanGoNext(swiper.isEnd === false);

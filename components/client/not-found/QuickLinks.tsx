@@ -6,7 +6,7 @@ import type {
   QuickLinksItem,
   QuickLinksProps,
 } from "@/types/sections/quick-links.types";
-import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
 import { QuickLinkRow } from "@/components/client/not-found/QuickLinkRow";

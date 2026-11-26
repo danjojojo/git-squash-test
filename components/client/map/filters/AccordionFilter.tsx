@@ -15,10 +15,6 @@ import { GSAPFade } from "@/components/shared/GSAPFade";
 
 export function AccordionFilter() {
   const { map } = useGlobal();
-  if (!map?.mapDomesticServices || map?.mapDomesticServices?.length === 0)
-    return null;
-  const { mapDomesticServices } = map;
-
   const {
     openItems,
     setOpenItems,
@@ -29,6 +25,10 @@ export function AccordionFilter() {
     handleAllServicesChange,
     reset,
   } = useMapPinContext();
+
+  if (!map?.mapDomesticServices || map?.mapDomesticServices?.length === 0)
+    return null;
+  const { mapDomesticServices } = map;
 
   return (
     <GSAPFade flow="fade-to-top" stagger={0.1}>

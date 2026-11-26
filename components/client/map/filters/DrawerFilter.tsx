@@ -9,12 +9,6 @@ import { CheckboxFilter } from "../shared/CheckboxFilter";
 
 export function DrawerFilter() {
   const { map } = useGlobal();
-
-  if (!map?.mapDomesticServices || map?.mapDomesticServices?.length === 0)
-    return null;
-
-  const { mapDomesticServices } = map;
-
   const {
     selectedServices,
     domesticFilterDrawerOpen,
@@ -26,6 +20,11 @@ export function DrawerFilter() {
   } = useMapPinContext();
 
   useLockScroll(domesticFilterDrawerOpen);
+
+  if (!map?.mapDomesticServices || map?.mapDomesticServices?.length === 0)
+    return null;
+
+  const { mapDomesticServices } = map;
 
   return (
     <>

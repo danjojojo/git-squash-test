@@ -8,9 +8,12 @@ import type {
 export type DetailPageTypeNames =
   "JobPosting" | "Service" | "Industry" | "Story";
 
-export type DetailPageTemplatesType = Partial<
-  Record<DetailPageTypeNames, React.ComponentType<any>>
->;
+export type DetailPageTemplatesType = {
+  JobPosting: React.ComponentType<JobPostingTemplateProps>;
+  Story: React.ComponentType<StoryTemplateProps>;
+  Industry: React.ComponentType<IndustryTemplateProps>;
+  Service: React.ComponentType<ServiceTemplateProps>;
+};
 
 export interface DetailPageProps {
   params: Promise<{

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchJobPostings } from "@/app/actions/careers.action";
 import { ALL_JOBS } from "@/lib/constants/job-listing.constants";
@@ -29,9 +29,12 @@ export function useJobListing({
     // staleTime: 60 * 1000,
   });
 
-  useEffect(() => {
+  const resetKey = `${selectedCategory}:${limit}`;
+  const [prevResetKey, setPrevResetKey] = useState(resetKey);
+  if (resetKey !== prevResetKey) {
+    setPrevResetKey(resetKey);
     setVisibleCount(limit);
-  }, [selectedCategory, limit]);
+  }
 
   const visibleJobs = jobs?.slice(0, visibleCount).filter(Boolean) as JobItem[];
   const hasMore = jobs?.length ? visibleCount < jobs.length : false;

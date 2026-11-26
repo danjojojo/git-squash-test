@@ -101,10 +101,12 @@ export function useHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [mobileHeader]);
 
-  useEffect(() => {
-    closeMegaMenu();
-    closeMobileHeader();
-  }, [pathname]);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setMegaMenu({ open: false });
+    setMobileHeader({ open: false, menu: null });
+  }
 
   return {
     isFilled,

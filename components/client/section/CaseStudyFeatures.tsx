@@ -5,7 +5,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { CTA } from "@/components/shared/CTA";
 import { View } from "@/components/layout/View";
-import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";

@@ -7,7 +7,10 @@ import {
   buildMetadata,
 } from "@/lib/metadata.util";
 import { getRouteDetails, getDetailPage } from "@/services/detail-page.service";
-import type { DetailPageProps } from "@/types/pages/detail.types";
+import type {
+  DetailPageProps,
+  DetailPageTemplateProps,
+} from "@/types/pages/detail.types";
 
 export async function generateMetadata({
   params,
@@ -50,8 +53,9 @@ export default async function DetailPage({ params }: DetailPageProps) {
   const data = await getDetailPage(typename, detail);
   if (!data) return notFound();
 
-  const Template = DetailPageTemplates[typename];
-  if (!Template) return notFound();
+  const Template = DetailPageTemplates[typename] as React.ComponentType<
+    DetailPageTemplateProps & { data: typeof data }
+  >;
 
   return (
     <div className="flex flex-1 flex-col">

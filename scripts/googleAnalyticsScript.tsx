@@ -4,6 +4,8 @@ import Script from "next/script";
 export function GoogleAnalyticsScript() {
   return (
     <>
+      {/* beforeInteractive is supported from the App Router root layout; the lint rule only knows pages/_document */}
+      {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document */}
       <Script id="ga-consent-default" strategy="beforeInteractive">
         {`
           window.dataLayer = window.dataLayer || [];

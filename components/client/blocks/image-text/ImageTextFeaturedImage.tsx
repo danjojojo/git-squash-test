@@ -4,7 +4,7 @@ import { CTA } from "@/components/shared/CTA";
 import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";
-import { resolveLinkUrl, resolveMediaFormatUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import type { ImageTextSectionProps } from "@/types/blocks/image-text.types";
 
 export function ImageTextFeaturedImage({ data }: ImageTextSectionProps) {

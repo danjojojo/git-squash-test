@@ -7,7 +7,7 @@ import { BreadcrumbItem } from "../shared/breadcrumbs.types";
 export interface SecondaryHeroProps {
   overline?: string | null;
   title?: string;
-  subtitle?: string;
+  subtitle?: string | null;
   breadcrumbs?: BreadcrumbItem[];
   cta?: CtaFragmentFragment | null;
   featuredImage?: MediaFragmentFragment;

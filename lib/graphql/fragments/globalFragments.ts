@@ -19,6 +19,7 @@ export const LINK_FRAGMENT = gql`
     page {
       slug
     }
+    downloadUrl
   }
 `;
 

@@ -15,7 +15,7 @@ export const JOB_POSTING_LISTING_QUERY = gql`
         closeApplications: { eq: false }
         or: { slug: { not: { eqi: $exclude } } }
       }
-      sort: ["createdAt:DESC"]
+      sort: ["publishedDate:DESC", "publishedAt:DESC"]
     ) {
       category {
         name

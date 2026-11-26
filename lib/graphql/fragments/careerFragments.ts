@@ -7,6 +7,9 @@ export const JOB_LISTING_FRAGMENT = gql`
     text {
       ...OverlineTitleFragment
     }
+    shownCategories(pagination: { limit: 25 }) {
+      name
+    }
   }
   ${TEXT.OVERLINE_TITLE_FRAGMENT}
 `;

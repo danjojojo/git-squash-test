@@ -11,5 +11,5 @@ export interface BenefitsProps {
 export interface BenefitCardProps {
   icon: Enum_Componentcardcardicon_Icon | null;
   title: string;
-  subtitle: string;
+  subtitle: string | null;
 }

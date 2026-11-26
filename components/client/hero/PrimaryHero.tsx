@@ -79,11 +79,16 @@ export function PrimaryHero({ data }: PrimaryHeroProps) {
                   );
                 })}
             </div>
-            <div className="flex flex-col gap-6 lg:min-h-[167px] lg:max-w-[440px]">
-              {text?.subtitle && (
+            <div className="flex flex-col gap-6 lg:max-w-[440px]">
+              {text?.subtitle ? (
                 <p className="text-ac-white universal-body-l fade-to-top">
                   {text.subtitle}
                 </p>
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="hidden lg:block lg:min-h-[167px]"
+                />
               )}
               {cta && (
                 <CTA

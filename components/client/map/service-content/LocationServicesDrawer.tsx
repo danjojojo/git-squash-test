@@ -31,7 +31,7 @@ export function LocationServicesDrawer() {
 
   useEffect(() => {
     setLocationServicesDrawerOpen(!!currentLocation);
-  }, [currentLocation]);
+  }, [currentLocation, setLocationServicesDrawerOpen]);
 
   return (
     <Drawer

@@ -6,7 +6,7 @@ import {
   COOKIE_CONSENT_TIMESTAMP,
 } from "@/lib/constants/cookie.constants";
 import { sendGAEvent } from "@next/third-parties/google";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 const clarityId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
 let isClarityStarted = false;
@@ -20,114 +20,81 @@ function startClarity() {
 
 export type CookieConsent = "accepted" | "rejected" | null;
 
-interface CookieConsentState {
-  hasAccepted: CookieConsent;
-  isPending: boolean;
-  isVisible: boolean;
+type CookieConsentSnapshot = CookieConsent | "pending";
+
+const COOKIE_CONSENT_CHANGE_EVENT = "cookie-consent-change";
+
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(COOKIE_CONSENT_CHANGE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(COOKIE_CONSENT_CHANGE_EVENT, onStoreChange);
+  };
+}
+
+function getSnapshot(): CookieConsentSnapshot {
+  try {
+    const stored = localStorage.getItem(COOKIE_CONSENT_KEY);
+    return stored === "accepted" || stored === "rejected" ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+function getServerSnapshot(): CookieConsentSnapshot {
+  return "pending";
+}
+
+function saveConsent(value: "accepted" | "rejected") {
+  try {
+    localStorage.setItem(COOKIE_CONSENT_KEY, value);
+    localStorage.setItem(COOKIE_CONSENT_TIMESTAMP, new Date().toISOString());
+    window.dispatchEvent(new Event(COOKIE_CONSENT_CHANGE_EVENT));
+  } catch (error) {
+    console.error("Failed to save cookie consent:", error);
+  }
 }
 
 export function useCookieConsent() {
-  const [state, setState] = useState<CookieConsentState>({
-    hasAccepted: null,
-    isPending: true,
-    isVisible: false,
-  });
+  const consent = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (consent === "pending") return;
 
-    try {
-      const storedRaw = localStorage.getItem(
-        COOKIE_CONSENT_KEY
-      ) as CookieConsent;
-      const stored: CookieConsent =
-        storedRaw === "accepted" || storedRaw === "rejected" ? storedRaw : null;
-
-      if (stored) {
-        setState({
-          hasAccepted: stored,
-          isPending: false,
-          isVisible: false,
-        });
-        sendGAEvent("consent", "update", {
-          analytics_storage: stored === "accepted" ? "granted" : "denied",
-          ad_storage: stored === "accepted" ? "granted" : "denied",
-          ad_user_data: stored === "accepted" ? "granted" : "denied",
-          ad_personalization: stored === "accepted" ? "granted" : "denied",
-        });
-        if (stored === "accepted") startClarity();
-      } else {
-        if (storedRaw) localStorage.removeItem(COOKIE_CONSENT_KEY);
-        setState({
-          hasAccepted: null,
-          isPending: false,
-          isVisible: true,
-        });
+    if (consent === null) {
+      try {
+        // Drop unrecognized stored values so the banner starts from a clean state
+        if (localStorage.getItem(COOKIE_CONSENT_KEY)) {
+          localStorage.removeItem(COOKIE_CONSENT_KEY);
+        }
+      } catch (error) {
+        console.error("Failed to clear invalid cookie consent:", error);
       }
-    } catch (error) {
-      console.error("Failed to read cookie consent from localStorage:", error);
-
-      setState({
-        hasAccepted: null,
-        isPending: false,
-        isVisible: true,
-      });
+      return;
     }
-  }, []);
 
-  const acceptAll = useCallback(async () => {
-    setState((prev) => ({ ...prev, isPending: true }));
+    const status = consent === "accepted" ? "granted" : "denied";
+    sendGAEvent("consent", "update", {
+      analytics_storage: status,
+      ad_storage: status,
+      ad_user_data: status,
+      ad_personalization: status,
+    });
+    if (consent === "accepted") startClarity();
+  }, [consent]);
 
-    try {
-      localStorage.setItem(COOKIE_CONSENT_KEY, "accepted");
-      localStorage.setItem(COOKIE_CONSENT_TIMESTAMP, new Date().toISOString());
-
-      setState({
-        hasAccepted: "accepted",
-        isPending: false,
-        isVisible: false,
-      });
-      sendGAEvent("consent", "update", {
-        analytics_storage: "granted",
-        ad_storage: "granted",
-        ad_user_data: "granted",
-        ad_personalization: "granted",
-      });
-      startClarity();
-    } catch (error) {
-      console.error("Failed to save cookie consent:", error);
-      setState((prev) => ({ ...prev, isPending: false }));
-    }
-  }, []);
-
-  const rejectAll = useCallback(async () => {
-    setState((prev) => ({ ...prev, isPending: true }));
-
-    try {
-      localStorage.setItem(COOKIE_CONSENT_KEY, "rejected");
-      localStorage.setItem(COOKIE_CONSENT_TIMESTAMP, new Date().toISOString());
-
-      setState({
-        hasAccepted: "rejected",
-        isPending: false,
-        isVisible: false,
-      });
-      sendGAEvent("consent", "update", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-      });
-    } catch (error) {
-      console.error("Failed to save cookie consent:", error);
-      setState((prev) => ({ ...prev, isPending: false }));
-    }
-  }, []);
+  const acceptAll = useCallback(() => saveConsent("accepted"), []);
+  const rejectAll = useCallback(() => saveConsent("rejected"), []);
 
   return {
-    hasAccepted: state.hasAccepted,
-    isPending: state.isPending,
-    isVisible: state.isVisible,
+    hasAccepted: consent === "pending" ? null : consent,
+    isPending: consent === "pending",
+    isVisible: consent === null,
     acceptAll,
     rejectAll,
   };

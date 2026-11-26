@@ -2,7 +2,7 @@
 
 import { useControls } from "react-zoom-pan-pinch";
 import { useGlobal } from "@/contexts/global.context";
-import { useState, useEffect, type RefObject } from "react";
+import { useState, type RefObject } from "react";
 import type {
   MapLocationServices,
   MapPinHandlePopoverOpenChange,
@@ -44,35 +44,28 @@ export function useMapDomesticFilter() {
   const domesticLocations = map?.mapInfo?.domesticLocations;
 
   const [openItems, setOpenItems] = useState<string[]>(["filter"]);
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [customSelectedServices, setSelectedServices] = useState<
+    string[] | null
+  >(null);
   const [domesticFilterDrawerOpen, setDomesticFilterDrawerOpen] =
     useState<boolean>(false);
   const isOpen = openItems.includes("filter");
 
   const serviceSlugs = services?.map((s) => s?.slug || "");
+  // All services are selected until the user makes an explicit selection
+  const selectedServices = customSelectedServices ?? serviceSlugs ?? [];
   const allServicesSelected =
     selectedServices.length === services?.length
       ? serviceSlugs?.every((slug) => selectedServices.includes(slug))
       : false;
 
-  // Initialize all services as selected on mount
-  useEffect(() => {
-    if (
-      services &&
-      serviceSlugs &&
-      selectedServices.length === 0 &&
-      services?.length > 0
-    ) {
-      selectAllServices(serviceSlugs);
-    }
-  }, [services?.length]);
-
   const toggleService = (serviceSlug: string) => {
-    setSelectedServices((prev) =>
-      prev.includes(serviceSlug)
-        ? prev.filter((s) => s !== serviceSlug)
-        : [...prev, serviceSlug]
-    );
+    setSelectedServices((prev) => {
+      const current = prev ?? serviceSlugs ?? [];
+      return current.includes(serviceSlug)
+        ? current.filter((s) => s !== serviceSlug)
+        : [...current, serviceSlug];
+    });
   };
 
   const selectAllServices = (servicesSlugs: string[]) => {

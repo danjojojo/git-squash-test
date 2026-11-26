@@ -14,8 +14,8 @@ export function ServiceCard({
   openLinkInNewTab,
   className,
 }: ServiceCardProps) {
-  if (!data) return null;
   const { siteSettings } = useGlobal();
+  if (!data) return null;
   const { featuredImage, featureOverline, questionOverline, title, slug } =
     data;
   const baseUrl = siteSettings?.servicesRoute?.slug;

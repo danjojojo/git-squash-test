@@ -47,6 +47,8 @@ export const tiktok: TiktokMethods = {
         canonicalUrl: data.author_url,
         title: data.title,
       };
-    } catch (error) {}
+    } catch (error) {
+      console.error(error);
+    }
   },
 };

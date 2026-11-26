@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { resolveMediaFormatUrl, resolveMediaUrl } from "@/lib/url.util";
+import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { View } from "@/components/layout/View";
 import { Overline } from "@/components/shared/Overline";
 import { GSAPFade } from "@/components/shared/GSAPFade";

@@ -68,7 +68,7 @@ export const instagram: ReelMethods = {
     const urlMatch = html.match(
       /<meta\s+property="og:url"\s+content="([^"]+)"/i
     );
-    let canonicalUrl = urlMatch?.[1];
+    const canonicalUrl = urlMatch?.[1];
     let author: string | undefined;
 
     if (canonicalUrl) {

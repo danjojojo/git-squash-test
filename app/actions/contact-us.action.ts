@@ -18,10 +18,24 @@ export async function submitContactUs(
     };
   }
 
-  const { consent: _, ...submissionData } = validated.data;
+  const {
+    completeName,
+    emailAddress,
+    mobileNumber,
+    linkedInProfile,
+    inquiryType,
+    message,
+  } = validated.data;
 
   try {
-    await createContactUs(submissionData);
+    await createContactUs({
+      completeName,
+      emailAddress,
+      mobileNumber,
+      linkedInProfile,
+      inquiryType,
+      message,
+    });
     return { success: true };
   } catch {
     return { success: false, error: "Failed to submit. Please try again." };

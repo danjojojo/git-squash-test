@@ -10,7 +10,7 @@ export interface LandingPageProps {
 }
 
 export type LandingPageTemplatesType = Partial<
-  Record<Enum_Page_Template, React.ComponentType<any>>
+  Record<Enum_Page_Template, React.ComponentType<LandingPageDataProps>>
 >;
 
 export interface LandingPageDataProps {

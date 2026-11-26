@@ -11,11 +11,14 @@ import { useCallback, useEffect, useSyncExternalStore } from "react";
 const clarityId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
 let isClarityStarted = false;
 
-function startClarity() {
-  if (!clarityId || isClarityStarted) return;
-  Clarity.init(clarityId);
-  Clarity.consentV2({ ad_Storage: "granted", analytics_Storage: "granted" });
-  isClarityStarted = true;
+function syncClarityConsent(status: "granted" | "denied") {
+  if (!clarityId) return;
+  if (!isClarityStarted) {
+    if (status === "denied") return;
+    Clarity.init(clarityId);
+    isClarityStarted = true;
+  }
+  Clarity.consentV2({ ad_Storage: status, analytics_Storage: status });
 }
 
 export type CookieConsent = "accepted" | "rejected" | null;
@@ -75,7 +78,6 @@ export function useCookieConsent() {
       } catch (error) {
         console.error("Failed to clear invalid cookie consent:", error);
       }
-      return;
     }
 
     const status = consent === "accepted" ? "granted" : "denied";
@@ -85,7 +87,7 @@ export function useCookieConsent() {
       ad_user_data: status,
       ad_personalization: status,
     });
-    if (consent === "accepted") startClarity();
+    syncClarityConsent(status);
   }, [consent]);
 
   const acceptAll = useCallback(() => saveConsent("accepted"), []);

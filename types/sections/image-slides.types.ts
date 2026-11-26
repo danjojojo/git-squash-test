@@ -1,4 +1,4 @@
-import { ImageSlidesFragmentFragment } from "@/lib/graphql/generated/graphql";
+import type { ImageSlidesFragmentFragment } from "@/lib/graphql/generated/graphql";
 
 export interface ImageSlidesSectionProps {
   data: ImageSlidesFragmentFragment;

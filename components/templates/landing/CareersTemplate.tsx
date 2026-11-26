@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { SecondaryHero } from "@/components/client/hero/SecondaryHero";
 import { ImageTextBlock } from "@/components/server/blocks/ImageTextBlock";
 import { VideosSection } from "@/components/server/sections/VideosSection";
+import { ImageSlidesSection } from "@/components/server/sections/ImageSlidesSection";
 import { JobListingSection } from "@/components/server/careers/JobListingSection";
 import { ImageTextItemsBlock } from "@/components/server/blocks/ImageTextItemsBlock";
 import { RedirectionSection } from "@/components/server/sections/RedirectionSection";
@@ -38,6 +39,8 @@ export function CareersTemplate({ data }: LandingPageDataProps) {
             return <JobListingSection key={index} data={section} />;
           case "ComponentSectionVideos":
             return <VideosSection key={index} data={section} />;
+          case "ComponentSectionImageSlides":
+            return <ImageSlidesSection key={index} data={section} />;
           case "ComponentSectionRedirection":
             return <RedirectionSection key={index} data={section} />;
           default:

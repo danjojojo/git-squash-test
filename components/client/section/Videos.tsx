@@ -5,7 +5,7 @@ import { Video } from "@/components/shared/Video";
 import useEmblaCarousel from "embla-carousel-react";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
-import { useVideoCarousel } from "@/hooks/useVideoCarousel";
+import { useSlideCarousel } from "@/hooks/useSlideCarousel";
 import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import type { VideoCarouselSectionProps } from "@/types/sections/videos.types";
@@ -18,7 +18,7 @@ export function Videos({ data }: VideoCarouselSectionProps) {
   });
 
   const { prevBtnDisabled, nextBtnDisabled, handlePrev, handleNext } =
-    useVideoCarousel(emblaApi);
+    useSlideCarousel(emblaApi);
 
   return (
     <section className="bg-ayala-blue relative w-full overflow-hidden">

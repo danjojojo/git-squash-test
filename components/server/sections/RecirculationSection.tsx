@@ -1,7 +1,6 @@
 import { getServicesListing } from "@/services/services.service";
 import { getIndustriesListing } from "@/services/industries.service";
 import { Recirculation } from "@/components/client/section/Recirculation";
-import { RecirculationTextBlock } from "@/components/client/recirculation/RecirculationTextBlock";
 import type { RecirculationSectionProps } from "@/types/sections/recirculation.types";
 
 export async function RecirculationSection({
@@ -9,7 +8,7 @@ export async function RecirculationSection({
   exclude,
 }: RecirculationSectionProps) {
   if (!data) return null;
-  const { text, cta, content } = data;
+  const { content } = data;
   let recirculationData: RecirculationSectionProps["content"] | null;
 
   if (content === "Industries") {
@@ -20,8 +19,7 @@ export async function RecirculationSection({
 
   return (
     <section className="bg-ayala-blue w-full overflow-hidden">
-      <RecirculationTextBlock data={data} />
-      <Recirculation type={content} data={recirculationData} />
+      <Recirculation type={content} data={data} recirculation={recirculationData} />
     </section>
   );
 }

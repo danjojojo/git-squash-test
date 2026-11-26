@@ -12,7 +12,9 @@ export interface JobListingConfig {
 }
 
 export interface JobListingProps {
-  data: Omit<JobListingFragmentFragment, '__typename'>
+  data: Omit<JobListingFragmentFragment, "__typename" | "shownCategories"> & {
+    shownCategories?: JobListingFragmentFragment["shownCategories"];
+  };
   config?: JobListingConfig;
 }
 

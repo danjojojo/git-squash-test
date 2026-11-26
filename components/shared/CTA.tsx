@@ -6,6 +6,7 @@ import { cva } from "class-variance-authority";
 import { handleCTARoute } from "@/lib/route.util";
 import { resolveLinkUrl, resolveMediaUrl } from "@/lib/url.util";
 import { useGlobal } from "@/contexts/global.context";
+import { useDownloadFile } from "@/hooks/useDownloadFile";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import type { CtaProps } from "../../types/shared/cta.types";
 
@@ -65,6 +66,7 @@ export function CTA({
     <ArrowRightIcon className="shrink-0" weight="thin" />
   ) : null;
   const { siteSettings } = useGlobal();
+  const { downloadFile, isDownloading } = useDownloadFile();
 
   if (rest.as === "full") {
     const { data, confirmMessage } = rest;
@@ -112,10 +114,13 @@ export function CTA({
         download
         target="_blank"
         rel="noopener noreferrer"
+        aria-disabled={isDownloading}
         onClick={(event) => {
-          if (!window.confirm(confirmMessage)) event.preventDefault();
+          event.preventDefault();
+          if (isDownloading || !window.confirm(confirmMessage)) return;
+          void downloadFile(href);
         }}
-        className={classes}
+        className={cn(classes, isDownloading && "pointer-events-none")}
       >
         <span>{label}</span>
         {icon}

@@ -74,11 +74,26 @@ export function useJobListing({
   const jobs = data?.pages.flatMap((p) => p?.nodes ?? []) ?? [];
   const isEmpty = !isPending && !isLoadingError && jobs.length === 0;
 
+  const listingMessage = (() => {
+    if (isLoadingError) {
+      return "We couldn't load job postings. Please refresh and try again.";
+    }
+
+    if (isFetchNextPageError) {
+      return "We couldn't load more job postings. Please try again.";
+    }
+
+    if (isEmpty) {
+      return "No job listings found.";
+    }
+
+    return null;
+  })();
+
   return {
     selectedCategory,
     setSelectedCategory,
     jobs,
-    isEmpty,
     isInitialLoading: isPending,
     hasMore: hasNextPage,
     isFetchingMore: isFetchingNextPage,
@@ -87,5 +102,6 @@ export function useJobListing({
     handleCategorySelect,
     handleLoadMore,
     handleRetry: refetch,
+    listingMessage,
   };
 }

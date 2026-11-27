@@ -26,24 +26,18 @@ export function JobListingClient({
     selectedCategory,
     isInitialLoading,
     isFetchingMore,
-    isEmpty,
     jobs,
     hasMore,
     hasLoadError,
     hasLoadMoreError,
     handleLoadMore,
+    handleRetry,
+    listingMessage,
     handleCategorySelect,
   } = useJobListing({ limit, initialJobs, config });
   const { siteSettings } = useGlobal();
   const jobPostingsRoute = siteSettings?.jobPostingsRoute?.slug;
   const asMainListing = config.type === "main-listing";
-  const listingMessage = hasLoadError
-    ? "We couldn't load job postings. Please refresh and try again."
-    : hasLoadMoreError
-      ? "We couldn't load more job postings. Please try again."
-      : isEmpty
-        ? "No job listings found."
-        : null;
 
   return (
     <section
@@ -109,10 +103,21 @@ export function JobListingClient({
               </GSAPFade>
               {(isInitialLoading || isFetchingMore) && <JobCardSkeleton />}
               {listingMessage && (
-                <ListingMessage
-                  textColor={asMainListing ? "dark" : "white"}
-                  message={listingMessage}
-                />
+                <div className="flex w-full flex-col">
+                  <ListingMessage
+                    textColor={asMainListing ? "dark" : "white"}
+                    message={listingMessage}
+                  />
+                  {hasLoadError && (
+                    <CTA
+                      label="Retry"
+                      onClick={handleRetry}
+                      disabled={isInitialLoading}
+                      variant="secondary"
+                      className="fade-to-top flex w-full items-center justify-center bg-transparent lg:w-fit"
+                    />
+                  )}
+                </div>
               )}
             </div>
 

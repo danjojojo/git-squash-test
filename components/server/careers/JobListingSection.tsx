@@ -1,13 +1,13 @@
+import {
+  getJobPostings,
+  getJobPostingCategories,
+} from "@/services/careers.service";
 import { isMobile } from "@/lib/ssr.util";
 import {
   LISTING_DESKTOP_LIMIT,
   LISTING_MOBILE_LIMIT,
   RELATED_LIMIT,
 } from "@/lib/constants/job-listing.constants";
-import {
-  getJobPostings,
-  getJobPostingCategories,
-} from "@/services/careers.service";
 import { JobListingClient } from "@/components/client/careers/JobListingClient";
 import type { JobListingProps } from "@/types/careers/job-listing.types";
 

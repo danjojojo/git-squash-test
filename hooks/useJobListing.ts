@@ -19,7 +19,7 @@ export function useJobListing({
         categoryName: selectedCategory === ALL_JOBS ? null : selectedCategory,
         exclude: config?.excludeSlug ?? null,
         limit,
-        offset: pageParam,
+        start: pageParam,
       });
     } catch (error) {
       console.error("Fetching job postings failed", error);

@@ -37,6 +37,13 @@ export function JobListingClient({
   const { siteSettings } = useGlobal();
   const jobPostingsRoute = siteSettings?.jobPostingsRoute?.slug;
   const asMainListing = config.type === "main-listing";
+  const listingMessage = hasLoadError
+    ? "We couldn't load job postings. Please refresh and try again."
+    : hasLoadMoreError
+      ? "We couldn't load more job postings. Please try again."
+      : isEmpty
+        ? "No job listings found."
+        : null;
 
   return (
     <section
@@ -101,36 +108,11 @@ export function JobListingClient({
                 ))}
               </GSAPFade>
               {(isInitialLoading || isFetchingMore) && <JobCardSkeleton />}
-              {hasLoadError && (
-                <p
-                  className={cn(
-                    asMainListing ? "text-charcoal-gray" : "text-ac-white",
-                    "universal-body-s flex items-center justify-center py-12"
-                  )}
-                >
-                  We couldn&apos;t load job postings. Please refresh and try
-                  again.
-                </p>
-              )}
-              {hasLoadMoreError && (
-                <p
-                  className={cn(
-                    asMainListing ? "text-charcoal-gray" : "text-ac-white",
-                    "universal-body-s flex items-center justify-center py-12"
-                  )}
-                >
-                  We couldn&apos;t load more job postings. Please try again.
-                </p>
-              )}
-              {isEmpty && (
-                <p
-                  className={cn(
-                    asMainListing ? "text-charcoal-gray" : "text-ac-white",
-                    "universal-body-s flex items-center justify-center py-12"
-                  )}
-                >
-                  No job listings found.
-                </p>
+              {listingMessage && (
+                <ListingMessage
+                  textColor={asMainListing ? "dark" : "white"}
+                  message={listingMessage}
+                />
               )}
             </div>
 
@@ -173,5 +155,24 @@ export function JobListingClient({
         </div>
       </View>
     </section>
+  );
+}
+
+function ListingMessage({
+  textColor,
+  message,
+}: {
+  textColor: "white" | "dark";
+  message: string;
+}) {
+  return (
+    <p
+      className={cn(
+        textColor === "dark" ? "text-charcoal-gray" : "text-ac-white",
+        "universal-body-s flex items-center justify-center py-12"
+      )}
+    >
+      {message}
+    </p>
   );
 }

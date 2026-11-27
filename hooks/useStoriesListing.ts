@@ -69,7 +69,7 @@ export function useStoriesListing({
     initialData:
       activeCategory === null && activeType === null
         ? { pages: [initialPage], pageParams: [0] }
-        : undefined,  
+        : undefined,
   });
 
   const visibleStories = data?.pages.flatMap((page) => page.stories) ?? [];

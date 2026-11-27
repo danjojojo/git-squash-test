@@ -1,21 +1,26 @@
 import { cache } from "react";
-import { graphql } from "@/lib/graphql/client";
-import {
-  STORIES_CATEGORIES_QUERY,
-  STORIES_LISTING_QUERY,
-  STORIES_TYPES_QUERY,
-  STORY_QUERY,
-} from "@/lib/graphql/queries/storiesQuery";
 import type {
   StoriesCategoriesQuery,
   StoriesListingQuery,
   StoriesTypesQuery,
   StoryQuery,
 } from "@/lib/graphql/generated/graphql";
+import { isMobile } from "@/lib/ssr.util";
+import {
+  STORIES_CATEGORIES_QUERY,
+  STORIES_LISTING_QUERY,
+  STORIES_TYPES_QUERY,
+  STORY_QUERY,
+} from "@/lib/graphql/queries/storiesQuery";
+import { graphql } from "@/lib/graphql/client";
 import type {
   StoriesPage,
   StoryListingQueryParams,
 } from "@/types/stories/stories-listing.types";
+import {
+  LISTING_DESKTOP_LIMIT,
+  LISTING_MOBILE_LIMIT,
+} from "@/lib/constants/stories.constants";
 
 export const getStoriesListing = cache(
   async ({
@@ -25,14 +30,16 @@ export const getStoriesListing = cache(
     limit,
     start,
   }: StoryListingQueryParams): Promise<StoriesPage> => {
+    const mobile = await isMobile();
+    const fallbackLimit = mobile ? LISTING_MOBILE_LIMIT : LISTING_DESKTOP_LIMIT;
     const data = await graphql.fetch<StoriesListingQuery>({
       query: STORIES_LISTING_QUERY,
       variables: {
         category: category ?? undefined,
         type: type ?? undefined,
         exclude: exclude ?? undefined,
-        limit: limit ?? undefined,
-        start: start ?? undefined,
+        limit: limit ?? fallbackLimit,
+        start: start ?? 0,
       },
       next: {
         revalidate: 3600,

@@ -7,7 +7,7 @@ export async function fetchJobPostings({
   categoryName,
   exclude,
   limit,
-  offset,
+  start,
 }: FetchJobPostingsServiceParams) {
-  return await getJobPostings({ categoryName, exclude, limit, offset });
+  return await getJobPostings({ categoryName, exclude, limit, start });
 }

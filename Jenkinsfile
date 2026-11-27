@@ -561,10 +561,13 @@ print('Fetched ' + str(len(lines)) + ' parameters from SSM')
                     slackStage('Build Image', 'run')
                     def buildStart = System.currentTimeMillis()
                     sh """
+                        umask 077
+                        { grep '^SENTRY_AUTH_TOKEN=' .build-args.env || true; } | cut -d= -f2- > .sentry-auth-token
                         docker build \
                             --pull \
                             --provenance=false \
-                            \$(awk -F= '{printf "--build-arg %s=%s ", \$1, substr(\$0, index(\$0,"=")+1)}' .build-args.env) \
+                            --secret id=sentry_auth_token,src=.sentry-auth-token \
+                            \$(grep -v '^SENTRY_AUTH_TOKEN=' .build-args.env | awk -F= '{printf "--build-arg %s=%s ", \$1, substr(\$0, index(\$0,"=")+1)}') \
                             --tag ${IMAGE_NAME}:${env.IMAGE_TAG} \
                             .
                     """
@@ -1393,7 +1396,7 @@ print(f'[Done] CVEs: {len(cves)}, CRITICAL: {critical_count}, HIGH: {high_count}
                     docker rmi ${IMAGE_NAME}:${env.IMAGE_TAG} || true
                     docker rmi ${env.FULL_IMAGE}               || true
                     docker rmi ${env.LATEST_TAG}               || true
-                    rm -f .build-args.env fetch-ssm.py trivy-report.txt
+                    rm -f .build-args.env .sentry-auth-token fetch-ssm.py trivy-report.txt
                 """
             }
         }

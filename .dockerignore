@@ -15,6 +15,9 @@ out
 # Written into the workspace by the Jenkins Prepare stage — every decrypted
 # SSM value in plaintext. Must never enter the build context.
 .build-args.env
+# Sentry upload token written by the Jenkins Build Image stage; passed as a
+# BuildKit secret, never via the build context.
+.sentry-auth-token
 
 # Git
 .git

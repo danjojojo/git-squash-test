@@ -1,17 +1,20 @@
 import { RecaptchaV3Provider } from "@/providers/recaptcha.provider";
 import { JobPostingHero } from "@/components/client/hero/JobPostingHero";
+import { getJobListingShownCategories } from "@/services/careers.service";
 import { JobListingSection } from "@/components/server/careers/JobListingSection";
 import { ApplicationSection } from "@/components/server/careers/ApplicationSection";
 import { RequirementsSection } from "@/components/server/careers/RequirementsSection";
 import type { JobPostingTemplateProps } from "@/types/pages/detail.types";
 
-export function JobPostingTemplate({
+export async function JobPostingTemplate({
   data,
   title,
   landing,
   detail,
 }: JobPostingTemplateProps) {
   if (!data) return null;
+
+  const shownCategories = await getJobListingShownCategories(landing);
 
   return (
     <>
@@ -38,6 +41,7 @@ export function JobPostingTemplate({
               overline: "Open Positions",
               title: "View Related Opportunities",
             },
+            shownCategories,
           }}
           config={{
             type: "more-listing",

@@ -43,6 +43,9 @@ ARG RECAPTCHA_V3_SECRET_KEY
 ARG NEXT_PUBLIC_GA_MEASUREMENT_ID
 ARG NEXT_PUBLIC_CLARITY_PROJECT_ID
 ARG NEXT_PUBLIC_BASE_URL
+ARG NEXT_PUBLIC_SENTRY_DSN
+ARG SENTRY_ORG
+ARG SENTRY_PROJECT
 ENV STRAPI_API_URL=$STRAPI_API_URL
 ENV STRAPI_API_TOKEN=$STRAPI_API_TOKEN
 ENV STRAPI_MUTATION_TOKEN=$STRAPI_MUTATION_TOKEN
@@ -54,7 +57,14 @@ ENV RECAPTCHA_V3_SECRET_KEY=$RECAPTCHA_V3_SECRET_KEY
 ENV NEXT_PUBLIC_GA_MEASUREMENT_ID=$NEXT_PUBLIC_GA_MEASUREMENT_ID
 ENV NEXT_PUBLIC_CLARITY_PROJECT_ID=$NEXT_PUBLIC_CLARITY_PROJECT_ID
 ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL
-RUN pnpm run build
+ENV NEXT_PUBLIC_SENTRY_DSN=$NEXT_PUBLIC_SENTRY_DSN
+ENV SENTRY_ORG=$SENTRY_ORG
+ENV SENTRY_PROJECT=$SENTRY_PROJECT
+# SENTRY_AUTH_TOKEN uploads source maps during `next build`. It is mounted as a
+# BuildKit secret so it never lands in an image layer or build-arg history.
+# Without the secret the Sentry plugin skips the upload and the build still passes.
+RUN --mount=type=secret,id=sentry_auth_token \
+    SENTRY_AUTH_TOKEN="$(cat /run/secrets/sentry_auth_token 2>/dev/null)" pnpm run build
 
 # ── Stage 3: Runtime ──────────────────────────────────────────────────────────
 FROM node:22-alpine AS runner

@@ -71,7 +71,7 @@ export default withSentryConfig(nextConfig, {
 
   // Routes browser events through a same-origin Next.js rewrite to circumvent ad-blockers.
   // Must not match any Next.js middleware/proxy matcher.
-  tunnelRoute: "/monitoring",
+  // tunnelRoute: "/monitoring",
 
   webpack: {
     // Enables automatic instrumentation of Vercel Cron Monitors. (Does not yet work with App Router route handlers.)

@@ -7,8 +7,10 @@ export const JOB_POSTING_LISTING_QUERY = gql`
     $status: PublicationStatus
     $categoryName: String
     $exclude: String
+    $start: Int
+    $limit: Int
   ) {
-    jobPostings(
+    jobPostings_connection(
       status: $status
       filters: {
         category: { name: { eqi: $categoryName } }
@@ -16,18 +18,24 @@ export const JOB_POSTING_LISTING_QUERY = gql`
         or: { slug: { not: { eqi: $exclude } } }
       }
       sort: ["publishedDate:DESC", "publishedAt:DESC"]
+      pagination: { start: $start, limit: $limit }
     ) {
-      category {
-        name
+      nodes {
+        category {
+          name
+        }
+        title
+        slug
+        location
+        employmentType {
+          name
+        }
+        seniorityLevel {
+          name
+        }
       }
-      title
-      slug
-      location
-      employmentType {
-        name
-      }
-      seniorityLevel {
-        name
+      pageInfo {
+        total
       }
     }
   }

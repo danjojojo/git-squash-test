@@ -1,3 +1,4 @@
+import { isMobile } from "@/lib/ssr.util";
 import {
   LISTING_DESKTOP_LIMIT,
   LISTING_MOBILE_LIMIT,
@@ -7,7 +8,6 @@ import {
   getJobPostings,
   getJobPostingCategories,
 } from "@/services/careers.service";
-import { isMobile } from "@/lib/ssr.util";
 import { JobListingClient } from "@/components/client/careers/JobListingClient";
 import type { JobListingProps } from "@/types/careers/job-listing.types";
 
@@ -17,7 +17,7 @@ export async function JobListingSection({
     type: "main-listing",
   },
 }: JobListingProps) {
-  const [jobs, mobile] = await Promise.all([getJobPostings(null), isMobile()]);
+  const [jobs, mobile] = await Promise.all([getJobPostings(), isMobile()]);
 
   const { text, shownCategories } = data;
 

@@ -1,62 +1,91 @@
 "use client";
 
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchJobPostings } from "@/app/actions/careers.action";
 import { ALL_JOBS } from "@/lib/constants/job-listing.constants";
 import type { UseJobListingProps } from "@/types/careers/job-listing.types";
-import type { JobItem } from "@/types/careers/job-card.types";
 
 export function useJobListing({
-  initialJobs,
   limit,
+  initialJobs,
   config,
 }: UseJobListingProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>(ALL_JOBS);
-  const [visibleCount, setVisibleCount] = useState<number>(limit);
 
-  const { data: jobs, isFetching: isFetchingJobs } = useQuery({
-    queryKey: ["jobPostings", selectedCategory, config?.excludeSlug || null],
-    queryFn: () =>
-      fetchJobPostings(
-        selectedCategory === ALL_JOBS ? null : selectedCategory,
-        config?.excludeSlug ? config.excludeSlug : null,
-      ),
-    initialData:
-      selectedCategory === ALL_JOBS && !config?.excludeSlug
-        ? initialJobs
-        : undefined,
-    // staleTime: 60 * 1000,
-  });
-
-  const resetKey = `${selectedCategory}:${limit}`;
-  const [prevResetKey, setPrevResetKey] = useState(resetKey);
-  if (resetKey !== prevResetKey) {
-    setPrevResetKey(resetKey);
-    setVisibleCount(limit);
+  async function getJobs({ pageParam = 0 }) {
+    try {
+      return await fetchJobPostings({
+        categoryName: selectedCategory === ALL_JOBS ? null : selectedCategory,
+        exclude: config?.excludeSlug ?? null,
+        limit,
+        offset: pageParam,
+      });
+    } catch (error) {
+      console.error("Fetching job postings failed", error);
+      throw new Error("Fetching job postings failed!");
+    }
   }
 
-  const visibleJobs = jobs?.slice(0, visibleCount).filter(Boolean) as JobItem[];
-  const hasMore = jobs?.length ? visibleCount < jobs.length : false;
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isPending,
+    isFetchingNextPage,
+    isLoadingError,
+    isFetchNextPageError,
+    refetch,
+  } = useInfiniteQuery({
+    queryKey: [
+      "jobPostings",
+      selectedCategory,
+      limit,
+      config?.excludeSlug || null,
+    ],
+    initialPageParam: 0,
+    queryFn: getJobs,
+    getNextPageParam: (lastPage, allPages) => {
+      const loaded = allPages.reduce((sum, p) => {
+        const nodesLength = p?.nodes?.length ?? 0;
+        return sum + nodesLength;
+      }, 0);
+      return lastPage?.pageInfo?.total
+        ? loaded < lastPage?.pageInfo.total
+          ? loaded
+          : undefined
+        : undefined;
+    },
+    initialData:
+      selectedCategory === ALL_JOBS && !config?.excludeSlug && initialJobs
+        ? { pages: [initialJobs], pageParams: [0] }
+        : undefined,
+    refetchOnWindowFocus: false,
+  });
 
   function handleCategorySelect(category: string) {
     setSelectedCategory(category);
   }
 
   function handleLoadMore() {
-    setVisibleCount((prev) => prev + limit);
+    fetchNextPage();
   }
+
+  const jobs = data?.pages.flatMap((p) => p?.nodes ?? []) ?? [];
+  const isEmpty = !isPending && !isLoadingError && jobs.length === 0;
 
   return {
     selectedCategory,
     setSelectedCategory,
-    visibleCount,
-    setVisibleCount,
     jobs,
-    isFetchingJobs,
-    visibleJobs,
-    hasMore,
+    isEmpty,
+    isInitialLoading: isPending,
+    hasMore: hasNextPage,
+    isFetchingMore: isFetchingNextPage,
+    hasLoadError: isLoadingError,
+    hasLoadMoreError: isFetchNextPageError,
     handleCategorySelect,
     handleLoadMore,
+    handleRetry: refetch,
   };
 }

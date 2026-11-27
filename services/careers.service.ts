@@ -13,18 +13,29 @@ import {
   JobPostingsCategoriesQuery,
   JobPostingFormQuery,
 } from "@/lib/graphql/generated/graphql";
+import type { FetchJobPostingsServiceParams } from "@/types/services.types";
 
-export const getJobPostings = cache(async (categoryName: string | null) => {
+export async function getJobPostings({
+  categoryName,
+  exclude,
+  limit,
+  start,
+}: FetchJobPostingsServiceParams = {}) {
   const data = await graphql.fetch<JobPostingsQuery>({
     query: JOB_POSTING_LISTING_QUERY,
-    variables: { categoryName: categoryName ?? undefined },
+    variables: {
+      categoryName: categoryName ?? undefined,
+      exclude: exclude ?? undefined,
+      limit: limit ?? undefined,
+      start: start ?? undefined,
+    },
     next: {
       revalidate: 3600,
       tags: ["job-postings"],
     },
   });
-  return data.jobPostings;
-});
+  return data.jobPostings_connection ?? { nodes: [], pageInfo: { total: 0 } };
+}
 
 export const getJobPostingCategories = cache(async () => {
   const data = await graphql.fetch<JobPostingsCategoriesQuery>({

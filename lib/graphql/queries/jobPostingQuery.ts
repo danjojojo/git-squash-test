@@ -49,6 +49,21 @@ export const JOB_POSTING_CATEGORIES_QUERY = gql`
   }
 `;
 
+export const JOB_LISTING_SHOWN_CATEGORIES_QUERY = gql`
+  query JobListingShownCategories($status: PublicationStatus, $slug: String) {
+    pages(status: $status, filters: { slug: { eqi: $slug } }) {
+      careersContent {
+        ... on ComponentCareersJobListing {
+          __typename
+          shownCategories(pagination: { limit: 25 }) {
+            name
+          }
+        }
+      }
+    }
+  }
+`;
+
 export const JOB_POSTING_IS_OPEN_QUERY = gql`
   query JobPostingIsOpen($documentId: ID!) {
     jobPosting(documentId: $documentId) {

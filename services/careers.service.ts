@@ -6,12 +6,14 @@ import {
   JOB_POSTING_FORM_QUERY,
   JOB_POSTING_LISTING_QUERY,
   JOB_POSTING_CATEGORIES_QUERY,
+  JOB_LISTING_SHOWN_CATEGORIES_QUERY,
   JOB_POSTING_IS_OPEN_QUERY,
 } from "@/lib/graphql/queries/jobPostingQuery";
 import {
   JobPostingsQuery,
   JobPostingQuery,
   JobPostingsCategoriesQuery,
+  JobListingShownCategoriesQuery,
   JobPostingFormQuery,
 } from "@/lib/graphql/generated/graphql";
 import type { FetchJobPostingsServiceParams } from "@/types/services.types";
@@ -54,6 +56,23 @@ export const getJobPostingCategories = cache(async () => {
     },
   });
   return data.jobPostingsCategories;
+});
+
+export const getJobListingShownCategories = cache(async (slug: string) => {
+  const data = await graphql.fetch<JobListingShownCategoriesQuery>({
+    query: JOB_LISTING_SHOWN_CATEGORIES_QUERY,
+    variables: { slug },
+    next: {
+      revalidate: 3600,
+      tags: ["pages"],
+    },
+  });
+  const listing = data.pages[0]?.careersContent?.find(
+    (section) => section?.__typename === "ComponentCareersJobListing"
+  );
+  return listing?.__typename === "ComponentCareersJobListing"
+    ? listing.shownCategories
+    : undefined;
 });
 
 export const getJobPostingBySlug = cache(async (slug: string) => {

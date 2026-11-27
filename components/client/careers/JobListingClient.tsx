@@ -114,7 +114,11 @@ export function JobListingClient({
                       onClick={handleRetry}
                       disabled={isInitialLoading}
                       variant="secondary"
-                      className="fade-to-top flex w-full items-center justify-center bg-transparent lg:w-fit"
+                      className={cn(
+                        "fade-to-top flex w-full items-center justify-center bg-transparent lg:w-fit",
+                        !asMainListing &&
+                          "border-ac-white text-ac-white hover:bg-dark-blue/50"
+                      )}
                     />
                   )}
                 </div>
@@ -172,6 +176,7 @@ function ListingMessage({
 }) {
   return (
     <p
+      role="alert"
       className={cn(
         textColor === "dark" ? "text-charcoal-gray" : "text-ac-white",
         "universal-body-s flex items-center justify-center py-12"

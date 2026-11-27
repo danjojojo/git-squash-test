@@ -26,8 +26,9 @@ export async function getJobPostings({
   limit,
   start,
 }: FetchJobPostingsServiceParams = {}) {
-  const mobile = await isMobile();
-  const fallbackLimit = mobile ? LISTING_MOBILE_LIMIT : LISTING_DESKTOP_LIMIT;
+  const fallbackLimit =
+    limit ??
+    ((await isMobile()) ? LISTING_MOBILE_LIMIT : LISTING_DESKTOP_LIMIT);
   const data = await graphql.fetch<JobPostingsQuery>({
     query: JOB_POSTING_LISTING_QUERY,
     variables: {

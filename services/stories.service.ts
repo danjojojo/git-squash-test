@@ -30,8 +30,9 @@ export const getStoriesListing = cache(
     limit,
     start,
   }: StoryListingQueryParams): Promise<StoriesPage> => {
-    const mobile = await isMobile();
-    const fallbackLimit = mobile ? LISTING_MOBILE_LIMIT : LISTING_DESKTOP_LIMIT;
+    const fallbackLimit =
+      limit ??
+      ((await isMobile()) ? LISTING_MOBILE_LIMIT : LISTING_DESKTOP_LIMIT);
     const data = await graphql.fetch<StoriesListingQuery>({
       query: STORIES_LISTING_QUERY,
       variables: {

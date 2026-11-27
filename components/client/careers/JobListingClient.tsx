@@ -24,12 +24,17 @@ export function JobListingClient({
 }: JobListingClientProps) {
   const {
     selectedCategory,
-    isFetchingJobs,
-    visibleJobs,
+    isInitialLoading,
+    isFetchingMore,
+    jobs,
     hasMore,
+    hasLoadError,
+    hasLoadMoreError,
     handleLoadMore,
+    handleRetry,
+    listingMessage,
     handleCategorySelect,
-  } = useJobListing({ initialJobs, limit, config });
+  } = useJobListing({ limit, initialJobs, config });
   const { siteSettings } = useGlobal();
   const jobPostingsRoute = siteSettings?.jobPostingsRoute?.slug;
   const asMainListing = config.type === "main-listing";
@@ -80,36 +85,47 @@ export function JobListingClient({
           </div>
 
           <div className="flex flex-col gap-10 px-4 lg:px-10">
-            {isFetchingJobs ? (
-              <JobCardSkeleton />
-            ) : visibleJobs.length === 0 ? (
-              <p
-                className={cn(
-                  asMainListing ? "text-charcoal-gray" : "text-ac-white",
-                  "universal-body-s flex items-center justify-center py-12"
-                )}
-              >
-                No job listings found.
-              </p>
-            ) : (
+            <div className="flex w-full flex-col">
               <GSAPFade
+                key={selectedCategory}
                 flow="fade-to-top"
-                stagger={0.2}
+                stagger={0.1}
                 delay={0.2}
-                className="flex w-full flex-col"
               >
-                {visibleJobs.map((job) => (
+                {jobs?.map((job) => (
                   <JobCard
-                    key={job.slug}
+                    key={job?.slug}
                     job={job}
-                    href={`/${jobPostingsRoute}/${job.slug}`}
+                    href={`/${jobPostingsRoute}/${job?.slug}`}
                     className="fade-to-top"
                   />
                 ))}
               </GSAPFade>
-            )}
+              {(isInitialLoading || isFetchingMore) && <JobCardSkeleton />}
+              {listingMessage && (
+                <div className="flex w-full flex-col">
+                  <ListingMessage
+                    textColor={asMainListing ? "dark" : "white"}
+                    message={listingMessage}
+                  />
+                  {hasLoadError && (
+                    <CTA
+                      label="Retry"
+                      onClick={handleRetry}
+                      disabled={isInitialLoading}
+                      variant="secondary"
+                      className={cn(
+                        "fade-to-top flex w-full items-center justify-center bg-transparent lg:w-fit",
+                        !asMainListing &&
+                          "border-ac-white text-ac-white hover:bg-dark-blue/50"
+                      )}
+                    />
+                  )}
+                </div>
+              )}
+            </div>
 
-            {((config?.type === "main-listing" && hasMore && !isFetchingJobs) ||
+            {((config?.type === "main-listing" && hasMore) ||
               config?.type === "more-listing") && (
               <GSAPFade
                 flow="fade-to-top"
@@ -117,16 +133,21 @@ export function JobListingClient({
                 delay={0.2}
                 className="flex w-full flex-col"
               >
-                {config?.type === "main-listing" &&
-                  hasMore &&
-                  !isFetchingJobs && (
-                    <CTA
-                      label="Load More Job Listings"
-                      onClick={handleLoadMore}
-                      variant="secondary"
-                      className="fade-to-top flex w-full items-center justify-center bg-transparent lg:w-fit"
-                    />
-                  )}
+                {config?.type === "main-listing" && hasMore && (
+                  <CTA
+                    label={
+                      isFetchingMore
+                        ? "Loading..."
+                        : hasLoadMoreError
+                          ? "Retry"
+                          : "Load More Job Postings"
+                    }
+                    onClick={handleLoadMore}
+                    disabled={isFetchingMore}
+                    variant="secondary"
+                    className="fade-to-top flex w-full items-center justify-center bg-transparent lg:w-fit"
+                  />
+                )}
 
                 {config?.type === "more-listing" && (
                   <CTA
@@ -143,5 +164,25 @@ export function JobListingClient({
         </div>
       </View>
     </section>
+  );
+}
+
+function ListingMessage({
+  textColor,
+  message,
+}: {
+  textColor: "white" | "dark";
+  message: string;
+}) {
+  return (
+    <p
+      role="alert"
+      className={cn(
+        textColor === "dark" ? "text-charcoal-gray" : "text-ac-white",
+        "universal-body-s flex items-center justify-center py-12"
+      )}
+    >
+      {message}
+    </p>
   );
 }

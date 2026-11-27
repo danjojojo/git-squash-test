@@ -19,7 +19,7 @@ export interface JobListingProps {
 }
 
 export interface JobListingClientProps {
-  initialJobs: JobPostingsQuery["jobPostings"];
+  initialJobs: JobPostingsQuery["jobPostings_connection"];
   categories: JobPostingsCategoriesQuery["jobPostingsCategories"];
   limit: number;
   text?: JobListingFragmentFragment["text"];
@@ -27,7 +27,7 @@ export interface JobListingClientProps {
 }
 
 export interface UseJobListingProps {
-  initialJobs: JobPostingsQuery["jobPostings"];
+  initialJobs: JobPostingsQuery["jobPostings_connection"];
   limit: number;
   config?: JobListingConfig;
 }

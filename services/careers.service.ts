@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { isMobile } from "@/lib/ssr.util";
 import { graphql } from "@/lib/graphql/client";
 import {
   JOB_POSTING_QUERY,
@@ -13,18 +14,36 @@ import {
   JobPostingsCategoriesQuery,
   JobPostingFormQuery,
 } from "@/lib/graphql/generated/graphql";
+import type { FetchJobPostingsServiceParams } from "@/types/services.types";
+import {
+  LISTING_DESKTOP_LIMIT,
+  LISTING_MOBILE_LIMIT,
+} from "@/lib/constants/job-listing.constants";
 
-export const getJobPostings = cache(async (categoryName: string | null) => {
+export async function getJobPostings({
+  categoryName,
+  exclude,
+  limit,
+  start,
+}: FetchJobPostingsServiceParams = {}) {
+  const fallbackLimit =
+    limit ??
+    ((await isMobile()) ? LISTING_MOBILE_LIMIT : LISTING_DESKTOP_LIMIT);
   const data = await graphql.fetch<JobPostingsQuery>({
     query: JOB_POSTING_LISTING_QUERY,
-    variables: { categoryName: categoryName ?? undefined },
+    variables: {
+      categoryName: categoryName ?? undefined,
+      exclude: exclude ?? undefined,
+      limit: limit ?? fallbackLimit,
+      start: start ?? 0,
+    },
     next: {
       revalidate: 3600,
       tags: ["job-postings"],
     },
   });
-  return data.jobPostings;
-});
+  return data.jobPostings_connection ?? { nodes: [], pageInfo: { total: 0 } };
+}
 
 export const getJobPostingCategories = cache(async () => {
   const data = await graphql.fetch<JobPostingsCategoriesQuery>({

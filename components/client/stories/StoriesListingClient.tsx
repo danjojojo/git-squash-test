@@ -98,7 +98,7 @@ export function StoriesListingClient({
         <GSAPFade
           key={`${selectedCategory}-${selectedType}`}
           flow="fade-to-top"
-          stagger={0.2}
+          stagger={0.1}
           className="grid grid-cols-1 gap-5 lg:grid-cols-3"
         >
           {visibleStories.map((story) => (

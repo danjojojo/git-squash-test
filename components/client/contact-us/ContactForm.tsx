@@ -243,7 +243,8 @@ export function ContactForm({
                 >
                   Privacy Policy
                 </Link>
-                {termsAndConditionLink && (
+                {/* Client requested that if T&C is not set in CMS, it should not be displayed */}
+                {resolveLinkUrl(termsAndConditionLink) !== "#" && (
                   <>
                     {" "}
                     and{" "}

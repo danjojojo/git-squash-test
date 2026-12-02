@@ -25,7 +25,7 @@
   padding-left: 32px;
 }
 
-.ckeditor-content li > h1 {
+.ckeditor-content li > h2 {
   padding-top: 0;
 }
 
@@ -135,7 +135,7 @@
 }
 
 @media (min-width: 1024px) {
-  .stories-content h1 {
+  .stories-content h2 {
     @apply desktop-heading-xs;
     padding: 24px 0px;
   }
@@ -149,23 +149,23 @@
     @apply universal-body-l;
   }
 
-  .requirements-content h1 {
+  .requirements-content h2 {
     @apply desktop-heading-xs;
   }
 
-  .modal-content h1 {
+  .modal-content h2 {
     @apply desktop-label-l;
     color: var(--color-ayala-blue);
   }
 
-  .sub-solutions-wysiwyg-content h1 {
+  .sub-solutions-wysiwyg-content h2 {
     @apply desktop-label-l;
     color: var(--color-ayala-blue);
   }
 }
 
 @media (max-width: 1023px) {
-  .stories-content h1 {
+  .stories-content h2 {
     @apply mobile-heading-xs;
     padding: 16px 0px;
   }
@@ -181,16 +181,16 @@
     font-size: 18px !important;
   }
 
-  .requirements-content h1 {
+  .requirements-content h2 {
     @apply mobile-heading-xs;
   }
 
-  .modal-content h1 {
+  .modal-content h2 {
     @apply mobile-label-l;
     color: var(--color-ayala-blue);
   }
 
-  .sub-solutions-wysiwyg-content h1 {
+  .sub-solutions-wysiwyg-content h2 {
     @apply mobile-label-l;
     color: var(--color-ayala-blue);
   }

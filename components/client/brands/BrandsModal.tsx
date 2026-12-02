@@ -3,7 +3,7 @@
 import "@/styles/ckeditor.css";
 import Image from "next/image";
 import { X } from "lucide-react";
-import sanitizeHtml from "sanitize-html";
+import { sanitizeCkeditorHtml } from "@/lib/sanitize.util";
 import { useModal } from "@/hooks/useModal";
 import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
@@ -20,7 +20,7 @@ export function BrandsModal({ brand, trigger }: BrandsModalProps) {
 
   if (!brand) return null;
   const { title, logo, details, dateIntegrated, coreServices } = brand;
-  const sanitizedContent = details ? sanitizeHtml(details).trim() : null;
+  const sanitizedContent = details ? sanitizeCkeditorHtml(details).trim() : null;
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>

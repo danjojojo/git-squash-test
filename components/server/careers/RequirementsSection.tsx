@@ -1,5 +1,5 @@
 import "@/styles/ckeditor.css";
-import sanitizeHtml from "sanitize-html";
+import { sanitizeCkeditorHtml } from "@/lib/sanitize.util";
 import { Overline } from "@/components/shared/Overline";
 import type { JobPostingQuery } from "@/lib/graphql/generated/graphql";
 
@@ -27,7 +27,7 @@ export function RequirementsSection({
                 <div
                   className="ckeditor-content requirements-content universal-body-l text-charcoal-gray"
                   dangerouslySetInnerHTML={{
-                    __html: sanitizeHtml(req.content),
+                    __html: sanitizeCkeditorHtml(req.content),
                   }}
                 />
               )}

@@ -8,7 +8,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import sanitizeHtml from "sanitize-html";
+import { sanitizeCkeditorHtml } from "@/lib/sanitize.util";
 import { View } from "@/components/layout/View";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { resolveMediaFormatUrl } from "@/lib/url.util";
@@ -67,7 +67,7 @@ export function SubSolutionsWysiwyg({ data }: SubSolutionsWysiwygProps) {
                     className="ckeditor-content sub-solutions-wysiwyg-content lg:desktop-label-s mobile-label-s text-charcoal-gray"
                     dangerouslySetInnerHTML={{
                       __html: solution?.wysiwyg
-                        ? sanitizeHtml(solution.wysiwyg).trim()
+                        ? sanitizeCkeditorHtml(solution.wysiwyg).trim()
                         : "",
                     }}
                   />

@@ -24,7 +24,6 @@ export function StoryTemplate({ data, title, landing }: StoryTemplateProps) {
       <StoryHero
         overline={data?.category?.name}
         title={data?.title}
-        subtitle={data?.publishedDate as string}
         breadcrumbs={[
           { label: title, href: `/${landing}` },
           { label: data.title },

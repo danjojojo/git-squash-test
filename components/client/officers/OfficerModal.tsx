@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { resolveMediaFormatUrl } from "@/lib/url.util";
 import type { OfficerFragmentFragment } from "@/lib/graphql/generated/graphql";
+import "@/styles/ckeditor.css";
 
 interface OfficerModalProps {
   officer: OfficerFragmentFragment;
@@ -80,7 +81,7 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
               </div>
 
               <div
-                className="universal-body-m text-charcoal-gray whitespace-pre-line"
+                className="ckeditor-content modal-content universal-body-m text-charcoal-gray whitespace-pre-line"
                 dangerouslySetInnerHTML={{
                   __html: sanitizedContent ?? "No available content.",
                 }}

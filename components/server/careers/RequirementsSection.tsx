@@ -25,7 +25,7 @@ export function RequirementsSection({
               {req?.overline && <Overline text={req.overline} variant="dark" />}
               {req?.content && (
                 <div
-                  className="requirements-content universal-body-l text-charcoal-gray"
+                  className="ckeditor-content requirements-content universal-body-l text-charcoal-gray"
                   dangerouslySetInnerHTML={{
                     __html: sanitizeHtml(req.content),
                   }}

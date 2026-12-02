@@ -1,35 +1,31 @@
-/* Requirements HTML content from CKEditor */
 @reference "./globals.css";
 
-.requirements-content p {
-  margin-bottom: 0;
-}
-
-.requirements-content ul,
-.requirements-content ol {
+/* Shared list styles for all CKEditor HTML content */
+.ckeditor-content ul,
+.ckeditor-content ol {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 8px;
 }
 
-.requirements-content li {
+.ckeditor-content li {
   position: relative;
 }
 
-.requirements-content li > ul,
-.requirements-content li > ol {
+.ckeditor-content li > ul,
+.ckeditor-content li > ol {
   margin-top: 12px;
-  gap: 12px;
+  gap: 8px;
 }
 
-.requirements-content ul > li {
-  padding-left: 23px;
+.ckeditor-content ul > li {
+  padding-left: 32px;
 }
 
-.requirements-content ul > li::before {
+.ckeditor-content ul > li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -42,77 +38,96 @@
   background-color: var(--color-ac-orange);
 }
 
-.requirements-content li ul > li::before,
-.requirements-content li li li li ul > li::before,
-.requirements-content li li li li li li li ul > li::before {
+.ckeditor-content li ul > li::before,
+.ckeditor-content li li li li ul > li::before,
+.ckeditor-content li li li li li li li ul > li::before {
   border-radius: 9999px;
   background-color: transparent;
 }
 
-.requirements-content li li ul > li::before,
-.requirements-content li li li li li ul > li::before,
-.requirements-content li li li li li li li li ul > li::before {
+.ckeditor-content li li ul > li::before,
+.ckeditor-content li li li li li ul > li::before,
+.ckeditor-content li li li li li li li li ul > li::before {
   border-radius: 0;
   background-color: var(--color-ac-orange);
 }
 
-.requirements-content li li li ul > li::before,
-.requirements-content li li li li li li ul > li::before {
+.ckeditor-content li li li ul > li::before,
+.ckeditor-content li li li li li li ul > li::before {
   border-radius: 9999px;
   background-color: var(--color-ac-orange);
 }
 
-.requirements-content ol {
-  counter-reset: requirements-counter;
+.ckeditor-content ol {
+  counter-reset: ckeditor-list-counter;
+  --ckeditor-list-marker: decimal;
 }
 
-.requirements-content ol > li {
-  counter-increment: requirements-counter;
+.ckeditor-content ol ol {
+  --ckeditor-list-marker: lower-alpha;
+}
+
+.ckeditor-content ol ol ol {
+  --ckeditor-list-marker: lower-roman;
+}
+
+.ckeditor-content ol ol ol ol {
+  --ckeditor-list-marker: upper-alpha;
+}
+
+.ckeditor-content ol ol ol ol ol {
+  --ckeditor-list-marker: upper-roman;
+}
+
+.ckeditor-content ol > li {
+  counter-increment: ckeditor-list-counter;
   padding-left: 28px;
 }
 
-.requirements-content ol > li::before {
-  content: counter(requirements-counter) ".";
+.ckeditor-content ol > li::before {
+  content: counter(ckeditor-list-counter, var(--ckeditor-list-marker)) ".";
   position: absolute;
   left: 0;
   top: 0;
   color: var(--color-ac-orange);
 }
 
-/* Stories HTML content from CKEditor */
-.stories-content ol li {
-  counter-increment: stories-counter;
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
+.ckeditor-content ol:not(ol ol) > li {
+  padding-left: 44px;
 }
 
-.stories-content ul li::before {
-  content: "";
-  flex-shrink: 0;
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background-color: var(--color-ac-orange);
-}
-
-.stories-content a {
-  text-decoration: underline;
-}
-
-.stories-content ol li::before {
+.ckeditor-content ol:not(ol ol) > li::before {
   @apply universal-body-l;
   font-size: 16px !important;
-  content: counter(stories-counter);
+  content: counter(ckeditor-list-counter);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
   width: 28px;
   height: 28px;
   border-radius: 9999px;
   background-color: var(--color-ac-orange);
   color: white;
+}
+
+/* Requirements HTML content from CKEditor */
+.requirements-content p {
+  margin-bottom: 0;
+}
+
+/* Stories HTML content from CKEditor */
+.stories-content a {
+  text-decoration: underline;
+}
+
+.stories-content ul,
+.stories-content ol {
+  padding: 24px 0px;
+}
+
+.stories-content li > ul,
+.stories-content li > ol {
+  padding: 0px;
 }
 
 @media (min-width: 1024px) {
@@ -126,33 +141,26 @@
     padding: 24px 0px;
   }
 
-  .stories-content ul {
+  .stories-content li {
     @apply universal-body-l;
-    padding: 24px 0px;
-    display: flex;
-    align-items: start;
-    flex-direction: column;
-    gap: 8px;
   }
 
-  .stories-content ol {
-    @apply universal-body-l;
-    padding: 24px 0px;
-    counter-reset: stories-counter;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  .requirements-content h1 {
+    @apply desktop-heading-xs;
   }
 
-  .stories-content ul li {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8.8px;
+  .modal-content h1 {
+    @apply desktop-label-l;
+    color: var(--color-ayala-blue);
+  }
+
+  .sub-solutions-wysiwyg-content h1 {
+    @apply desktop-label-l;
+    color: var(--color-ayala-blue);
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .stories-content h1 {
     @apply mobile-heading-xs;
     padding: 16px 0px;
@@ -164,89 +172,65 @@
     font-size: 18px !important;
   }
 
-  .stories-content ul {
-    padding: 16px 0px;
-    display: flex;
-    align-items: start;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .stories-content ol {
-    padding: 16px 0px;
-    counter-reset: stories-counter;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .stories-content ul li {
-    display: flex;
-    align-items: flex-start;
+  .stories-content li {
+    @apply universal-body-l;
     font-size: 18px !important;
-    gap: 8.8px;
   }
 
-  .stories-content ul li::before {
-    margin-top: 10px;
+  .requirements-content h1 {
+    @apply mobile-heading-xs;
   }
 
-  .stories-content ol li {
-    font-size: 18px !important;
+  .modal-content h1 {
+    @apply mobile-label-l;
+    color: var(--color-ayala-blue);
+  }
+
+  .sub-solutions-wysiwyg-content h1 {
+    @apply mobile-label-l;
+    color: var(--color-ayala-blue);
+  }
+
+  .sub-solutions-wysiwyg-content ul > li {
+    padding-left: 20px;
+  }
+
+  .sub-solutions-wysiwyg-content ol:not(ol ol) > li::before {
+    width: 20px;
+    height: 20px;
+    font-size: 14px !important;
+  }
+
+  .sub-solutions-wysiwyg-content ol:not(ol ol) > li {
+    padding-left: 32px;
   }
 }
 
-/* Brands HTML content from CKEditor */
-@media (min-width: 1024px) {
-  .brands-content h1 {
-    @apply desktop-label-l;
-    color: var(--color-ayala-blue);
-    margin-bottom: 24px;
-  }
+.modal-content,
+.requirements-content,
+.sub-solutions-wysiwyg-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-@media (max-width: 1024px) {
-  .brands-content h1 {
-    @apply mobile-label-m;
-    color: var(--color-ayala-blue);
-    margin-bottom: 24px;
-  }
+.modal-content ol:not(ol ol) > li::before {
+  width: 20px;
+  height: 20px;
+  font-size: 14px !important;
+}
+
+.modal-content ol:not(ol ol) > li {
+  padding-left: 32px;
+}
+
+.modal-content ul > li {
+  padding-left: 20px;
 }
 
 /* Sub Solutions WYSIWYG content */
 .sub-solutions-wysiwyg-content p {
   margin-bottom: 0;
-}
-
-.sub-solutions-wysiwyg-content ol {
-  list-style: decimal;
-  padding-left: 1.5em;
-}
-
-.sub-solutions-wysiwyg-content ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.sub-solutions-wysiwyg-content ul > li {
-  position: relative;
-  padding-left: 15px;
-}
-
-.sub-solutions-wysiwyg-content ul > li::before {
-  content: "";
-  width: 7px;
-  min-height: 7px;
-  border-radius: 9999px;
-  background-color: var(--color-ac-orange);
-  position: absolute;
-  left: 0;
-  top: 11px;
-  flex-shrink: 0;
 }
 
 .sub-solutions-wysiwyg-content a {

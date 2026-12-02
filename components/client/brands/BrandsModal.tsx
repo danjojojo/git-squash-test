@@ -78,7 +78,7 @@ export function BrandsModal({ brand, trigger }: BrandsModalProps) {
             {/* Right panel – name, position, content */}
             <div className="custom-scrollbar flex flex-col gap-4 overflow-y-auto px-6 pt-4 pb-8 lg:flex-1 lg:pt-10">
               <div
-                className="brands-content universal-body-m text-charcoal-gray whitespace-pre-line"
+                className="ckeditor-content modal-content universal-body-m text-charcoal-gray whitespace-pre-line"
                 dangerouslySetInnerHTML={{
                   __html: sanitizedContent ?? "No available content.",
                 }}

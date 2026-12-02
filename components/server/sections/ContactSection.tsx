@@ -1,5 +1,4 @@
 import { View } from "@/components/layout/View";
-import { resolveLinkUrl } from "@/lib/url.util";
 import { ContactInfo } from "@/components/client/contact-us/ContactInfo";
 import { ContactForm } from "@/components/client/contact-us/ContactForm";
 import type { ContactSectionProps } from "@/types/sections/contact.types";
@@ -18,8 +17,8 @@ export function ContactSection({ data }: ContactSectionProps) {
             title={contactUsForm?.text?.title ?? "Send Us a Message"}
             subtitle={contactUsForm?.text?.subtitle}
             ctaLabel={contactUsForm?.ctaLabel}
-            privacyPolicyHref={resolveLinkUrl(contactUsForm?.privacyPolicyLink)}
-            termsHref={resolveLinkUrl(contactUsForm?.termsAndConditionLink)}
+            privacyPolicyLink={contactUsForm?.privacyPolicyLink}
+            termsAndConditionLink={contactUsForm?.termsAndConditionLink}
           />
         </div>
       </View>

@@ -1,7 +1,9 @@
+import { LinkFragmentFragment } from "@/lib/graphql/generated/graphql";
+
 export interface ContactFormProps {
   title: string;
   subtitle?: string | null;
   ctaLabel?: string | null;
-  privacyPolicyHref: string;
-  termsHref: string;
+  privacyPolicyLink?: LinkFragmentFragment | null;
+  termsAndConditionLink?: LinkFragmentFragment | null;
 }

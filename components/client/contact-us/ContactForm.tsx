@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 import { Controller } from "react-hook-form";
 import { CTA } from "@/components/shared/CTA";
+import { resolveLinkUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { useContactForm } from "@/hooks/useContactForm";
 import { FieldError } from "@/components/form/FieldError";
@@ -19,8 +20,8 @@ export function ContactForm({
   title,
   subtitle,
   ctaLabel,
-  privacyPolicyHref,
-  termsHref,
+  privacyPolicyLink,
+  termsAndConditionLink,
 }: ContactFormProps) {
   const {
     errors,
@@ -235,17 +236,21 @@ export function ContactForm({
               <span className="universal-body-m text-charcoal-gray">
                 I have read and agreed to the{" "}
                 <Link
-                  href={privacyPolicyHref}
+                  href={resolveLinkUrl(privacyPolicyLink) ?? "#"}
+                  target={privacyPolicyLink?.newTab ? "_blank" : undefined}
+                  rel={privacyPolicyLink?.newTab ? "noopener noreferrer" : undefined}
                   className="text-ayala-blue underline underline-offset-2 hover:opacity-80"
                 >
                   Privacy Policy
                 </Link>
-                {termsHref !== "#" && (
+                {termsAndConditionLink && (
                   <>
                     {" "}
                     and{" "}
                     <Link
-                      href={termsHref}
+                      href={resolveLinkUrl(termsAndConditionLink)}
+                      target={termsAndConditionLink?.newTab ? "_blank" : undefined}
+                      rel={termsAndConditionLink?.newTab ? "noopener noreferrer" : undefined}
                       className="text-ayala-blue underline underline-offset-2 hover:opacity-80"
                     >
                       Terms and Conditions

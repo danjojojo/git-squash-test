@@ -25,6 +25,10 @@
   padding-left: 32px;
 }
 
+.ckeditor-content li > h1 {
+  padding-top: 0;
+}
+
 .ckeditor-content ul > li::before {
   content: "";
   position: absolute;

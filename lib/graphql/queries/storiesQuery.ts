@@ -66,7 +66,6 @@ export const STORY_QUERY = gql`
       featuredImage {
         ...MediaFragment
       }
-      publishedDate
       category {
         name
       }

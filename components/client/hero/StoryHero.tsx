@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { View } from "@/components/layout/View";
-import { displayDate } from "@/lib/timezone.util";
 import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { GSAPFade } from "@/components/shared/GSAPFade";
 import { Overline } from "@/components/shared/Overline";
@@ -11,7 +10,7 @@ import { VerticalLine } from "@/lib/lines/vertical-line-util";
 import type { SecondaryHeroProps } from "@/types/hero/secondary-hero.types";
 
 export function StoryHero(props: SecondaryHeroProps) {
-  const { breadcrumbs, overline, title, subtitle, featuredImage } = props;
+  const { breadcrumbs, overline, title, featuredImage } = props;
 
   return (
     <section className="bg-ayala-blue border-ac-white relative w-full border-b">
@@ -37,12 +36,6 @@ export function StoryHero(props: SecondaryHeroProps) {
                   {title}
                 </h1>
               </div>
-
-              {subtitle && (
-                <p className="desktop-label-s text-ac-white fade-to-top">
-                  {displayDate(subtitle)}
-                </p>
-              )}
             </div>
             {featuredImage && (
               <div className="fade-to-top border-ac-white relative z-3 mt-10 h-[211px] w-full border lg:h-[377px] lg:max-w-[670px]">

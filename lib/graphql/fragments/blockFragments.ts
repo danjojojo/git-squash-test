@@ -55,6 +55,7 @@ export const IMAGE_TEXT_FRAGMENT = gql`
     }
     backgroundVariant
     imageTextAlignment: alignment
+    imageFit
   }
   ${TEXT.OPTIONAL_OVERLINE_TITLE_SUBTITLE_FRAGMENT}
   ${GLOBAL.CTA_FRAGMENT}

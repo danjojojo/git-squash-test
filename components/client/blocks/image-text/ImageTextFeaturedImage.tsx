@@ -15,12 +15,14 @@ export function ImageTextFeaturedImage({ data }: ImageTextSectionProps) {
     featuredImage,
     imageTextAlignment,
     backgroundVariant,
+    imageFit,
   } = data;
 
   const isTextRight = imageTextAlignment === "Left";
   const imageFirst = !isTextRight;
   const imagePadding = imageFirst ? "lg:p-6 lg:pl-0" : "lg:p-6 lg:pr-0";
   const isBgWhite = backgroundVariant === "White";
+  const isImageContain = imageFit === "contain";
 
   return (
     <section
@@ -48,7 +50,11 @@ export function ImageTextFeaturedImage({ data }: ImageTextSectionProps) {
             src={resolveMediaFormatUrl(featuredImage, "medium")}
             alt={featuredImage.alternativeText ?? ""}
             fill
-            className={cn(imagePadding, "fade-to-top object-cover")}
+            className={cn(
+              imagePadding,
+              "fade-to-top",
+              isImageContain ? "object-contain" : "object-cover"
+            )}
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
         </GSAPFade>

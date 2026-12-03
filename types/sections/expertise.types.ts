@@ -9,5 +9,8 @@ export interface ExpertiseSectionProps {
 
 export interface ExpertiseProps {
   data: ExpertiseFragmentFragment;
-  industries: IndustriesListingQuery["industries"];
+  industries: (Omit<
+    NonNullable<IndustriesListingQuery["industries"][number]>,
+    "overline"
+  > | null)[];
 }

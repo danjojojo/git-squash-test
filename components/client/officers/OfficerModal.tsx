@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { X } from "lucide-react";
-import sanitizeHtml from "sanitize-html";
+import { sanitizeCkeditorHtml } from "@/lib/sanitize.util";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { useModal } from "@/hooks/useModal";
 import {
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { resolveMediaFormatUrl } from "@/lib/url.util";
 import type { OfficerFragmentFragment } from "@/lib/graphql/generated/graphql";
+import "@/styles/ckeditor.css";
 
 interface OfficerModalProps {
   officer: OfficerFragmentFragment;
@@ -23,7 +24,7 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
   const { isOpen, setIsOpen } = useModal();
   if (!officer) return null;
   const { name, position, dateAppointed, details, profilePicture } = officer;
-  const sanitizedContent = details ? sanitizeHtml(details).trim() : null;
+  const sanitizedContent = details ? sanitizeCkeditorHtml(details).trim() : null;
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -80,7 +81,7 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
               </div>
 
               <div
-                className="universal-body-m text-charcoal-gray whitespace-pre-line"
+                className="ckeditor-content modal-content universal-body-m text-charcoal-gray whitespace-pre-line"
                 dangerouslySetInnerHTML={{
                   __html: sanitizedContent ?? "No available content.",
                 }}

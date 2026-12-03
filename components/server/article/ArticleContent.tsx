@@ -1,5 +1,5 @@
 import "@/styles/ckeditor.css";
-import sanitizeHtml from "sanitize-html";
+import { sanitizeCkeditorHtml } from "@/lib/sanitize.util";
 import type { ArticleContentProps } from "@/types/article/article-content.types";
 
 export function ArticleContent({ data }: ArticleContentProps) {
@@ -9,9 +9,9 @@ export function ArticleContent({ data }: ArticleContentProps) {
   return (
     <section className="relative px-4 lg:px-0">
       <div
-        className="stories-content text-charcoal-gray"
+        className="ckeditor-content stories-content text-charcoal-gray"
         dangerouslySetInnerHTML={{
-          __html: sanitizeHtml(content),
+          __html: sanitizeCkeditorHtml(content),
         }}
       ></div>
     </section>

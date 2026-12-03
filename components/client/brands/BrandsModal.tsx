@@ -3,7 +3,7 @@
 import "@/styles/ckeditor.css";
 import Image from "next/image";
 import { X } from "lucide-react";
-import sanitizeHtml from "sanitize-html";
+import { sanitizeCkeditorHtml } from "@/lib/sanitize.util";
 import { useModal } from "@/hooks/useModal";
 import { resolveMediaFormatUrl } from "@/lib/url.util";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
@@ -20,7 +20,7 @@ export function BrandsModal({ brand, trigger }: BrandsModalProps) {
 
   if (!brand) return null;
   const { title, logo, details, dateIntegrated, coreServices } = brand;
-  const sanitizedContent = details ? sanitizeHtml(details).trim() : null;
+  const sanitizedContent = details ? sanitizeCkeditorHtml(details).trim() : null;
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -78,7 +78,7 @@ export function BrandsModal({ brand, trigger }: BrandsModalProps) {
             {/* Right panel – name, position, content */}
             <div className="custom-scrollbar flex flex-col gap-4 overflow-y-auto px-6 pt-4 pb-8 lg:flex-1 lg:pt-10">
               <div
-                className="brands-content universal-body-m text-charcoal-gray whitespace-pre-line"
+                className="ckeditor-content modal-content universal-body-m text-charcoal-gray whitespace-pre-line"
                 dangerouslySetInnerHTML={{
                   __html: sanitizedContent ?? "No available content.",
                 }}

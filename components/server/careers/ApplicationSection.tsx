@@ -1,5 +1,4 @@
 import { getJobPostingForm } from "@/services/careers.service";
-import { resolveLinkUrl } from "@/lib/url.util";
 import { JobApplicationForm } from "@/components/client/careers/JobApplicationForm";
 
 interface ApplicationSectionProps {
@@ -37,8 +36,6 @@ export async function ApplicationSection({
   const formData = await getJobPostingForm();
   const formConfig = formData?.jobPostingForm;
 
-  const privacyPolicyHref = resolveLinkUrl(formConfig?.privacyPolicyLink);
-  const termsHref = resolveLinkUrl(formConfig?.termsAndConditionLink);
   const disclaimer =
     formConfig?.disclaimer ??
     "* Your personal data is collected and processed in accordance with the Data Privacy Act of 2012 (RA 10173). AC Logistics International is committed to protecting your information. For concerns, contact our Data Protection Officer at privacy@aclogistics.com.";
@@ -61,8 +58,8 @@ export async function ApplicationSection({
         <div className="bg-white p-6 lg:p-12">
           <JobApplicationForm
             jobPostingId={jobPostingId}
-            privacyPolicyHref={privacyPolicyHref}
-            termsHref={termsHref}
+            privacyPolicyLink={formConfig?.privacyPolicyLink}
+            termsAndConditionLink={formConfig?.termsAndConditionLink}
           />
         </div>
 

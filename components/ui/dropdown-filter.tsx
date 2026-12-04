@@ -96,7 +96,9 @@ export function DropdownFilter({
             "border-light-gray bg-ac-white flex cursor-pointer items-center justify-between border px-[17px] py-[13px] transition-colors outline-none",
             "disabled:cursor-not-allowed disabled:opacity-50",
             "hover:border-neutral-gray",
-            error ? "border-dark-orange" : "",
+            error
+              ? "!border-dark-orange focus:!border-dark-orange"
+              : "focus:border-deep-blue",
             className || "w-full lg:w-[182px]"
           )}
         >
@@ -142,7 +144,7 @@ export function DropdownFilter({
                   <SelectPrimitive.Item
                     key={option.value}
                     value={option.value}
-                    className="border-light-gray universal-body-m text-deep-blue cursor-pointer border-b px-4 py-3 outline-none last:border-b-0 hover:bg-gray-50 data-highlighted:bg-gray-50"
+                    className="border-light-gray focus:border-deep-blue universal-body-m text-deep-blue cursor-pointer border-b px-4 py-3 outline-none last:border-b-0 hover:bg-gray-50 focus:border data-highlighted:bg-gray-50"
                   >
                     <SelectPrimitive.ItemText>
                       {option.label}

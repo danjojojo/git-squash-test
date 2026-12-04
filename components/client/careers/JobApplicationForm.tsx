@@ -1,22 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { CheckCircle } from "lucide-react";
 import { Controller } from "react-hook-form";
 import { CTA } from "@/components/shared/CTA";
+import { resolveLinkUrl } from "@/lib/url.util";
 import { FieldError } from "@/components/form/FieldError";
 import { FileUpload } from "@/components/form/FileUpload";
 import { useJobApplication } from "@/hooks/useJobApplication";
 import { useShowRecaptchaBadge } from "@/hooks/useShowRecaptchaBadge";
 import type { JobApplicationFormProps } from "@/types/careers/job-application-form.types";
 
-const inputClass =
-  "w-full border border-light-gray bg-white px-[17px] py-[13px] universal-body-m text-deep-blue placeholder:text-deep-blue/50 outline-none focus:border-deep-blue transition-colors [&:-webkit-autofill]:shadow-[0_0_0_1000px_white_inset] [&:-webkit-autofill]:[-webkit-text-fill-color:#10173b] disabled:cursor-not-allowed disabled:opacity-50";
+const inputClass = (hasError: boolean) =>
+  cn(
+    "w-full border border-light-gray bg-white px-[17px] py-[13px] universal-body-m text-deep-blue placeholder:text-deep-blue/50 outline-none focus:border-deep-blue transition-colors [&:-webkit-autofill]:shadow-[0_0_0_1000px_white_inset] [&:-webkit-autofill]:[-webkit-text-fill-color:#10173b] disabled:cursor-not-allowed disabled:opacity-50",
+    hasError && "border-dark-orange focus:border-dark-orange"
+  );
 
 export function JobApplicationForm({
   jobPostingId,
-  privacyPolicyHref,
-  termsHref,
+  privacyPolicyLink,
+  termsAndConditionLink,
 }: JobApplicationFormProps) {
   const {
     submitted,
@@ -67,7 +72,7 @@ export function JobApplicationForm({
             {...register("completeName")}
             type="text"
             placeholder="Juan dela Cruz"
-            className={inputClass}
+            className={inputClass(!!errors.completeName)}
             aria-invalid={!!errors.completeName}
             disabled={isSubmitting}
           />
@@ -89,7 +94,7 @@ export function JobApplicationForm({
             {...register("emailAddress")}
             type="email"
             placeholder="juan@email.com"
-            className={inputClass}
+            className={inputClass(!!errors.emailAddress)}
             aria-invalid={!!errors.emailAddress}
             disabled={isSubmitting}
           />
@@ -111,7 +116,7 @@ export function JobApplicationForm({
             {...register("mobileNumber")}
             type="tel"
             placeholder="+63 9XX XXX XXXX"
-            className={inputClass}
+            className={inputClass(!!errors.mobileNumber)}
             aria-invalid={!!errors.mobileNumber}
             disabled={isSubmitting}
           />
@@ -127,7 +132,7 @@ export function JobApplicationForm({
             {...register("linkedInProfile")}
             type="url"
             placeholder="linkedin.com/in/yourprofile"
-            className={inputClass}
+            className={inputClass(false)}
             disabled={isSubmitting}
           />
           <FieldError message={errors.linkedInProfile?.message} />
@@ -179,7 +184,13 @@ export function JobApplicationForm({
                 aria-invalid={!!errors.consentPrivacy}
                 disabled={isSubmitting}
               />
-              <div className="border-light-gray peer-checked:border-ayala-blue peer-checked:bg-ayala-blue pointer-events-none size-4 rounded-[2px] border bg-white transition-colors" />
+              <div
+                className={cn(
+                  "border-light-gray peer-checked:border-ayala-blue peer-checked:bg-ayala-blue peer-focus:border-deep-blue peer-checked:peer-focus:border-deep-blue pointer-events-none size-4 rounded-[2px] border bg-white transition-colors",
+                  !!errors.consentPrivacy &&
+                    "border-dark-orange peer-focus:border-dark-orange peer-checked:peer-focus:border-dark-orange"
+                )}
+              />
               <svg
                 className="pointer-events-none absolute inset-0 m-auto hidden size-2.5 text-white peer-checked:block"
                 viewBox="0 0 10 8"
@@ -198,17 +209,29 @@ export function JobApplicationForm({
             <span className="universal-body-m text-charcoal-gray">
               I have read and agreed to the{" "}
               <Link
-                href={privacyPolicyHref}
+                href={resolveLinkUrl(privacyPolicyLink) ?? "#"}
+                target={privacyPolicyLink?.newTab ? "_blank" : undefined}
+                rel={
+                  privacyPolicyLink?.newTab ? "noopener noreferrer" : undefined
+                }
                 className="text-ayala-blue underline underline-offset-2 hover:opacity-80"
               >
                 Privacy Policy
               </Link>
-              {termsHref !== "#" && (
+              {resolveLinkUrl(termsAndConditionLink) !== "#" && (
                 <>
                   {" "}
                   and{" "}
                   <Link
-                    href={termsHref}
+                    href={resolveLinkUrl(termsAndConditionLink)}
+                    target={
+                      termsAndConditionLink?.newTab ? "_blank" : undefined
+                    }
+                    rel={
+                      termsAndConditionLink?.newTab
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     className="text-ayala-blue underline underline-offset-2 hover:opacity-80"
                   >
                     Terms and Conditions
@@ -221,7 +244,16 @@ export function JobApplicationForm({
               </span>
             </span>
           </label>
-          <FieldError message={errors.consentPrivacy?.message} />
+          <FieldError
+            message={
+              resolveLinkUrl(termsAndConditionLink) === "#"
+                ? errors.consentPrivacy?.message?.replace(
+                    " and Terms and Conditions",
+                    ""
+                  )
+                : errors.consentPrivacy?.message
+            }
+          />
         </div>
 
         {/* Consent: Accuracy */}
@@ -235,7 +267,13 @@ export function JobApplicationForm({
                 aria-invalid={!!errors.consentAccuracy}
                 disabled={isSubmitting}
               />
-              <div className="border-light-gray peer-checked:border-ayala-blue peer-checked:bg-ayala-blue pointer-events-none size-4 rounded-[2px] border bg-white transition-colors" />
+              <div
+                className={cn(
+                  "border-light-gray peer-checked:border-ayala-blue peer-checked:bg-ayala-blue peer-focus:border-deep-blue peer-checked:peer-focus:border-deep-blue pointer-events-none size-4 rounded-[2px] border bg-white transition-colors",
+                  !!errors.consentAccuracy &&
+                    "border-dark-orange peer-focus:border-dark-orange peer-checked:peer-focus:border-dark-orange"
+                )}
+              />
               <svg
                 className="pointer-events-none absolute inset-0 m-auto hidden size-2.5 text-white peer-checked:block"
                 viewBox="0 0 10 8"

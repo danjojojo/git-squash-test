@@ -86,7 +86,7 @@ export function FileUpload({
             !disabled && isDragging
               ? "border-ayala-blue bg-light-blue"
               : "border-light-gray hover:border-deep-blue",
-            error ? "border-dark-orange" : "",
+            error ? "!border-dark-orange" : "",
           ]
             .filter(Boolean)
             .join(" ")}

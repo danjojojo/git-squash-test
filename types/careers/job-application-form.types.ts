@@ -1,5 +1,7 @@
+import { LinkFragmentFragment } from "@/lib/graphql/generated/graphql";
+
 export interface JobApplicationFormProps {
   jobPostingId: string;
-  privacyPolicyHref: string;
-  termsHref: string;
+  privacyPolicyLink?: LinkFragmentFragment | null;
+  termsAndConditionLink?: LinkFragmentFragment | null;
 }

@@ -238,9 +238,13 @@ export const EXPERTISE_FRAGMENT = gql`
     cta {
       ...CTAFragment
     }
+    industries(pagination: { limit: 25 }) {
+      ...IndustryFragment
+    }
   }
   ${TEXT.OVERLINE_TITLE_SUBTITLE_FRAGMENT}
   ${GLOBAL.CTA_FRAGMENT}
+  ${COLLECTION.INDUSTRY_FRAGMENT}
 `;
 
 export const CASE_STUDY_FEATURES_FRAGMENT = gql`

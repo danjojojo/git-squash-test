@@ -43,13 +43,16 @@ export function Expertise({ data, industries }: ExpertiseProps) {
           stagger={0.2}
           className="flex flex-row flex-wrap items-center justify-center gap-5"
         >
-          {industries?.map((industry, index) => (
-            <IndustryCard
-              key={index}
-              data={industry}
-              className="fade-to-top relative z-3"
-            />
-          ))}
+          {industries?.map((industry, index) => {
+            if (!industry) return null;
+            return (
+              <IndustryCard
+                key={index}
+                data={industry}
+                className="fade-to-top relative z-3"
+              />
+            );
+          })}
         </GSAPFade>
       )}
     </View>

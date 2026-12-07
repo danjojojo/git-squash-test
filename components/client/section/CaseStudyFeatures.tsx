@@ -107,7 +107,7 @@ export function CaseStudyFeatures({ data, variant }: CaseStudyFeaturesProps) {
                       alt={story?.title ?? `Small Card Image ${index + 1}`}
                       height={150}
                       width={230}
-                      className="h-[92px] max-w-[164px] object-cover lg:h-[150px] lg:max-w-[230px]"
+                      className="h-[92px] w-[164px] shrink-0 object-cover lg:h-[150px] lg:w-[230px]"
                     />
                   )}
                   <div className="group-hover:decoration-deep-blue flex flex-col gap-2 group-hover:underline">

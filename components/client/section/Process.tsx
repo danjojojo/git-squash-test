@@ -10,7 +10,7 @@ export function Process({ data }: ProcessProps) {
   const { text, processes } = data;
 
   return (
-    <View className="relative mx-auto flex w-full flex-col justify-between gap-16 px-4 pt-10 lg:flex-row lg:gap-0 lg:px-10 lg:pt-20">
+    <View className="relative mx-auto flex w-full flex-col justify-between gap-16 px-4 pt-10 md:flex-row lg:flex-row lg:gap-0 lg:px-10 lg:pt-20">
       <VerticalLine />
       <GSAPFade
         flow="fade-to-top"

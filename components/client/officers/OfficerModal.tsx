@@ -24,7 +24,9 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
   const { isOpen, setIsOpen } = useModal();
   if (!officer) return null;
   const { name, position, dateAppointed, details, profilePicture } = officer;
-  const sanitizedContent = details ? sanitizeCkeditorHtml(details).trim() : null;
+  const sanitizedContent = details
+    ? sanitizeCkeditorHtml(details).trim()
+    : null;
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -53,7 +55,7 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
             <div className="flex flex-col items-center gap-4 p-6 lg:w-[280px] lg:shrink-0 lg:justify-start lg:pt-10">
               <div className="relative size-48 shrink-0 overflow-hidden rounded-full lg:size-52">
                 <Image
-                  src={resolveMediaFormatUrl(profilePicture, 'small')}
+                  src={resolveMediaFormatUrl(profilePicture, "small")}
                   alt={profilePicture.alternativeText ?? name}
                   fill
                   className="object-cover"
@@ -61,14 +63,16 @@ export function OfficerModal({ officer, trigger }: OfficerModalProps) {
                 />
               </div>
 
-              <div className="flex flex-col items-center gap-1 text-center">
-                <span className="universal-body-s text-ayala-blue">
-                  Date Appointed
-                </span>
-                <span className="universal-body-m text-charcoal-gray">
-                  {dateAppointed}
-                </span>
-              </div>
+              {dateAppointed && (
+                <div className="flex flex-col items-center gap-1 text-center">
+                  <span className="universal-body-s text-ayala-blue">
+                    Date Appointed
+                  </span>
+                  <span className="universal-body-m text-charcoal-gray">
+                    {dateAppointed}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Right panel – name, position, content */}

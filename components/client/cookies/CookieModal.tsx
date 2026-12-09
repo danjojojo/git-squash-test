@@ -26,7 +26,7 @@ export function CookieModal() {
       className="fixed right-0 bottom-0 z-50 flex items-center justify-center p-6 opacity-0"
     >
       {/* Modal content */}
-      <div className="fade-to-top relative w-full bg-white p-6 shadow-xl md:max-w-[440px] lg:max-w-[440px]">
+      <div className="fade-to-top relative w-full bg-white p-6 shadow-xl md:w-[440px] lg:w-[440px]">
         <div className="flex flex-col gap-6">
           {/* Header */}
           <div className="flex flex-col gap-6">
@@ -36,7 +36,7 @@ export function CookieModal() {
 
             {/* Body text */}
             <div className="universal-body-m text-charcoal-gray">
-              <p>
+              <p className="whitespace-pre-line">
                 {description}{" "}
                 <span>
                   Read our{" "}
@@ -50,17 +50,21 @@ export function CookieModal() {
                       "/privacy-policy"
                     }
                   />{" "}
-                  and{" "}
-                  <PageLink
-                    title={
-                      cookieConsent?.termsAndConditionLink?.title ??
-                      "Terms and Conditions"
-                    }
-                    slug={
-                      cookieConsent?.termsAndConditionLink?.slug ??
-                      "/terms-and-conditions"
-                    }
-                  />{" "}
+                  {cookieConsent?.termsAndConditionLink && (
+                    <>
+                      and{" "}
+                      <PageLink
+                        title={
+                          cookieConsent?.termsAndConditionLink?.title ??
+                          "Terms and Conditions"
+                        }
+                        slug={
+                          cookieConsent?.termsAndConditionLink?.slug ??
+                          "/terms-and-conditions"
+                        }
+                      />{" "}
+                    </>
+                  )}
                   for more details.
                 </span>
               </p>

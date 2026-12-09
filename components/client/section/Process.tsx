@@ -10,7 +10,7 @@ export function Process({ data }: ProcessProps) {
   const { text, processes } = data;
 
   return (
-    <View className="relative mx-auto flex w-full flex-col justify-between gap-16 px-4 pt-10 lg:flex-row lg:gap-0 lg:px-10 lg:pt-20">
+    <View className="relative mx-auto flex w-full flex-col justify-between gap-16 px-4 pt-10 md:flex-row lg:flex-row lg:gap-0 lg:px-10 lg:pt-20">
       <VerticalLine />
       <GSAPFade
         flow="fade-to-top"
@@ -46,26 +46,32 @@ export function Process({ data }: ProcessProps) {
                 </div>
                 <div className="border-light-gray mx-auto h-full w-0 border" />
               </div>
-              <div className="bg-ac-white fade-to-top mb-6 flex w-full flex-col lg:max-w-[672px] lg:flex-row lg:gap-5 lg:p-4">
+              <div className="bg-ac-white fade-to-top mb-6 flex w-full flex-col md:max-w-[375px] lg:max-w-[672px] lg:flex-row lg:gap-5 lg:p-4">
                 {process?.image?.url && (
                   <Image
                     src={resolveMediaFormatUrl(process.image, "small")}
                     alt={process?.text?.title ?? `Process ${index + 1}`}
                     width={194}
                     height={109}
-                    className="h-[120px] w-full object-cover lg:h-[109px] lg:w-[194px] lg:shrink-0"
+                    className="h-auto w-full object-cover lg:h-[194px] lg:w-[194px] lg:shrink-0"
                   />
                 )}
                 <div className="flex flex-col gap-4 p-4 lg:p-0">
-                  <p className="universal-overline text-dark-gray">
-                    {process?.text?.overline}
-                  </p>
-                  <h3 className="lg:desktop-label-l mobile-label-l text-deep-blue">
-                    {process?.text?.title}
-                  </h3>
-                  <p className="universal-body-m text-charcoal-gray">
-                    {process?.text?.subtitle}
-                  </p>
+                  {process?.text?.overline && (
+                    <p className="universal-overline text-dark-gray">
+                      {process.text.overline}
+                    </p>
+                  )}
+                  {process?.text?.title && (
+                    <h3 className="lg:desktop-label-l mobile-label-l text-deep-blue">
+                      {process.text.title}
+                    </h3>
+                  )}
+                  {process?.text?.subtitle && (
+                    <p className="universal-body-m text-charcoal-gray">
+                      {process?.text?.subtitle}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

@@ -1,0 +1,33 @@
+/*
+ * Design token colors — sourced from Figma color palette (node 12:1012).
+ * Registered as Tailwind v4 theme variables so every color utility
+ * (bg-*, text-*, border-*, ring-*, etc.) is available automatically.
+ *
+ * Examples:
+ *   bg-ayala-blue   text-dark-blue   border-ac-gray
+ */
+
+@theme {
+  /* ── Blue ─────────────────────────────────────────── */
+  --color-ayala-blue: #0433ff;
+  --color-dark-blue: #0320af;
+  --color-deep-blue: #10173b;
+  --color-light-blue: #d9f4f7;
+  --color-neutral-blue: #0063f5;
+
+  /* ── Gray ─────────────────────────────────────────── */
+  --color-ac-gray: #969696;
+  --color-charcoal-gray: #343744;
+  --color-dark-gray: #717171;
+  --color-light-gray: #c0c0c0;
+  --color-extra-light-gray: #e9e9e9;
+  --color-neutral-gray: #ababab;
+
+  /* ── Neutral ──────────────────────────────────────── */
+  --color-ac-white: #ffffff;
+
+  /* ── Orange ───────────────────────────────────────── */
+  --color-dark-orange: #ff4800;
+  --color-neutral-orange: #ffa700;
+  --color-ac-orange: #ff7b00;
+}

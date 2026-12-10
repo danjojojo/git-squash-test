@@ -1,0 +1,41 @@
+# Dependencies
+node_modules
+.npm
+
+# Next.js build output
+.next
+out
+
+# Environment files
+.env
+.env.*
+.env.local
+.env.development
+.env.production
+# Written into the workspace by the Jenkins Prepare stage — every decrypted
+# SSM value in plaintext. Must never enter the build context.
+.build-args.env
+# Sentry upload token written by the Jenkins Build Image stage; passed as a
+# BuildKit secret, never via the build context.
+.sentry-auth-token
+
+# Git
+.git
+.gitignore
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docs
+README.md
+CLAUDE.md
+AGENTS.md

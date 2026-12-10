@@ -1,0 +1,247 @@
+@reference "./globals.css";
+
+/* Shared list styles for all CKEditor HTML content */
+.ckeditor-content ul,
+.ckeditor-content ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ckeditor-content li {
+  position: relative;
+}
+
+.ckeditor-content li > ul,
+.ckeditor-content li > ol {
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.ckeditor-content ul > li {
+  padding-left: 32px;
+}
+
+.ckeditor-content li > h2 {
+  padding-top: 0;
+}
+
+.ckeditor-content ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-ac-orange);
+  border-radius: 9999px;
+  background-color: var(--color-ac-orange);
+}
+
+.ckeditor-content li ul > li::before,
+.ckeditor-content li li li li ul > li::before,
+.ckeditor-content li li li li li li li ul > li::before {
+  border-radius: 9999px;
+  background-color: transparent;
+}
+
+.ckeditor-content li li ul > li::before,
+.ckeditor-content li li li li li ul > li::before,
+.ckeditor-content li li li li li li li li ul > li::before {
+  border-radius: 0;
+  background-color: var(--color-ac-orange);
+}
+
+.ckeditor-content li li li ul > li::before,
+.ckeditor-content li li li li li li ul > li::before {
+  border-radius: 9999px;
+  background-color: var(--color-ac-orange);
+}
+
+.ckeditor-content ol {
+  counter-reset: ckeditor-list-counter;
+  --ckeditor-list-marker: decimal;
+}
+
+.ckeditor-content ol ol {
+  --ckeditor-list-marker: lower-alpha;
+}
+
+.ckeditor-content ol ol ol {
+  --ckeditor-list-marker: lower-roman;
+}
+
+.ckeditor-content ol ol ol ol {
+  --ckeditor-list-marker: upper-alpha;
+}
+
+.ckeditor-content ol ol ol ol ol {
+  --ckeditor-list-marker: upper-roman;
+}
+
+.ckeditor-content ol > li {
+  counter-increment: ckeditor-list-counter;
+  padding-left: 28px;
+}
+
+.ckeditor-content ol > li::before {
+  content: counter(ckeditor-list-counter, var(--ckeditor-list-marker)) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-ac-orange);
+}
+
+.ckeditor-content ol:not(ol ol) > li {
+  padding-left: 44px;
+}
+
+.ckeditor-content ol:not(ol ol) > li::before {
+  @apply universal-body-l;
+  font-size: 16px !important;
+  content: counter(ckeditor-list-counter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background-color: var(--color-ac-orange);
+  color: white;
+}
+
+/* Requirements HTML content from CKEditor */
+.requirements-content p {
+  margin-bottom: 0;
+}
+
+/* Stories HTML content from CKEditor */
+.stories-content a {
+  text-decoration: underline;
+}
+
+.stories-content ul,
+.stories-content ol {
+  padding: 24px 0px;
+}
+
+.stories-content li > ul,
+.stories-content li > ol {
+  padding: 0px;
+}
+
+@media (min-width: 1024px) {
+  .stories-content h2 {
+    @apply desktop-heading-xs;
+    padding: 24px 0px;
+  }
+
+  .stories-content p {
+    @apply universal-body-l;
+    padding: 24px 0px;
+  }
+
+  .stories-content li {
+    @apply universal-body-l;
+  }
+
+  .requirements-content h2 {
+    @apply desktop-heading-xs;
+  }
+
+  .modal-content h2 {
+    @apply desktop-label-l;
+    color: var(--color-ayala-blue);
+  }
+
+  .sub-solutions-wysiwyg-content h2 {
+    @apply desktop-label-l;
+    color: var(--color-ayala-blue);
+  }
+}
+
+@media (max-width: 1023px) {
+  .stories-content h2 {
+    @apply mobile-heading-xs;
+    padding: 16px 0px;
+  }
+
+  .stories-content p {
+    @apply universal-body-l;
+    padding: 16px 0px;
+    font-size: 18px !important;
+  }
+
+  .stories-content li {
+    @apply universal-body-l;
+    font-size: 18px !important;
+  }
+
+  .requirements-content h2 {
+    @apply mobile-heading-xs;
+  }
+
+  .modal-content h2 {
+    @apply mobile-label-l;
+    color: var(--color-ayala-blue);
+  }
+
+  .sub-solutions-wysiwyg-content h2 {
+    @apply mobile-label-l;
+    color: var(--color-ayala-blue);
+  }
+
+  .sub-solutions-wysiwyg-content ul > li {
+    padding-left: 20px;
+  }
+
+  .sub-solutions-wysiwyg-content ol:not(ol ol) > li::before {
+    width: 20px;
+    height: 20px;
+    font-size: 14px !important;
+  }
+
+  .sub-solutions-wysiwyg-content ol:not(ol ol) > li {
+    padding-left: 32px;
+  }
+}
+
+.modal-content,
+.requirements-content,
+.sub-solutions-wysiwyg-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.modal-content ol:not(ol ol) > li::before {
+  width: 20px;
+  height: 20px;
+  font-size: 14px !important;
+}
+
+.modal-content ol:not(ol ol) > li {
+  padding-left: 32px;
+}
+
+.modal-content ul > li {
+  padding-left: 20px;
+}
+
+/* Sub Solutions WYSIWYG content */
+.sub-solutions-wysiwyg-content p {
+  margin-bottom: 0;
+}
+
+.sub-solutions-wysiwyg-content a {
+  color: var(--color-ayala-blue);
+  text-decoration: none;
+}
+
+.sub-solutions-wysiwyg-content a:hover {
+  text-decoration: underline;
+}

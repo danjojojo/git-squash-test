@@ -1,5 +1,3 @@
-Test
-
 # AC Logistics Frontend
 
 Next.js frontend with Strapi GraphQL integration.

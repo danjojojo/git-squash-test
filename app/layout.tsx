@@ -10,6 +10,7 @@ import type { Metadata } from "next";
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getSiteSettings();
   return {
+    title: "AC Logistics",
     icons: {
       icon: data?.favicon?.url
         ? resolveMediaUrl(data.favicon.url)

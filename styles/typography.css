@@ -1,0 +1,227 @@
+/*
+ * Typography utilities — sourced from Figma internal font configs (node 6:26).
+ * Each utility bundles font-family, weight, size, line-height, and
+ * letter-spacing so components can use a single class, e.g.:
+ *   <h1 className="desktop-heading-l">...</h1>
+ *
+ * Fonts are loaded via next/font/local in lib/fonts.ts and applied as
+ * CSS custom properties on the <html> element in app/layout.tsx.
+ */
+
+/* ─────────────────────────────────────────
+   Desktop — Headings  (Aptos Light 300)
+───────────────────────────────────────── */
+
+@utility desktop-heading-l {
+  font-family: var(--font-aptos-light);
+  font-weight: 300;
+  font-size: 116px;
+  line-height: 0.9;
+  letter-spacing: -5.8px;
+}
+
+@utility desktop-heading-m {
+  font-family: var(--font-aptos-light);
+  font-weight: 300;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -3.6px;
+}
+
+@utility desktop-heading-s {
+  font-family: var(--font-aptos-light);
+  font-weight: 300;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -3.2px;
+}
+
+@utility desktop-heading-xs {
+  font-family: var(--font-aptos-light);
+  font-weight: 300;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -2.8px;
+}
+
+@utility desktop-heading-xxs {
+  font-family: var(--font-aptos-light);
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+/* ─────────────────────────────────────────
+   Desktop — Labels
+───────────────────────────────────────── */
+
+@utility desktop-label-l {
+  font-family: var(--font-aptos-light);
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -1.6px;
+}
+
+@utility desktop-label-m {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+@utility desktop-label-s {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+@utility desktop-label-xs {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+/* ─────────────────────────────────────────
+   Mobile — Headings  (Aptos Light 300)
+───────────────────────────────────────── */
+
+@utility mobile-heading-l {
+  font-family: var(--font-aptos-light);
+  font-weight: 300;
+  font-size: 54px;
+  line-height: 1;
+  letter-spacing: -1.4px;
+}
+
+@utility mobile-heading-m {
+  font-family: var(--font-aptos-light);
+  font-weight: 300;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -2.3px;
+}
+
+@utility mobile-heading-s {
+  font-family: var(--font-aptos-light);
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+@utility mobile-heading-xs {
+  font-family: var(--font-aptos-light);
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -1.7px;
+}
+
+@utility mobile-heading-xxs {
+  font-family: var(--font-aptos-light);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -1.4px;
+}
+
+/* ─────────────────────────────────────────
+   Mobile — Labels
+───────────────────────────────────────── */
+
+@utility mobile-label-l {
+  font-family: var(--font-aptos-light);
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+@utility mobile-label-m {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+@utility mobile-label-s {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+@utility mobile-label-xs {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+/* ─────────────────────────────────────────
+   Universal — Body  (Aptos Regular 400)
+───────────────────────────────────────── */
+
+@utility universal-body-l {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+@utility universal-body-m {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+@utility universal-body-s {
+  font-family: var(--font-aptos);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+/* ─────────────────────────────────────────
+   Universal — Overline  (Aptos Mono 400)
+───────────────────────────────────────── */
+
+@utility universal-overline {
+  font-family: var(--font-aptos-mono);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+/* ─────────────────────────────────────────
+   Universal — Button  (Aptos SemiBold 600)
+───────────────────────────────────────── */
+
+@utility universal-button-l {
+  font-family: var(--font-aptos-semibold);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
+
+@utility universal-button-s {
+  font-family: var(--font-aptos-semibold);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
